@@ -213,7 +213,11 @@ body.has-sidebar {
   position: relative;
   overflow: hidden;
   box-shadow: var(--md-elevation-level1);
-  transition: box-shadow var(--dur-fast), transform var(--dur-fast), background var(--dur-fast);
+  transition: transform var(--dur-fast) var(--md-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+              background var(--dur-fast),
+              border-color var(--dur-fast),
+              box-shadow var(--dur-fast),
+              color var(--dur-fast);
 }
 .btn-new-prompt:hover,
 .new-prompt-btn:hover {
@@ -433,6 +437,8 @@ button.section-title-wrap:focus-visible,
   color: var(--md-sys-color-on-primary-container, var(--gold));
 }
 .item-main-btn {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -473,12 +479,19 @@ button.section-title-wrap:focus-visible,
   color: var(--text-3);
   flex-shrink: 0;
 }
+.item-icon.pinned-star,
+.action-sub-btn .pinned-star {
+  color: var(--gold);
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+}
 .item-title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .item-actions {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -492,6 +505,12 @@ button.section-title-wrap:focus-visible,
 .item-btn:focus-within .item-actions {
   opacity: 1;
   pointer-events: auto;
+}
+@media (hover: none) {
+  .item-actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 .action-sub-btn {
   background: none;
@@ -584,27 +603,43 @@ button.section-title-wrap:focus-visible,
   box-sizing: border-box;
 }
 .lang-select-wrap {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
   font-size: var(--text-sm);
   color: var(--text-2);
   background: var(--md-sys-color-surface-container, var(--surface-2));
+  border: 1px solid transparent;
   border-radius: var(--md-shape-corner-medium, 12px);
-  padding: 4px 12px;
+  padding: 0;
   flex: 1;
+  min-height: 36px;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.lang-select-wrap:hover {
+  background: var(--md-sys-color-surface-container-high, var(--surface-3));
+  border-color: var(--border);
+}
+.lang-select-wrap:focus-within {
+  border-color: var(--focus);
 }
 .lang-select-wrap .material-symbols-outlined,
 .lang-select-wrap .item-icon {
+  position: absolute;
+  left: 12px;
   font-size: var(--icon-base);
   width: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  pointer-events: none;
 }
 .lang-select {
-  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 36px;
+  padding: 8px 34px 8px 38px;
   background: transparent;
   border: none;
   color: var(--text);
@@ -618,7 +653,14 @@ button.section-title-wrap:focus-visible,
   appearance: none;
 }
 .lang-select-wrap .select-arrow {
+  position: absolute;
+  left: auto;
+  right: 10px;
   font-size: var(--icon-sm);
+  width: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -911,9 +953,22 @@ button.section-title-wrap:focus-visible,
 
 /* Template Active Chip inside Card */
 .editor-header-chip-wrap {
-  padding: 14px 18px 0;
-  display: flex;
+  display: none;
+  padding: 12px 18px 0;
   align-items: center;
+}
+.editor-header-chip-wrap:has(.active-badge.show),
+.editor-header-chip-wrap.has-badge {
+  display: flex;
+}
+.editor-card > label#lbl-prompt {
+  padding: 14px 20px 0;
+  display: block;
+}
+.editor-card > label#lbl-prompt + .editor-header-chip-wrap + .prompt-textarea,
+.editor-header-chip-wrap.has-badge + .prompt-textarea,
+.editor-header-chip-wrap:has(.active-badge.show) + .prompt-textarea {
+  padding-top: 10px;
 }
 .active-badge {
   display: none;
@@ -1013,7 +1068,11 @@ button.section-title-wrap:focus-visible,
   border: 1px solid transparent;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: box-shadow var(--dur-fast), transform var(--dur-fast), background var(--dur-fast);
+  transition: transform var(--dur-fast) var(--md-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)),
+              background var(--dur-fast),
+              border-color var(--dur-fast),
+              box-shadow var(--dur-fast),
+              color var(--dur-fast);
 }
 .btn .btn-icon {
   font-size: var(--icon-md);
@@ -1038,7 +1097,7 @@ button.section-title-wrap:focus-visible,
 }
 .btn-primary:hover {
   box-shadow: var(--md-elevation-level2);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 .btn-primary:active {
   box-shadow: var(--md-elevation-level1);
@@ -1075,11 +1134,14 @@ button.section-title-wrap:focus-visible,
   border-color: transparent;
 }
 .btn-secondary:hover {
+  transform: translateY(-2px);
   background: var(--md-sys-color-surface-container-highest, var(--border));
-  transform: translateY(-1px);
+  border-color: var(--border-2);
+  box-shadow: var(--md-elevation-level1);
 }
 .btn-secondary:active {
   transform: translateY(0);
+  box-shadow: none;
 }
 
 /* M3 Text Button (Ghost) */
@@ -1089,8 +1151,15 @@ button.section-title-wrap:focus-visible,
   padding: 0 12px;
 }
 .btn-ghost:hover {
+  transform: translateY(-2px);
   color: var(--red);
   background: var(--red-soft);
+  border-color: var(--red);
+  box-shadow: var(--md-elevation-level1);
+}
+.btn-ghost:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 /* Symmetrically Aligned Shortcut Badge in DM Mono */
@@ -1326,10 +1395,11 @@ footer {
   gap: 14px;
 }
 .footer-heading {
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.5px;
-  color: var(--text-2);
+  text-transform: uppercase;
+  color: var(--text);
 }
 .footer-grid {
   display: grid;
@@ -1647,6 +1717,7 @@ footer {
   .topbar-left .brand-link {
     gap: 8px;
   }
+  .sidebar-header .brand-name,
   .topbar-left .brand-name {
     font-size: var(--text-sm);
   }

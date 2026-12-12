@@ -134,11 +134,11 @@ export function build() {
       swContent = swContent.replace(pattern, `'${targetHashedUrl}'`);
     }
 
-    // Ensure cache version is updated to pr-v8
-    swContent = swContent.replace(/const CACHE_NAME = 'pr-v[0-9]+';/, "const CACHE_NAME = 'pr-v8';");
+    // Ensure cache version is updated to pr-v9
+    swContent = swContent.replace(/const CACHE_NAME = 'pr-v[0-9]+';/, "const CACHE_NAME = 'pr-v9';");
 
     fs.writeFileSync(swPath, swContent, 'utf-8');
-    console.log('  ✓ Updated sw.js with hashed CORE_ASSETS and bumped CACHE_NAME to pr-v8');
+    console.log('  ✓ Updated sw.js with hashed CORE_ASSETS and bumped CACHE_NAME to pr-v9');
   }
 
   console.log('🎉 Build complete! All assets fingerprinted successfully.\n');

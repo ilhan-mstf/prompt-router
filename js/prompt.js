@@ -36,11 +36,11 @@ function getSaved() {
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return [];
     return list.map((item, idx) => ({
-      id: item.id || `s_${idx}_${Date.now()}`,
-      title: item.title || item.name || (item.text || '').slice(0, 32) || 'Untitled Prompt',
+      id: item.id || `s_legacy_${idx}`,
+      title: item.title || item.name || (item.text || item.prompt || '').slice(0, 32) || 'Untitled Prompt',
       text: item.text || item.prompt || '',
       pinned: !!item.pinned,
-      ts: item.ts || Date.now(),
+      ts: item.ts || 0,
     }));
   } catch {
     return [];
@@ -53,7 +53,18 @@ function getHistory() {
     const raw = safeGet('pr_history');
     if (!raw) return [];
     const list = JSON.parse(raw);
-    return Array.isArray(list) ? list : [];
+    if (!Array.isArray(list)) return [];
+    return list.map((item, idx) => {
+      const text = item.text || item.prompt || '';
+      const fallbackTitle = text.split('\n')[0].slice(0, 42).trim() || 'Prompt';
+      return {
+        id: item.id || `h_legacy_${idx}`,
+        title: item.title || item.name || (fallbackTitle + (text.length > 42 ? '...' : '')),
+        text,
+        ts: item.ts || 0,
+        providers: Array.isArray(item.providers) ? item.providers : [],
+      };
+    });
   } catch {
     return [];
   }
@@ -66,6 +77,7 @@ function logHistory(text, providerId) {
   const existing = history.find(h => h.text.trim() === text.trim());
   if (existing) {
     existing.ts = Date.now();
+    if (!Array.isArray(existing.providers)) existing.providers = [];
     if (providerId && !existing.providers.includes(providerId)) {
       existing.providers.push(providerId);
     }
@@ -86,6 +98,7 @@ function logHistory(text, providerId) {
 /* ── DOM & State ────────────────────────────────────────────── */
 let activeItemId = null;
 let searchQuery = '';
+let preSearchAccordionState = null;
 let currentLocale = (typeof LOCALES !== 'undefined' ? LOCALES.en : {});
 
 function getPromptEl() { return document.getElementById('prompt'); }
@@ -212,6 +225,7 @@ function updateActiveBadge(title) {
   const badge = document.getElementById('activeBadge');
   if (!badge) return;
   const badgeText = document.getElementById('activeBadgeText');
+  const wrap = badge.closest ? badge.closest('.editor-header-chip-wrap') : badge.parentElement;
   if (title) {
     if (badgeText) {
       badgeText.textContent = title;
@@ -220,11 +234,13 @@ function updateActiveBadge(title) {
     }
     badge.title = title;
     badge.classList.add('show');
+    if (wrap) wrap.classList.add('has-badge');
   } else {
     if (badgeText) badgeText.textContent = '';
     else badge.textContent = '';
     badge.removeAttribute('title');
     badge.classList.remove('show');
+    if (wrap) wrap.classList.remove('has-badge');
   }
 }
 
@@ -298,35 +314,47 @@ function clearHistory() {
 
 /* ── Sidebar Rendering ──────────────────────────────────────── */
 function renderSidebar() {
-  const q = (searchQuery || '').toLowerCase();
+  const q = (searchQuery || '').trim().toLowerCase();
   const qList = document.getElementById('quickList');
   const sList = document.getElementById('savedList');
   const hList = document.getElementById('historyList');
 
   // 1. Quick Prompts
   const tpls = getTemplates();
-  const filteredTpls = tpls.filter(t => (t.label || '').toLowerCase().includes(q) || (t.text || '').toLowerCase().includes(q));
+  const filteredTpls = q
+    ? tpls.filter(t => (t.label || '').toLowerCase().includes(q) || (t.text || '').toLowerCase().includes(q))
+    : tpls;
   const qCount = document.getElementById('quickCount');
-  if (qCount) qCount.textContent = tpls.length;
+  if (qCount) qCount.textContent = q ? filteredTpls.length : tpls.length;
 
   if (qList) {
-    qList.innerHTML = filteredTpls.map(t => `
-      <button type="button" class="item-btn ${activeItemId === t.id ? 'active' : ''}" onclick="loadPromptById('${t.id}')">
-        <div class="item-label-wrap">
-          <span class="material-symbols-outlined item-icon">bolt</span>
-          <span class="item-title">${escapeHTML(t.label)}</span>
-        </div>
-        <span class="m3-state-layer"></span>
-      </button>
-    `).join('');
+    if (!filteredTpls.length) {
+      qList.innerHTML = `<div class="item-empty">${escapeHTML(currentLocale.noMatches || 'No matching prompts.')}</div>`;
+    } else {
+      qList.innerHTML = filteredTpls.map(t => `
+        <button type="button" class="item-btn ${activeItemId === t.id ? 'active' : ''}" onclick="loadPromptById('${t.id}')">
+          <div class="item-label-wrap">
+            <span class="material-symbols-outlined item-icon">bolt</span>
+            <span class="item-title">${escapeHTML(t.label)}</span>
+          </div>
+          <span class="m3-state-layer"></span>
+        </button>
+      `).join('');
+    }
   }
 
   // 2. Saved Prompts
   const saved = getSaved();
   saved.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.ts - a.ts);
-  const filteredSaved = saved.filter(s => (s.title || '').toLowerCase().includes(q) || (s.text || '').toLowerCase().includes(q));
+  const filteredSaved = q
+    ? saved.filter(s => (s.title || '').toLowerCase().includes(q) || (s.text || '').toLowerCase().includes(q))
+    : saved;
   const sCount = document.getElementById('savedCount');
-  if (sCount) sCount.textContent = saved.length;
+  if (sCount) sCount.textContent = q ? filteredSaved.length : saved.length;
+
+  const pinLbl = currentLocale.pinTitle || 'Pin to top';
+  const unpinLbl = currentLocale.unpinTitle || 'Unpin';
+  const deleteLbl = currentLocale.deleteTitle || 'Delete';
 
   if (sList) {
     if (!filteredSaved.length) {
@@ -335,12 +363,12 @@ function renderSidebar() {
       sList.innerHTML = filteredSaved.map(s => `
         <div class="item-btn ${activeItemId === s.id ? 'active' : ''}">
           <button type="button" class="item-main-btn" onclick="loadPromptById('${s.id}')" aria-label="${escapeHTML(s.title)}">
-            <span class="material-symbols-outlined item-icon" style="${s.pinned ? 'color: var(--gold);' : ''}" aria-hidden="true">${s.pinned ? 'star' : 'star_outline'}</span>
+            <span class="material-symbols-outlined item-icon ${s.pinned ? 'pinned-star' : ''}" aria-hidden="true">star</span>
             <span class="item-title">${escapeHTML(s.title)}</span>
           </button>
           <div class="item-actions">
-            <button type="button" class="action-sub-btn" title="${s.pinned ? 'Unpin prompt' : 'Pin prompt'}" aria-label="${s.pinned ? 'Unpin prompt' : 'Pin prompt'}" onclick="togglePin('${s.id}')"><span class="material-symbols-outlined" aria-hidden="true">${s.pinned ? 'star' : 'star_outline'}</span></button>
-            <button type="button" class="action-sub-btn delete" title="Delete prompt" aria-label="Delete prompt" onclick="deleteSaved('${s.id}')"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
+            <button type="button" class="action-sub-btn" title="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" aria-label="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" onclick="togglePin('${s.id}')"><span class="material-symbols-outlined ${s.pinned ? 'pinned-star' : ''}" aria-hidden="true">star</span></button>
+            <button type="button" class="action-sub-btn delete" title="${escapeHTML(deleteLbl)}" aria-label="${escapeHTML(deleteLbl)}" onclick="deleteSaved('${s.id}')"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
           </div>
           <span class="m3-state-layer"></span>
         </div>
@@ -350,9 +378,11 @@ function renderSidebar() {
 
   // 3. History
   const history = getHistory();
-  const filteredHist = history.filter(h => (h.title || '').toLowerCase().includes(q) || (h.text || '').toLowerCase().includes(q));
+  const filteredHist = q
+    ? history.filter(h => (h.title || '').toLowerCase().includes(q) || (h.text || '').toLowerCase().includes(q))
+    : history;
   const hCount = document.getElementById('historyCount');
-  if (hCount) hCount.textContent = history.length;
+  if (hCount) hCount.textContent = q ? filteredHist.length : history.length;
 
   if (hList) {
     if (!filteredHist.length) {
@@ -390,7 +420,7 @@ function renderSidebar() {
     }
   }
 
-  // 4. Update Library links for active language
+  // 4. Update Library links for active language & filter Prompt Libraries by search query
   const detectedLang = window.__LANG__ || (location.pathname.match(/^\/([a-z]{2})/)?.[1]) || 'en';
   const prefix = detectedLang === 'en' ? '' : `/${detectedLang}`;
   const validLibs = ['dev', 'writing', 'marketing', 'job', 'startup', 'data', 'design', 'student', 'productivity', 'legal', 'sales', 'stocks', 'finance'];
@@ -432,11 +462,58 @@ function renderSidebar() {
       }
     }
   });
+
+  const libLinks = Array.from(document.querySelectorAll('#librariesList a.item-btn'));
+  let matchedLibs = 0;
+  libLinks.forEach(a => {
+    const titleEl = a.querySelector('.item-title');
+    const titleText = (titleEl ? titleEl.textContent : a.textContent || '').toLowerCase();
+    const hrefSlug = (a.getAttribute('href') || '').toLowerCase();
+    const matches = !q || titleText.includes(q) || hrefSlug.includes(q);
+    a.style.display = matches ? '' : 'none';
+    if (matches) matchedLibs++;
+  });
+  const libCountEl = document.getElementById('librariesCount');
+  if (libCountEl && libLinks.length) {
+    libCountEl.textContent = q ? matchedLibs : libLinks.length;
+  }
+
+  // Auto-expand sections with matches while searching (even if previously collapsed)
+  if (q) {
+    setSectionExpanded('quickSection', filteredTpls.length > 0);
+    setSectionExpanded('librariesSection', matchedLibs > 0);
+    setSectionExpanded('savedSection', filteredSaved.length > 0);
+    setSectionExpanded('historySection', filteredHist.length > 0);
+  }
 }
 
 function filterSidebar(val) {
-  searchQuery = val || '';
+  const prevQ = (searchQuery || '').trim();
+  const nextVal = val || '';
+  const nextQ = nextVal.trim();
+  const sections = ['quickSection', 'librariesSection', 'savedSection', 'historySection'];
+
+  if (!prevQ && nextQ) {
+    preSearchAccordionState = {};
+    sections.forEach(sec => {
+      const ids = getSectionIds(sec);
+      const el = ids ? document.getElementById(ids.listId) : null;
+      if (el) preSearchAccordionState[sec] = el.style.display !== 'none';
+    });
+  }
+
+  searchQuery = nextVal;
   renderSidebar();
+
+  if (prevQ && !nextQ && preSearchAccordionState) {
+    const snapshot = preSearchAccordionState;
+    preSearchAccordionState = null;
+    sections.forEach(sec => {
+      if (typeof snapshot[sec] === 'boolean') {
+        setSectionExpanded(sec, snapshot[sec]);
+      }
+    });
+  }
 }
 
 function escapeHTML(str) {
@@ -449,25 +526,37 @@ function escapeHTML(str) {
 }
 
 /* ── Accordion Sections ─────────────────────────────────────── */
-function toggleSection(sec) {
-  let listId, chevronId, btnId;
-  if (sec === 'quickSection') { listId = 'quickList'; chevronId = 'quickChevron'; btnId = 'btnQuickSection'; }
-  else if (sec === 'librariesSection') { listId = 'librariesList'; chevronId = 'librariesChevron'; btnId = 'btnLibrariesSection'; }
-  else if (sec === 'savedSection') { listId = 'savedList'; chevronId = 'savedChevron'; btnId = 'btnSavedSection'; }
-  else if (sec === 'historySection') { listId = 'historyList'; chevronId = 'historyChevron'; btnId = 'btnHistorySection'; }
+function getSectionIds(sec) {
+  if (sec === 'quickSection') return { listId: 'quickList', chevronId: 'quickChevron', btnId: 'btnQuickSection' };
+  if (sec === 'librariesSection') return { listId: 'librariesList', chevronId: 'librariesChevron', btnId: 'btnLibrariesSection' };
+  if (sec === 'savedSection') return { listId: 'savedList', chevronId: 'savedChevron', btnId: 'btnSavedSection' };
+  if (sec === 'historySection') return { listId: 'historyList', chevronId: 'historyChevron', btnId: 'btnHistorySection' };
+  return null;
+}
 
-  const el = document.getElementById(listId);
-  const ch = document.getElementById(chevronId);
-  const btn = document.getElementById(btnId);
+function setSectionExpanded(sec, expanded) {
+  const ids = getSectionIds(sec);
+  if (!ids) return;
+  const el = document.getElementById(ids.listId);
+  const ch = document.getElementById(ids.chevronId);
+  const btn = document.getElementById(ids.btnId);
   if (!el) return;
-  const isHidden = el.style.display === 'none';
-  el.style.display = isHidden ? '' : 'none';
+  el.style.display = expanded ? '' : 'none';
   if (ch) {
-    ch.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(-90deg)';
+    ch.style.transform = expanded ? 'rotate(0deg)' : 'rotate(-90deg)';
   }
   if (btn) {
-    btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
   }
+}
+
+function toggleSection(sec) {
+  const ids = getSectionIds(sec);
+  if (!ids) return;
+  const el = document.getElementById(ids.listId);
+  if (!el) return;
+  const isHidden = el.style.display === 'none';
+  setSectionExpanded(sec, isHidden);
 }
 
 /* ── Sidebar Shell Toggle ───────────────────────────────────── */
@@ -874,6 +963,8 @@ window.copyPrompt = copyPrompt;
 window.savePrompt = savePrompt;
 window.clearPrompt = clearPrompt;
 window.undoClearPrompt = undoClearPrompt;
+window.clearActiveTemplate = clearActiveTemplate;
+window.updateActiveBadge = updateActiveBadge;
 window.clearCardSelections = clearCardSelections;
 window.newPrompt = newPrompt;
 window.toggleSidebar = toggleSidebar;

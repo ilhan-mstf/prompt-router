@@ -809,9 +809,9 @@ it('All application pages, library pages, blog index and blog posts include cent
 // ─────────────────────────────────────────────────────────────
 console.log('\n⚡ 11. Service Worker & Offline Resiliency:');
 
-it('sw.js precaches all blog posts and version bumped to pr-v8', () => {
+it('sw.js precaches all blog posts and version bumped to pr-v9', () => {
   const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
-  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v8';"), true, 'sw.js cache name is not pr-v8');
+  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v9';"), true, 'sw.js cache name is not pr-v9');
   const blogFiles = fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html'));
   blogFiles.forEach(file => {
     const cleanRoute = `/${file.replace('.html', '')}`;
@@ -1254,6 +1254,167 @@ it('Quick Prompts include 12 templates (t_0..t_11) across all 7 languages and st
 it('blog-stocks-and-personal-finance-prompts.html loads Material Symbols for M3 parity', () => {
   const html = fs.readFileSync(path.join(ROOT, 'blog-stocks-and-personal-finance-prompts.html'), 'utf-8');
   assert.strictEqual(html.includes('Material+Symbols+Outlined'), true, 'blog-stocks-and-personal-finance-prompts.html missing M3 Material Symbols font');
+});
+
+// ─────────────────────────────────────────────────────────────
+// 16. M3 Visual Parity, Search & Legacy Storage Guards
+// ─────────────────────────────────────────────────────────────
+console.log('\n🧩 16. M3 Visual Parity, Search & Legacy Storage Guards:');
+
+it('Footer headings match .footer-links styling (uppercase, var(--text-sm), var(--text)) in core.css and prompt.css', () => {
+  for (const cssFile of ['css/core.css', 'css/prompt.css']) {
+    const css = fs.readFileSync(path.join(ROOT, cssFile), 'utf-8');
+    const fhMatch = css.match(/\.footer-heading\s*\{([^}]*)\}/);
+    assert.ok(fhMatch, `Missing .footer-heading in ${cssFile}`);
+    assert.strictEqual(fhMatch[1].includes('text-transform: uppercase'), true, `${cssFile} .footer-heading must be uppercase`);
+    assert.strictEqual(fhMatch[1].includes('font-size: var(--text-sm)'), true, `${cssFile} .footer-heading must use var(--text-sm)`);
+    assert.strictEqual(fhMatch[1].includes('color: var(--text)'), true, `${cssFile} .footer-heading must use var(--text)`);
+  }
+});
+
+it('Brand icon has zero inline width overrides and matches across sidebar and topbar', () => {
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    assert.strictEqual(html.includes('brand-icon" style="width: 28px'), false, `${page} must not override .brand-icon width inline`);
+    assert.strictEqual(html.includes('id="librariesCount"'), true, `${page} missing #librariesCount badge`);
+  });
+});
+
+it('Language selector, textarea chip wrapper, and action button hover states match M3 polish rules', () => {
+  const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
+  assert.strictEqual(/\.lang-select\s*\{[^}]*width:\s*100%/.test(promptCSS), true, '.lang-select must span 100% width');
+  assert.strictEqual(/\.lang-select-wrap\s+\.select-arrow\s*\{[^}]*pointer-events:\s*none/.test(promptCSS), true, '.select-arrow must have pointer-events: none');
+  assert.strictEqual(/\.lang-select-wrap\s+\.item-icon\s*\{[^}]*pointer-events:\s*none/.test(promptCSS), true, '.lang-select-wrap .item-icon must have pointer-events: none');
+  assert.strictEqual(/\.editor-header-chip-wrap\s*\{[^}]*display:\s*none/.test(promptCSS), true, '.editor-header-chip-wrap must default to display: none');
+  assert.strictEqual(promptCSS.includes('.editor-header-chip-wrap.has-badge'), true, 'Missing .editor-header-chip-wrap.has-badge');
+  assert.strictEqual(/\.btn-primary:hover\s*\{[^}]*translateY\(-2px\)/.test(promptCSS), true, '.btn-primary:hover must translateY(-2px)');
+  assert.strictEqual(/\.btn-secondary:hover\s*\{[^}]*translateY\(-2px\)/.test(promptCSS), true, '.btn-secondary:hover must translateY(-2px)');
+  assert.strictEqual(/\.btn-ghost:hover\s*\{[^}]*translateY\(-2px\)/.test(promptCSS), true, '.btn-ghost:hover must translateY(-2px)');
+});
+
+it('js/prompt.js preserves legacy saved/history data and searches across all 4 sections including collapsed libraries', () => {
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  assert.strictEqual(promptJS.includes('star_outline'), false, 'js/prompt.js must not use invalid star_outline glyph');
+  assert.strictEqual(promptJS.includes('pinned-star'), true, 'js/prompt.js must use .pinned-star class');
+  assert.strictEqual(promptJS.includes('window.clearActiveTemplate = clearActiveTemplate'), true, 'js/prompt.js must export clearActiveTemplate');
+
+  const store = {
+    pr_library: JSON.stringify([{ name: 'Legacy Stock Note', prompt: 'Analyze stock moat' }]),
+    pr_history: JSON.stringify([{ text: 'Legacy history stock prompt' }])
+  };
+  const localStorage = {
+    getItem: k => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: k => { delete store[k]; }
+  };
+  const sessionStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+
+  const makeEl = (id, initDisplay = '') => ({
+    id,
+    innerHTML: '',
+    textContent: '',
+    title: '',
+    value: '',
+    style: { display: initDisplay, transform: '' },
+    attrs: {},
+    classList: {
+      _set: new Set(),
+      add(c) { this._set.add(c); },
+      remove(c) { this._set.delete(c); },
+      toggle(c, force) { if (force) this._set.add(c); else this._set.delete(c); },
+      contains(c) { return this._set.has(c); }
+    },
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    removeAttribute(k) { delete this.attrs[k]; }
+  });
+
+  const els = {
+    quickList: makeEl('quickList', ''),
+    librariesList: makeEl('librariesList', 'none'),
+    savedList: makeEl('savedList', ''),
+    historyList: makeEl('historyList', ''),
+    quickCount: makeEl('quickCount'),
+    librariesCount: makeEl('librariesCount'),
+    savedCount: makeEl('savedCount'),
+    historyCount: makeEl('historyCount'),
+    btnQuickSection: makeEl('btnQuickSection'),
+    btnLibrariesSection: makeEl('btnLibrariesSection'),
+    btnSavedSection: makeEl('btnSavedSection'),
+    btnHistorySection: makeEl('btnHistorySection'),
+    quickChevron: makeEl('quickChevron'),
+    librariesChevron: makeEl('librariesChevron'),
+    savedChevron: makeEl('savedChevron'),
+    historyChevron: makeEl('historyChevron'),
+    activeBadge: makeEl('activeBadge'),
+    toast: makeEl('toast')
+  };
+
+  const libLinkStocks = {
+    style: { display: '' },
+    getAttribute: k => (k === 'href' ? '/stocks' : null),
+    setAttribute() {},
+    matches: () => false,
+    querySelector: sel => (sel === '.item-title' ? { textContent: 'Stock Analysis' } : null)
+  };
+  const libLinkDev = {
+    style: { display: '' },
+    getAttribute: k => (k === 'href' ? '/dev' : null),
+    setAttribute() {},
+    matches: () => false,
+    querySelector: sel => (sel === '.item-title' ? { textContent: 'Dev & Coding' } : null)
+  };
+
+  const mockWindow = { location: { pathname: '/', search: '', protocol: 'https:' } };
+  const mockDoc = {
+    documentElement: { setAttribute() {}, getAttribute: () => 'dark' },
+    getElementById: id => els[id] || null,
+    querySelectorAll: sel => (sel === '#librariesList a.item-btn' ? [libLinkStocks, libLinkDev] : []),
+    addEventListener() {}
+  };
+  const mockNav = { language: 'en', languages: ['en'], clipboard: { writeText: async () => {} } };
+  const localesRaw = fs.readFileSync(path.join(ROOT, 'js/locales.js'), 'utf-8');
+  const LOCALES_OBJ = new Function(`${localesRaw}; return LOCALES;`)();
+
+  const fn = new Function('window', 'location', 'document', 'localStorage', 'sessionStorage', 'URLSearchParams', 'navigator', 'LOCALES', `
+    ${promptJS}
+    return { getSaved, togglePin, deleteSaved, getHistory, logHistory, clearHistory, filterSidebar, renderSidebar, updateActiveBadge };
+  `);
+  const api = fn(mockWindow, mockWindow.location, mockDoc, localStorage, sessionStorage, class { get() { return null; } }, mockNav, LOCALES_OBJ);
+
+  // Legacy saved & history normalization
+  const saved = api.getSaved();
+  assert.strictEqual(saved.length, 1);
+  assert.strictEqual(saved[0].id, 's_legacy_0');
+  assert.strictEqual(saved[0].title, 'Legacy Stock Note');
+  api.togglePin('s_legacy_0');
+  assert.strictEqual(api.getSaved()[0].pinned, true, 'Legacy saved item must toggle pin reliably');
+
+  const hist = api.getHistory();
+  assert.strictEqual(hist.length, 1);
+  assert.strictEqual(Array.isArray(hist[0].providers), true, 'Legacy history item must normalize providers array');
+  api.logHistory('Legacy history stock prompt', 'chatgpt');
+  assert.strictEqual(api.getHistory()[0].providers.includes('chatgpt'), true);
+
+  // Search across all 4 sections including collapsed libraries
+  api.filterSidebar('stock');
+  assert.strictEqual(els.librariesList.style.display, '', 'Collapsed #librariesList must auto-expand on match');
+  assert.strictEqual(libLinkStocks.style.display, '', 'Matching /stocks library link must be visible');
+  assert.strictEqual(libLinkDev.style.display, 'none', 'Non-matching /dev library link must be hidden');
+  assert.strictEqual(els.librariesCount.textContent, 1, '#librariesCount must reflect matched count during search');
+  assert.strictEqual(els.quickCount.textContent, 1, '#quickCount must reflect matched Quick Prompts during search');
+  assert.strictEqual(els.savedCount.textContent, 1, '#savedCount must reflect matched Saved items during search');
+  assert.strictEqual(els.historyCount.textContent, 1, '#historyCount must reflect matched History items during search');
+
+  // Clearing search restores pre-search collapsed state
+  api.filterSidebar('');
+  assert.strictEqual(els.librariesList.style.display, 'none', '#librariesList must restore collapsed state when search cleared');
+  assert.strictEqual(libLinkDev.style.display, '', 'All library links must restore visibility when search cleared');
+
+  // Delete & clear history work cleanly
+  api.deleteSaved('s_legacy_0');
+  assert.strictEqual(api.getSaved().length, 0);
+  api.clearHistory();
+  assert.strictEqual(api.getHistory().length, 0);
 });
 
 // ─────────────────────────────────────────────────────────────

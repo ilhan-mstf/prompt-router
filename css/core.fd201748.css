@@ -478,8 +478,8 @@ a:active > .m3-state-layer,
 }
 .brand-link:hover { text-decoration: none; }
 .brand-icon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-lg);
   background: var(--gold-glow);
   border: 1px solid var(--gold-dim);
@@ -489,21 +489,22 @@ a:active > .m3-state-layer,
   color: var(--gold);
   font-family: 'DM Mono', monospace, sans-serif;
   font-weight: 700;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   line-height: 1;
   flex-shrink: 0;
+  box-shadow: var(--md-elevation-level1);
 }
 .brand-name,
 .brand-text {
   font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.2px;
   color: var(--text);
 }
 .brand-name .gold,
 .brand-name strong,
-.brand-text span { color: var(--gold); }
+.brand-text span { color: var(--gold); font-weight: 700; }
 .logo-a {
   font-family: 'Fraunces', Georgia, serif;
   font-optical-sizing: auto; font-weight: 600;
@@ -586,8 +587,9 @@ footer {
 .footer-heading {
   font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0;
-  color: var(--text-2);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
 }
 .footer-grid {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -608,7 +610,7 @@ footer {
   display: flex; gap: 16px; flex-wrap: wrap;
 }
 .footer-links a {
-  font-size: var(--text-sm); color: var(--text-2);
+  font-size: var(--text-sm); color: var(--text);
   text-decoration: none; font-weight: 500;
   letter-spacing: 0; transition: color .12s;
 }
