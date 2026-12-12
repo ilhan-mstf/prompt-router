@@ -1,0 +1,151 @@
+# Prompt Router — Growth & Product Roadmap (`NEXT_STEPS.md`)
+
+Last Updated: **2026-12-12**
+Primary Focus: **Doubling down on Retail Investing (`/stocks`) & Personal Finance (`/finance`) multi-AI workflows and multilingual CTR.**
+
+---
+
+## GSC Baseline Snapshot (2026-12-12)
+
+- **3-Month Performance (All Devices):** **33 clicks** / **1,342 impressions**
+- **28-Day Performance:** **20 clicks** / **868 impressions**
+- **Dec 2 Inflection Point:** Daily impressions jumped from a baseline of **5–15/day** to **61–87/day** following multilingual SSR indexing and library expansion.
+- **Top Converting Vertical:** **Stock Analysis (`/stocks`) + Personal Finance (`/finance`) = 12 of 24 non-homepage clicks (50%)**, proving strong consumer pull for structured financial prompt templates.
+- **Blog vs. Tool Pages:** Across **19 existing blog posts**, the entire blog drove **only 1 click total in 3 months** (`blog-writing-prompts`), whereas library/tool pages drove nearly all non-homepage organic clicks. Future content should prioritize interactive tools and high-signal proof pieces rather than generic listicles.
+- **Multilingual CTR Edge:**
+  - **Italy (`it`):** **10.7% CTR**
+  - **Spain (`es`):** **5.0% CTR**
+  - **Brazil (`pt`):** **3.8% CTR**
+  - **Germany (`de`):** **46 impressions at average position 7.13 with 0 clicks** — high-visibility CTR gap addressed first in Round 1 via native 2027 titles, free/no-login hooks, and localized FAQ rich snippets.
+- **Anti-Pattern to Avoid (B2B API-Routing Traffic):**
+  - Queries like `"ai companies with budget-friendly prompt routing"` and `"routing llm calls by expense"` attract enterprise LLM API gateway / LiteLLM-style infra researchers rather than Prompt Router's core consumer multi-tab prompt-dispatch users.
+  - **Policy:** Do not create new B2B API-cost-routing content or optimize titles around API inference gateways; focus new product and SEO investment on consumer multi-AI research workflows (Stocks, Personal Finance, and high-intent verticals).
+
+---
+
+## Completed — Round 1 (Step 1: SEO/CTR Quick Wins & Schema Fixes)
+
+- [x] **Updated `/stocks` (`stocks.html`):**
+  - Refreshed `<title>`, `meta[name="description"]`, Open Graph, Twitter Card, and `WebPage` JSON-LD to `2027` with high-CTR cues (`24 free AI prompts`, `10-K`, `DCF`, `Earnings`, `Perplexity`, `no login`).
+  - Fixed `BreadcrumbList` JSON-LD bug (`https://prompt-router.pages.dev/sales` → `https://prompt-router.pages.dev/stocks`).
+  - Added 4-question `FAQPage` JSON-LD schema covering prompt selection, model pairing (live-search vs. reasoning), multi-AI dispatch, and local-first privacy.
+  - Updated stale example filing/quarter periods (`FY 2026 10-K or Q1 2027 10-Q`, `Q4 2026 / Q1 2027`, `Q1 2027 / FY 2027`) in both SSR HTML cards and `DEV_PROMPTS` JS array (preserving 100% parity and 316 total prompts).
+- [x] **Updated `/finance` (`finance.html`):**
+  - Refreshed `<title>`, `meta[name="description"]`, Open Graph, Twitter Card, and `WebPage` JSON-LD to `2027` (`Budget, Debt & ETFs`, `50/30/20`, `FI/RE`, `no login`).
+  - Fixed `BreadcrumbList` JSON-LD bug (`https://prompt-router.pages.dev/sales` → `https://prompt-router.pages.dev/finance`).
+  - Added 4-question `FAQPage` JSON-LD schema covering budgeting/investing prompts, debt payoff workflows, local-first privacy + sensitive-data guidance, and zero-account free access.
+- [x] **Multilingual Metadata & Visible FAQs (`js/lib-locales.js` + `_worker.js` + `stocks.html` + `finance.html`):**
+  - Tightened `LIB_LOCALES.stocks` and `LIB_LOCALES.finance` titles (≤ 65 chars) and descriptions (≤ 155 chars) across all 7 languages (`en`, `es`, `tr`, `fr`, `de`, `it`, `pt`) with `2027` and free/no-login hooks so SERP snippets avoid truncation (targeting DE CTR lift at pos 7.13).
+  - Rendered visible collapsible `<details class="faq-item">` FAQ sections matching the `FAQPage` JSON-LD on `stocks.html` and `finance.html`, with localized Edge SSR rendering (`#lbl-faq`, `#faqList`, and `FAQPage` schema) in `_worker.js`.
+- [x] **Internal Link & Count Parity (`faq.html`, `README.md`, `scripts/generate-seo.js`):**
+  - Updated `faq.html` copy and `FAQPage` JSON-LD from 11 libraries / 260+ prompts to 13 libraries / 310+ prompts with direct links to `/stocks` and `/finance`.
+  - Updated `README.md` library inventory, structure tree, and sitemap summary; added `/de/stocks` and `/it/finance` example endpoints in `scripts/generate-seo.js`.
+- [x] **Automated Regression Coverage (`test/test_router.js`):**
+  - Added assertions for all 13 `BreadcrumbList` canonicals, 2027 titles and `FAQPage` JSON-LD on `stocks.html` / `finance.html`, 7-language `LIB_LOCALES` parity, mocked `HTMLRewriter` Edge SSR injection for `/de/stocks` and `/it/finance`, and `faq.html` internal links.
+
+---
+
+## Round 1.5 (Blog Queue Triage, Material Design 3 Finish, Menu Priority & Quick Prompts — Before Round 2)
+
+### Objective
+Publish the ready-made investing/finance article, prevent off-niche blog dilution, and land the nearly complete Material Design 3 redesign (`feat/material-design`) + navigation upgrades before building Round 2 interactive components.
+
+### Scope
+1. **Blog Queue Triage (Completed):**
+   - [x] **Published `queue/01-stocks-and-personal-finance-prompts` (`blog-stocks-and-personal-finance-prompts.html`):** Refreshed dates to `2026-12-12`, tightened `<title>` to `<= 65` chars, added `/finance` CTA link alongside `/stocks`, wired into `blog.html` / `sw.js` / `llms*.txt` / `sitemap.xml`, and deleted the merged `queue/01` branch.
+   - [x] **Enabled Daily Auto-Publishing (`queue/02`–`queue/10`) & Fixed CI:** Updated `.github/workflows/publish-post.yml` to daily `cron: '0 0 * * *'` on Node `22`, added a mock `navigator` in `test/test_router.js`, added live UTC publish-date stamping in `scripts/publish-next-post.js`, and added dynamic blog indexing in `scripts/generate-seo.js`.
+2. **Finish & Merge Material Design 3 Redesign (`feat/material-design`):**
+   - Complete final visual QA across the 17 existing commits on `feat/material-design` (~90% complete), rebase onto `main` after Round 1 (`feat/seo-stocks-finance-step1`) merges, and merge to `main`.
+   - Landing M3 before Round 2 prevents styling the new Ticker/Finance Context Bars twice or resolving 50-file merge conflicts later.
+3. **Navigation Priority & Quick Prompts (Bundled into the M3 Finish Pass):**
+   - **Promote `/stocks` & `/finance` in Navigation:** Move **Stock Analysis** and **Personal Finance** from #12/#13 to **#1/#2** in `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across app/library HTML pages so homepage and mobile users see the winning vertical immediately.
+   - **Append 2 Quick Prompts (`t_10` & `t_11`):** Add **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) to the end of `LOCALES.*.templates` (preserving existing users' `t_0`–`t_9` `localStorage` pins) across `js/locales.js`, `_worker.js`, `scripts/generate-seo.js` (update 10 → 12 core templates), `test/test_router.js`, and app HTML pages.
+
+---
+
+## Round 2 (Step 2: Core Product Value — Interactive Ticker & Finance Context Bar + Multi-AI Verification Presets)
+
+### Objective
+Built directly on top of the merged Material Design 3 UI from Round 1.5, eliminate manual bracket editing (`[Ticker]`, `[Company]`, `[Price]`, `[Income]`, `[Goal]`) and turn single-model clicks into structured multi-AI verification workflows.
+
+### Scope & UX Specification
+1. **Stock Context Bar (on `/stocks`):**
+   - Compact toolbar above `#cats` with inputs for `Ticker / Company` (e.g., `NVDA` / `Microsoft`), `Filing Period` (e.g., `Q1 2027`), `Share Price`, and `Peers`.
+   - Clicking any prompt card auto-interpolates matching placeholders (`[Ticker]`, `[Company / Ticker]`, `[Company Name / Ticker]`, `[Price]`, `[Peers]`) live into `#prompt` without mutating the underlying template definitions.
+   - **Local Watchlist Chips (`localStorage` key: `pr_stocks_ctx`):** Save up to 8 pinned tickers/context profiles locally in the browser; clicking a chip switches the active ticker context immediately.
+2. **Personal Finance Context Bar (on `/finance`):**
+   - Compact toolbar with optional rounded inputs (`Monthly Net Income`, `Currency`, `Savings Rate / Goal`, `Top Debt APR`).
+   - Privacy reminder badge (`Local-only in browser — use rounded figures, never account numbers`).
+   - **Local Profile Persistence (`localStorage` key: `pr_finance_ctx`):** Persists non-sensitive rounded parameters across sessions with a one-click `Reset` button.
+3. **Multi-AI Verification Presets (Research Pairs):**
+   - Preset action bar on `/stocks` and `/finance` (and reusable via `js/prompt.js`) with curated 2-tab / 3-tab launch combos:
+     - **Fact-Check + Reasoning:** `Perplexity + Claude` (live filings/prices + financial modeling).
+     - **Consensus Cross-Check:** `ChatGPT + Gemini + DeepSeek` (compare valuation math & spot hallucinations).
+   - Graceful popup-blocker fallback: if browser blocks secondary tabs, copy prompt to clipboard and surface a crisp toast with clickable fallback links.
+
+### Files to Touch
+- `stocks.html`
+- `finance.html`
+- `js/prompt.js`
+- `css/prompt.css`
+- `js/lib-locales.js` (localized context-bar labels, placeholders, and preset button strings across all 7 languages)
+
+### Acceptance Criteria
+- Filling `Ticker = AAPL` and clicking any `/stocks` card populates `AAPL` cleanly in `#prompt` while keeping the `316` base prompt count unchanged.
+- Watchlist chips and finance context survive page reload via `localStorage` and clear cleanly via Reset.
+- Multi-AI Verification Preset opens the selected providers with prefilled prompt (or displays accessible fallback links if popups are blocked).
+- All CSS uses existing design tokens (zero raw `px`/`rem` font-size drift) and passes `npm test` (HTMLHint, ESLint, and route/schema tests).
+
+---
+
+## Round 3 (Step 3: Guided Research Playbooks & Chains)
+
+### Objective
+Increase session depth, repeat visits, and multi-prompt engagement by turning standalone templates into step-by-step research chains.
+
+### Scope
+1. **5-Step Equity Due-Diligence Checklist on `/stocks`:**
+   - Guided sequence: `1. 10-K / 10-Q Teardown` → `2. Economic Moat Audit` → `3. Reverse DCF Expectations` → `4. Earnings Call Q&A` → `5. Pre-Mortem & Exit Plan`.
+   - Tracks completion per active ticker in `localStorage` (`pr_stocks_checklist`) so investors can pause and resume research on any stock.
+   - Optional "Carry forward thesis notes" snippet box that appends the user's brief summary into the next step's prompt.
+2. **3-Step 2027 Money Reset Playbook on `/finance`:**
+   - Guided sequence: `1. 50/30/20 Budget & Subscription Audit` → `2. Debt Avalanche vs. Snowball Plan` → `3. Emergency Fund & Index ETF Allocation`.
+   - Tracks completion state in `localStorage` (`pr_finance_checklist`) with zero server telemetry.
+
+---
+
+## Round 4 (Step 4: Interactive Micro-Tool Sub-Pages & Proof Content)
+
+### Objective
+Capture high-intent calculator/builder queries and earn organic backlinks/social distribution without violating existing HTML asset/route guards (or while updating `test_router.js` & `generate-seo.js` intentionally if new static pages are introduced).
+
+### Scope
+1. **Interactive Prompt Builders (Sub-Pages or Dedicated Sections):**
+   - **Portfolio Review Prompt Builder:** Inputs for asset weights, sector exposure, and risk tolerance → generates a comprehensive rebalancing & correlation-risk prompt.
+   - **Reverse DCF Assumption Builder:** Inputs for Market Cap, FCF, WACC, and Terminal Growth → builds an exact expectations-investing prompt ready for Claude/ChatGPT/DeepSeek.
+   - **50/30/20 + Debt Payoff Prompt Builder:** Structured form generating an amortization + cash-flow optimization prompt.
+2. **Flagship Proof Content (Community Distribution):**
+   - Publish a deep-dive **AI Model Showdown** blog post: *ChatGPT vs. Claude vs. Perplexity vs. DeepSeek on a Real 2027 Earnings Report* — showing side-by-side strengths (citation accuracy, DCF math, bear-case rigor) and linking directly into `/stocks` workflows for Reddit (`r/investing`, `r/ValueInvesting`, `r/SecurityAnalysis`), Hacker News, and X/LinkedIn sharing.
+
+---
+
+## Round 5 (Step 5: Deep Cultural Localization & Custom Domain Evaluation)
+
+### Objective
+Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US-centric terms into locally native investing & personal finance workflows, and prepare brand authority infrastructure.
+
+### Scope
+1. **Market-Specific Prompt Localization (`data/prompts/` + `js/lib-locales.js`):**
+   - **Germany (`de`):** ETF-Sparplan, DAX/MDAX, Depot-Rebalancing, Freistellungsauftrag / Vorabpauschale, Riester/Rürup vs. MSCI World.
+   - **Brazil / Portugal (`pt`):** B3 stocks, FIIs (Fundos Imobiliários), Tesouro Direto, CDI/Selic benchmarks, Dividend Yield / JCP.
+   - **Italy (`it`):** PAC su ETF (Piano di Accumulo), BTP / Titoli di Stato, Fondo Pensione vs. TFR, tassazione 26% vs. 12,5%.
+   - **Spain (`es`):** Fondos indexados (traspasos sin peaje fiscal), IBEX 35, Letras del Tesoro, planificación fiscal IRPF.
+2. **Custom Domain & 301 Migration Checklist (Evaluate before executing):**
+   - Register/configure dedicated domain (e.g., `promptrouter.app` or `.io`) in Cloudflare Pages.
+   - Verify canonical tags, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `_worker.js` `BASE_URL`, and `og:url` updates.
+   - Configure edge **301 wildcard redirects** from `https://prompt-router.pages.dev/*` → `https://<custom-domain>/*` preserving path and clean URLs.
+   - Submit **Change of Address** in Google Search Console and re-submit updated sitemap.
+3. **KPI Tracking Checkpoints (GSC & Analytics):**
+   - **Day 30 Check:** Compare `/de/stocks` and `/de/finance` CTR vs. baseline `0%` (46 imp @ pos 7.13); verify `FAQPage` rich result impressions in GSC Enhancements.
+   - **Day 60 Check:** Track non-homepage clicks on `/stocks` and `/finance` across all 7 languages (target: 2× baseline from 12 clicks/28d to 24+ clicks/28d) and monitor Round 2 context-bar adoption.
+   - **Day 90 Check:** Evaluate top-performing country verticals (`it`, `es`, `pt`, `de`, `en`), review Round 4 showdown referral traffic, and finalize custom-domain migration go/no-go decision.

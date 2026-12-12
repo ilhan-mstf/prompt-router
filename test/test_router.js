@@ -439,11 +439,12 @@ it('Theme behavior automatically follows OS appearance and correctly manages ses
     addEventListener() {}
   };
 
-  const fn = new Function('window', 'document', 'localStorage', 'sessionStorage', 'URLSearchParams', `
+  const mockNavigator = { language: 'en', languages: ['en'], clipboard: { writeText: async () => {} } };
+  const fn = new Function('window', 'document', 'localStorage', 'sessionStorage', 'URLSearchParams', 'navigator', `
     ${fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8')}
     return { initTheme, toggleTheme, getSystemTheme };
   `);
-  const { initTheme, toggleTheme } = fn(mockWindow, mockDoc, localStorage, sessionStorage, class { get() { return null; } });
+  const { initTheme, toggleTheme } = fn(mockWindow, mockDoc, localStorage, sessionStorage, class { get() { return null; } }, mockNavigator);
 
   // 1. Legacy localStorage override is purged and system dark is adopted
   initTheme();
@@ -1078,6 +1079,146 @@ it('Sidebar section badges adhere to M3 badge specifications and tokens', () => 
   assert.strictEqual(promptCSS.includes('font-size: var(--text-sm)'), true, '.section-badge must use font-size: var(--text-sm)');
   assert.strictEqual(promptCSS.includes('border-radius: var(--md-shape-corner-medium, 12px)'), true, '.section-badge must use standardized 12px border-radius');
   assert.strictEqual(promptCSS.includes('padding: 2px 7px'), true, '.section-badge must use padding: 2px 7px');
+});
+
+// ─────────────────────────────────────────────────────────────
+// 15. Stocks & Finance SEO, Schema & Localized FAQ Regression Guards
+// ─────────────────────────────────────────────────────────────
+console.log('\n📈 15. Stocks & Finance SEO, Schema & Localized FAQ Guards:');
+
+it('Every library HTML page has matching canonical BreadcrumbList item URL', () => {
+  VALID_LIBS.forEach(lib => {
+    const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+    const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    const schemas = ldMatches.map(m => JSON.parse(m[1]));
+    const webPage = schemas.find(s => s['@type'] === 'WebPage');
+    assert.ok(webPage, `Missing WebPage JSON-LD in ${lib}.html`);
+    assert.strictEqual(
+      webPage.breadcrumb.itemListElement[1].item,
+      `https://prompt-router.pages.dev/${lib}`,
+      `Breadcrumb item mismatch in ${lib}.html`
+    );
+  });
+});
+
+it('stocks.html and finance.html titles use 2027 (not 2026), include valid FAQPage JSON-LD, and render matching visible FAQs', () => {
+  ['stocks', 'finance'].forEach(lib => {
+    const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+    const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+    assert.ok(titleMatch, `Missing <title> in ${lib}.html`);
+    assert.strictEqual(titleMatch[1].includes('2027'), true, `<title> in ${lib}.html must include 2027`);
+    assert.strictEqual(titleMatch[1].includes('2026'), false, `<title> in ${lib}.html must not contain stale 2026`);
+
+    const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    const schemas = ldMatches.map(m => JSON.parse(m[1]));
+    const faqPage = schemas.find(s => s['@type'] === 'FAQPage');
+    assert.ok(faqPage, `Missing FAQPage JSON-LD in ${lib}.html`);
+    assert.strictEqual(Array.isArray(faqPage.mainEntity) && faqPage.mainEntity.length >= 3, true, `FAQPage in ${lib}.html must have >= 3 questions`);
+
+    const faqListMatch = html.match(/<div class="faq-list" id="faqList">([\s\S]*?)<\/div>\s*<\/section>/);
+    assert.ok(faqListMatch, `Missing visible #faqList in ${lib}.html`);
+    assert.strictEqual(faqListMatch[1].includes('<details class="faq-item">'), true, `Missing <details class="faq-item"> in ${lib}.html`);
+    const decodedFaqText = faqListMatch[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"');
+    faqPage.mainEntity.forEach(q => {
+      assert.strictEqual(decodedFaqText.includes(q.name), true, `Visible #faqList in ${lib}.html missing FAQ question: ${q.name}`);
+    });
+  });
+});
+
+it('LIB_LOCALES.stocks and LIB_LOCALES.finance include SERP-safe 2027 titles/descriptions and >= 3 native FAQs for all 7 languages', () => {
+  ['stocks', 'finance'].forEach(lib => {
+    SUPPORTED_LANGS.forEach(lang => {
+      const meta = LIB_LOCALES[lib][lang];
+      assert.strictEqual(meta.title.includes('2027'), true, `LIB_LOCALES.${lib}.${lang}.title must include 2027`);
+      assert.strictEqual(meta.title.length <= 65, true, `LIB_LOCALES.${lib}.${lang}.title exceeds 65 chars (${meta.title.length})`);
+      assert.strictEqual(meta.desc.includes('2027'), true, `LIB_LOCALES.${lib}.${lang}.desc must include 2027`);
+      assert.strictEqual(meta.desc.length <= 155, true, `LIB_LOCALES.${lib}.${lang}.desc exceeds 155 chars (${meta.desc.length})`);
+      assert.strictEqual(Array.isArray(meta.faqs) && meta.faqs.length >= 3, true, `LIB_LOCALES.${lib}.${lang}.faqs must have >= 3 Q&As`);
+      meta.faqs.forEach((item, idx) => {
+        assert.strictEqual(typeof item.q === 'string' && item.q.length > 5, true, `Invalid FAQ question ${idx} in ${lib}.${lang}`);
+        assert.strictEqual(typeof item.a === 'string' && item.a.length > 10, true, `Invalid FAQ answer ${idx} in ${lib}.${lang}`);
+      });
+    });
+  });
+});
+
+await itAsync('Edge worker injects localized FAQPage, WebPage, ItemList JSON-LD and visible FAQ HTML for /de/stocks and /it/finance', async () => {
+  const OriginalHTMLRewriter = globalThis.HTMLRewriter;
+  globalThis.HTMLRewriter = class MockHTMLRewriter {
+    constructor() { this.handlers = []; }
+    on(selector, handler) {
+      this.handlers.push({ selector, handler });
+      return this;
+    }
+    transform() {
+      let headAppended = '';
+      let faqLabel = '';
+      let faqList = '';
+      for (const { selector, handler } of this.handlers) {
+        if (typeof handler.element === 'function') {
+          const mockEl = {
+            setAttribute() {},
+            setInnerContent(content) {
+              if (selector === 'span#lbl-faq') faqLabel = content;
+              if (selector === 'div#faqList') faqList = content;
+            },
+            getAttribute() { return null; },
+            remove() {},
+            append(content) {
+              if (selector === 'head') headAppended += content;
+            }
+          };
+          handler.element(mockEl);
+        }
+      }
+      return new Response(`<!DOCTYPE html><html><head>${headAppended}</head><body><span id="lbl-faq">${faqLabel}</span><div id="faqList">${faqList}</div></body></html>`, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' }
+      });
+    }
+  };
+
+  try {
+    for (const [route, expectedCanonical, expectedFaqHeading] of [
+      ['https://prompt-router.pages.dev/de/stocks', 'https://prompt-router.pages.dev/de/stocks', 'Häufig gestellte Fragen'],
+      ['https://prompt-router.pages.dev/it/finance', 'https://prompt-router.pages.dev/it/finance', 'Domande Frequenti']
+    ]) {
+      const res = await worker.fetch(new Request(route), mockEnv);
+      assert.strictEqual(res.status, 200);
+      const html = await res.text();
+      const ldMatches = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+      const schemas = ldMatches.map(m => JSON.parse(m[1]));
+
+      const webPage = schemas.find(s => s['@type'] === 'WebPage');
+      const itemList = schemas.find(s => s['@type'] === 'ItemList');
+      const faqPage = schemas.find(s => s['@type'] === 'FAQPage');
+
+      assert.ok(webPage, `Missing WebPage JSON-LD for ${route}`);
+      assert.strictEqual(webPage.breadcrumb.itemListElement[1].item, expectedCanonical, `Wrong localized breadcrumb for ${route}`);
+      assert.ok(itemList && itemList.numberOfItems === 24, `Expected 24 ItemList items for ${route}`);
+      assert.ok(faqPage && Array.isArray(faqPage.mainEntity) && faqPage.mainEntity.length >= 3, `Missing or incomplete FAQPage JSON-LD for ${route}`);
+      assert.strictEqual(html.includes(`<span id="lbl-faq">${expectedFaqHeading}</span>`), true, `Missing localized FAQ heading for ${route}`);
+      assert.strictEqual(html.includes('<details class="faq-item">'), true, `Missing localized visible FAQ items for ${route}`);
+    }
+  } finally {
+    if (OriginalHTMLRewriter === undefined) {
+      delete globalThis.HTMLRewriter;
+    } else {
+      globalThis.HTMLRewriter = OriginalHTMLRewriter;
+    }
+  }
+});
+
+it('faq.html links to /stocks and /finance and documents both domains in FAQPage JSON-LD', () => {
+  const faqHtml = fs.readFileSync(path.join(ROOT, 'faq.html'), 'utf-8');
+  assert.strictEqual(faqHtml.includes('href="/stocks"'), true, 'faq.html missing /stocks link');
+  assert.strictEqual(faqHtml.includes('href="/finance"'), true, 'faq.html missing /finance link');
+  const ldMatch = faqHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'Missing FAQPage JSON-LD in faq.html');
+  const faqSchema = JSON.parse(ldMatch[1]);
+  const libAnswer = faqSchema.mainEntity.map(q => q.acceptedAnswer.text).join(' ');
+  assert.strictEqual(libAnswer.includes('Stock Analysis'), true, 'faq.html JSON-LD missing Stock Analysis');
+  assert.strictEqual(libAnswer.includes('Personal Finance'), true, 'faq.html JSON-LD missing Personal Finance');
 });
 
 // ─────────────────────────────────────────────────────────────

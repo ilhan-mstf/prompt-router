@@ -110,25 +110,25 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/blog</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/faq</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -235,6 +235,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://prompt-router.pages.dev/blog-stocks-and-personal-finance-prompts</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://prompt-router.pages.dev/blog-student-prompts</loc>
     <lastmod>2026-10-06</lastmod>
     <changefreq>monthly</changefreq>
@@ -314,13 +320,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -392,13 +398,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -470,13 +476,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -548,13 +554,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -626,13 +632,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -704,13 +710,13 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/stocks</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/finance</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
