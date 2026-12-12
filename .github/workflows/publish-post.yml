@@ -1,9 +1,9 @@
 name: Publish Scheduled Blog Post
 
 on:
-  schedule:
-    # Runs at 00:00 UTC every 2 days
-    - cron: '0 0 */2 * *'
+  # Paused scheduled auto-publishing so off-niche queue branches are only published manually
+  # schedule:
+  #   - cron: '0 0 */2 * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       - name: Set up Python

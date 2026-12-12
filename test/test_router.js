@@ -439,11 +439,12 @@ it('Theme behavior automatically follows OS appearance and correctly manages ses
     addEventListener() {}
   };
 
-  const fn = new Function('window', 'document', 'localStorage', 'sessionStorage', 'URLSearchParams', `
+  const mockNavigator = { language: 'en', languages: ['en'], clipboard: { writeText: async () => {} } };
+  const fn = new Function('window', 'document', 'localStorage', 'sessionStorage', 'URLSearchParams', 'navigator', `
     ${fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8')}
     return { initTheme, toggleTheme, getSystemTheme };
   `);
-  const { initTheme, toggleTheme } = fn(mockWindow, mockDoc, localStorage, sessionStorage, class { get() { return null; } });
+  const { initTheme, toggleTheme } = fn(mockWindow, mockDoc, localStorage, sessionStorage, class { get() { return null; } }, mockNavigator);
 
   // 1. Legacy localStorage override is purged and system dark is adopted
   initTheme();
