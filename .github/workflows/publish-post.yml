@@ -1,9 +1,9 @@
 name: Publish Scheduled Blog Post
 
 on:
-  # Paused scheduled auto-publishing so off-niche queue branches are only published manually
-  # schedule:
-  #   - cron: '0 0 */2 * *'
+  schedule:
+    # Runs daily at 00:00 UTC to publish one queued blog post per day
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:

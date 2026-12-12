@@ -53,7 +53,7 @@ Publish the ready-made investing/finance article, prevent off-niche blog dilutio
 ### Scope
 1. **Blog Queue Triage (Completed):**
    - [x] **Published `queue/01-stocks-and-personal-finance-prompts` (`blog-stocks-and-personal-finance-prompts.html`):** Refreshed dates to `2026-12-12`, tightened `<title>` to `<= 65` chars, added `/finance` CTA link alongside `/stocks`, wired into `blog.html` / `sw.js` / `llms*.txt` / `sitemap.xml`, and deleted the merged `queue/01` branch.
-   - [x] **Paused `queue/02`–`queue/10` & Fixed CI:** Switched `.github/workflows/publish-post.yml` from scheduled cron to manual `workflow_dispatch`, bumped Node `20` → `22`, and added a mock `navigator` in `test/test_router.js` so CI passes cleanly.
+   - [x] **Enabled Daily Auto-Publishing (`queue/02`–`queue/10`) & Fixed CI:** Updated `.github/workflows/publish-post.yml` to daily `cron: '0 0 * * *'` on Node `22`, added a mock `navigator` in `test/test_router.js`, added live UTC publish-date stamping in `scripts/publish-next-post.js`, and added dynamic blog indexing in `scripts/generate-seo.js`.
 2. **Finish & Merge Material Design 3 Redesign (`feat/material-design`):**
    - Complete final visual QA across the 17 existing commits on `feat/material-design` (~90% complete), rebase onto `main` after Round 1 (`feat/seo-stocks-finance-step1`) merges, and merge to `main`.
    - Landing M3 before Round 2 prevents styling the new Ticker/Finance Context Bars twice or resolving 50-file merge conflicts later.

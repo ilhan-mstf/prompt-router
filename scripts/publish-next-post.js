@@ -91,7 +91,28 @@ export function wireUnlinkedBlogPosts() {
     if (hasCard) continue;
 
     log(`Wiring unindexed blog post into blog.html and sw.js: ${file}`);
-    const postHtml = fs.readFileSync(path.join(ROOT, file), 'utf-8');
+    let postHtml = fs.readFileSync(path.join(ROOT, file), 'utf-8');
+
+    // Stamp today's UTC publish date onto the post before extracting card metadata
+    const now = new Date();
+    const isoDate = now.toISOString().slice(0, 10);
+    const humanDate = now.toLocaleDateString('en-US', {
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+
+    const stampedHtml = postHtml
+      .replace(/(<meta\s+property="article:published_time"\s+content=")[^"]*(")/i, `$1${isoDate}$2`)
+      .replace(/("datePublished"\s*:\s*")[^"]*(")/g, `$1${isoDate}$2`)
+      .replace(/("dateModified"\s*:\s*")[^"]*(")/g, `$1${isoDate}$2`)
+      .replace(/(<span\s+class="article-date">)[^<]*(<\/span>)/i, `$1${humanDate}$2`);
+
+    if (stampedHtml !== postHtml) {
+      postHtml = stampedHtml;
+      fs.writeFileSync(path.join(ROOT, file), postHtml, 'utf-8');
+    }
 
     // Extract title
     let title = slug;
@@ -120,12 +141,10 @@ export function wireUnlinkedBlogPosts() {
     }
 
     // Extract date
-    let dateStr = '';
+    let dateStr = humanDate;
     const dateMatch = postHtml.match(/<span class="article-date">([^<]*)<\/span>/);
-    if (dateMatch) {
+    if (dateMatch && dateMatch[1].trim()) {
       dateStr = dateMatch[1].trim();
-    } else {
-      dateStr = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
     }
 
     // Format HTML card
@@ -134,7 +153,7 @@ export function wireUnlinkedBlogPosts() {
         <span class="cat-pill">${cat}</span>
         <span class="post-card-date">${dateStr}</span>
       </div>
-      <h3 class="post-card-title">${title.replace(/&/g, '&amp;')}</h3>
+      <h3 class="post-card-title">${title.replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, '&amp;')}</h3>
       <p class="post-card-desc">${desc}</p>
       <div class="post-card-footer">
         <span class="post-card-arrow">Read article &nearr;</span>

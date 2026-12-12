@@ -64,6 +64,12 @@ function getGitDate(filePath, fallbackDate) {
   try {
     const fullPath = path.isAbsolute(filePath) ? filePath : path.join(ROOT, filePath);
     if (!fs.existsSync(fullPath)) return fallbackDate;
+    const dirty = execSync(`git status --porcelain -- "${fullPath}"`, {
+      cwd: ROOT,
+      encoding: 'utf-8',
+      stdio: ['pipe', 'pipe', 'ignore']
+    }).trim();
+    if (dirty) return fallbackDate;
     const dateStr = execSync(`git log -1 --format="%as" -- "${fullPath}"`, {
       cwd: ROOT,
       encoding: 'utf-8',
@@ -73,6 +79,27 @@ function getGitDate(filePath, fallbackDate) {
   } catch {
     return fallbackDate;
   }
+}
+
+function getBlogCount() {
+  return fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html')).length;
+}
+
+function appendMissingBlogArticles(txt) {
+  const blogFiles = fs.readdirSync(ROOT)
+    .filter(f => f.startsWith('blog-') && f.endsWith('.html'))
+    .sort();
+  for (const file of blogFiles) {
+    const slug = file.replace('.html', '');
+    if (txt.includes(`${BASE_URL}/${slug}`)) continue;
+    const html = fs.readFileSync(path.join(ROOT, file), 'utf-8');
+    const titleMatch = html.match(/<title>(.*?)<\/title>/i);
+    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    const title = (titleMatch ? titleMatch[1].split(/[|—]/)[0] : slug).replace(/&amp;/g, '&').trim();
+    const desc = (descMatch ? descMatch[1] : 'Prompt engineering guide.').replace(/&amp;/g, '&').trim();
+    txt += `- [${title}](${BASE_URL}/${slug}): ${desc}\n`;
+  }
+  return txt;
 }
 
 export function generateSitemap() {
@@ -247,7 +274,7 @@ export function generateLlmsTxt() {
   txt += `- [Meta AI Integration Guide](${BASE_URL}/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.\n`;
   txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 260+ battle-tested AI prompts across 11 professional domains.\n`;
   txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, and 11 AI models.\n`;
-  txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all 20 prompt engineering articles, model comparisons, and cost optimization guides.\n`;
+  txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all ${getBlogCount()} prompt engineering articles, model comparisons, and cost optimization guides.\n`;
   txt += `- [AI for Stock Analysis & Personal Finance](${BASE_URL}/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.\n`;
   txt += `- [Customer Support Prompts Guide](${BASE_URL}/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.\n`;
   txt += `- [Budget-Friendly Prompt Routing](${BASE_URL}/blog-budget-prompt-routing): How top AI companies cut inference costs by up to 85% using model cascades and small models.\n`;
@@ -265,6 +292,7 @@ export function generateLlmsTxt() {
   txt += `- [Legal Prompts Guide](${BASE_URL}/blog-legal-prompts): Legal prompt engineering recipes.\n`;
   txt += `- [Sales Prompts Guide](${BASE_URL}/blog-sales-prompts): B2B sales prompt engineering recipes.\n`;
   txt += `- [Student Prompts Guide](${BASE_URL}/blog-student-prompts): Academic prompt engineering recipes.\n`;
+  txt = appendMissingBlogArticles(txt);
 
   const llmsPath = path.join(ROOT, 'llms.txt');
   fs.writeFileSync(llmsPath, txt, 'utf-8');
@@ -342,7 +370,7 @@ export function generateLlmsFullTxt() {
   txt += `- [Meta AI Integration Guide](${BASE_URL}/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.\n`;
   txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 260+ battle-tested AI prompts across 11 professional domains.\n`;
   txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, and 11 AI models.\n`;
-  txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all 20 prompt engineering articles, model comparisons, and cost optimization guides.\n`;
+  txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all ${getBlogCount()} prompt engineering articles, model comparisons, and cost optimization guides.\n`;
   txt += `- [AI for Stock Analysis & Personal Finance](${BASE_URL}/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.\n`;
   txt += `- [Customer Support Prompts Guide](${BASE_URL}/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.\n`;
   txt += `- [Budget-Friendly Prompt Routing](${BASE_URL}/blog-budget-prompt-routing): How top AI companies cut inference costs by up to 85% using model cascades and small models.\n`;
@@ -360,6 +388,7 @@ export function generateLlmsFullTxt() {
   txt += `- [Legal Prompts Guide](${BASE_URL}/blog-legal-prompts): Plain-language translation and contract clause review guidelines.\n`;
   txt += `- [Sales Prompts Guide](${BASE_URL}/blog-sales-prompts): B2B sales prompts for cold prospecting, discovery, and objection handling.\n`;
   txt += `- [Student Prompts Guide](${BASE_URL}/blog-student-prompts): Study partner and academic tutor prompt frameworks.\n`;
+  txt = appendMissingBlogArticles(txt);
 
   const fullPath = path.join(ROOT, 'llms-full.txt');
   fs.writeFileSync(fullPath, txt, 'utf-8');
