@@ -26,6 +26,16 @@ const ASSETS_TO_HASH = [
   { dir: 'js',  file: 'prompt.js', ext: '.js',   prefix: 'prompt' },
 ];
 
+function minifyCSS(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/;}/g, '}')
+    .trim();
+}
+
 function getHash(content) {
   return crypto.createHash('md5').update(content).digest('hex').slice(0, 8);
 }
@@ -53,7 +63,10 @@ export function build() {
       throw new Error(`Source asset not found: ${srcPath}`);
     }
 
-    const content = fs.readFileSync(srcPath);
+    let content = fs.readFileSync(srcPath);
+    if (item.ext === '.css') {
+      content = Buffer.from(minifyCSS(content.toString('utf-8')), 'utf-8');
+    }
     const hash = getHash(content);
     const hashedFileName = `${item.prefix}.${hash}${item.ext}`;
     const hashedPath = path.join(ROOT, item.dir, hashedFileName);
@@ -134,11 +147,11 @@ export function build() {
       swContent = swContent.replace(pattern, `'${targetHashedUrl}'`);
     }
 
-    // Ensure cache version is updated to pr-v9
-    swContent = swContent.replace(/const CACHE_NAME = 'pr-v[0-9]+';/, "const CACHE_NAME = 'pr-v9';");
+    // Ensure cache version is updated to pr-v10
+    swContent = swContent.replace(/const CACHE_NAME = 'pr-v[0-9]+';/, "const CACHE_NAME = 'pr-v10';");
 
     fs.writeFileSync(swPath, swContent, 'utf-8');
-    console.log('  ✓ Updated sw.js with hashed CORE_ASSETS and bumped CACHE_NAME to pr-v9');
+    console.log('  ✓ Updated sw.js with hashed CORE_ASSETS and bumped CACHE_NAME to pr-v10');
   }
 
   console.log('🎉 Build complete! All assets fingerprinted successfully.\n');

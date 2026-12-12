@@ -581,11 +581,12 @@ it('prompt.css and mockup.html ensure .canvas-container min-height keeps footer 
   assert.strictEqual(mockupHTML.includes('min-height: calc(100vh - var(--header-h));'), true, 'Missing canvas min-height in mockup.html');
 });
 
-it('prompt.css and mockup.html trim .active-badge with max-width and ellipsis to prevent line jump', () => {
+it('prompt.css and mockup.html trim active badge text with ellipsis while keeping close button visible', () => {
   const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
   const mockupHTML = fs.readFileSync(path.join(ROOT, 'mockup.html'), 'utf-8');
-  assert.strictEqual(promptCSS.includes('text-overflow: ellipsis;'), true, 'Missing text-overflow: ellipsis in prompt.css');
-  assert.strictEqual(promptCSS.includes('max-width: 160px;'), true, 'Missing max-width: 160px on .active-badge in prompt.css');
+  assert.strictEqual(/#activeBadgeText\s*\{[^}]*text-overflow:\s*ellipsis;/.test(promptCSS), true, 'Missing text-overflow: ellipsis on #activeBadgeText in prompt.css');
+  assert.strictEqual(/\.active-badge\s*\{[^}]*max-width:\s*100%;/.test(promptCSS), true, 'Missing max-width: 100% on .active-badge in prompt.css');
+  assert.strictEqual(/\.active-badge\s+\.chip-close\s*\{[^}]*flex-shrink:\s*0;/.test(promptCSS), true, 'Missing flex-shrink: 0 on .chip-close in prompt.css');
   assert.strictEqual(mockupHTML.includes('text-overflow: ellipsis;'), true, 'Missing text-overflow: ellipsis in mockup.html');
   assert.strictEqual(mockupHTML.includes('max-width: 160px;'), true, 'Missing max-width: 160px on .active-badge in mockup.html');
 });
@@ -809,9 +810,9 @@ it('All application pages, library pages, blog index and blog posts include cent
 // ─────────────────────────────────────────────────────────────
 console.log('\n⚡ 11. Service Worker & Offline Resiliency:');
 
-it('sw.js precaches all blog posts and version bumped to pr-v9', () => {
+it('sw.js precaches all blog posts and version bumped to pr-v10', () => {
   const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
-  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v9';"), true, 'sw.js cache name is not pr-v9');
+  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v10';"), true, 'sw.js cache name is not pr-v10');
   const blogFiles = fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html'));
   blogFiles.forEach(file => {
     const cleanRoute = `/${file.replace('.html', '')}`;
@@ -1251,9 +1252,10 @@ it('Quick Prompts include 12 templates (t_0..t_11) across all 7 languages and st
   });
 });
 
-it('blog-stocks-and-personal-finance-prompts.html loads Material Symbols for M3 parity', () => {
+it('blog-stocks-and-personal-finance-prompts.html loads non-blocking M3 text fonts without unused icon font', () => {
   const html = fs.readFileSync(path.join(ROOT, 'blog-stocks-and-personal-finance-prompts.html'), 'utf-8');
-  assert.strictEqual(html.includes('Material+Symbols+Outlined'), true, 'blog-stocks-and-personal-finance-prompts.html missing M3 Material Symbols font');
+  assert.strictEqual(html.includes("media=\"print\" onload=\"this.media='all'\""), true, 'blog-stocks-and-personal-finance-prompts.html must load Google Fonts non-blocking');
+  assert.strictEqual(html.includes('Material+Symbols+Outlined'), false, 'blog-stocks-and-personal-finance-prompts.html should not download unused Material Symbols font');
 });
 
 // ─────────────────────────────────────────────────────────────
@@ -1261,12 +1263,12 @@ it('blog-stocks-and-personal-finance-prompts.html loads Material Symbols for M3 
 // ─────────────────────────────────────────────────────────────
 console.log('\n🧩 16. M3 Visual Parity, Search & Legacy Storage Guards:');
 
-it('Footer headings match .footer-links styling (uppercase, var(--text-sm), var(--text)) in core.css and prompt.css', () => {
+it('Footer headings match .footer-links sizing without forced uppercase in core.css and prompt.css', () => {
   for (const cssFile of ['css/core.css', 'css/prompt.css']) {
     const css = fs.readFileSync(path.join(ROOT, cssFile), 'utf-8');
     const fhMatch = css.match(/\.footer-heading\s*\{([^}]*)\}/);
     assert.ok(fhMatch, `Missing .footer-heading in ${cssFile}`);
-    assert.strictEqual(fhMatch[1].includes('text-transform: uppercase'), true, `${cssFile} .footer-heading must be uppercase`);
+    assert.strictEqual(fhMatch[1].includes('text-transform: uppercase'), false, `${cssFile} .footer-heading must not force uppercase`);
     assert.strictEqual(fhMatch[1].includes('font-size: var(--text-sm)'), true, `${cssFile} .footer-heading must use var(--text-sm)`);
     assert.strictEqual(fhMatch[1].includes('color: var(--text)'), true, `${cssFile} .footer-heading must use var(--text)`);
   }
@@ -1415,6 +1417,71 @@ it('js/prompt.js preserves legacy saved/history data and searches across all 4 s
   assert.strictEqual(api.getSaved().length, 0);
   api.clearHistory();
   assert.strictEqual(api.getHistory().length, 0);
+});
+
+it('App layout expands .canvas-container (flex: 1 0 auto) so footer never overlaps tall pages like /stocks', () => {
+  const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
+  assert.strictEqual(/\.canvas-container\s*\{[^}]*flex:\s*1\s+0\s+auto;/.test(promptCSS), true, '.canvas-container must use flex: 1 0 auto');
+});
+
+it('All 14 app and library pages unify #activeBadge markup with close button and ellipsis span', () => {
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    assert.strictEqual(html.includes('id="activeBadge"'), true, `${page} missing #activeBadge`);
+    assert.strictEqual(html.includes('id="activeBadgeText"'), true, `${page} missing #activeBadgeText`);
+    assert.strictEqual(html.includes('class="chip-close"'), true, `${page} missing .chip-close`);
+  });
+});
+
+it('Custom aligned language dropdown menu spans 100% width with zero horizontal offset', () => {
+  const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  assert.strictEqual(/\.lang-dropdown-menu\s*\{[^}]*left:\s*0;[^}]*right:\s*0;[^}]*width:\s*100%;/.test(promptCSS), true, '.lang-dropdown-menu must align flush (left: 0; right: 0; width: 100%)');
+  assert.strictEqual(promptJS.includes('function initCustomLangDropdown()'), true, 'js/prompt.js must define initCustomLangDropdown');
+  assert.strictEqual(promptJS.includes('syncLangDropdown(lang)'), true, 'js/prompt.js setLanguage must sync custom dropdown');
+});
+
+it('PageSpeed optimizations: non-blocking fonts, subsetted icons, CLS-safe icon boxes, and minified CSS', () => {
+  const coreCSS = fs.readFileSync(path.join(ROOT, 'css/core.css'), 'utf-8');
+  assert.strictEqual(/\.material-symbols-outlined\s*\{[^}]*width:\s*1em;[^}]*height:\s*1em;[^}]*overflow:\s*hidden;/.test(coreCSS), true, '.material-symbols-outlined must enforce 1em box for 0 CLS');
+
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  prodPages.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    assert.strictEqual(html.includes("media=\"print\" onload=\"this.media='all'\""), true, `${page} must load Google Fonts asynchronously`);
+    if (APP_PAGES.includes(page)) {
+      assert.strictEqual(html.includes('icon_names='), true, `${page} must load subsetted Material Symbols font`);
+    } else {
+      assert.strictEqual(html.includes('Material+Symbols+Outlined'), false, `${page} should not load unused Material Symbols font`);
+    }
+  });
+
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'asset-manifest.json'), 'utf-8'));
+  const coreMin = fs.readFileSync(path.join(ROOT, manifest['/css/core.css'].replace(/^\//, '')), 'utf-8');
+  const promptMin = fs.readFileSync(path.join(ROOT, manifest['/css/prompt.css'].replace(/^\//, '')), 'utf-8');
+  assert.strictEqual(coreMin.length < coreCSS.length, true, 'Hashed core CSS must be minified smaller than source');
+  assert.strictEqual(promptMin.length < fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8').length, true, 'Hashed prompt CSS must be minified smaller than source');
+});
+
+it('Accessibility guards: aria-hidden icons, unnested main landmark, and monotonic headings across all 36 pages', () => {
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  assert.strictEqual(/<span class="material-symbols-outlined item-icon"(?![^>]*aria-hidden)[^>]*>/.test(promptJS), false, 'Dynamic icons in js/prompt.js must include aria-hidden="true"');
+
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    assert.strictEqual(/<span\s+class="material-symbols-outlined(?![^>]*aria-hidden)[^>]*>/.test(html), false, `${page} contains .material-symbols-outlined missing aria-hidden="true"`);
+    assert.strictEqual(html.includes('<div class="main-workspace">'), true, `${page} must use <div class="main-workspace"> so <aside> is a top-level landmark`);
+    assert.strictEqual(html.includes('<main class="canvas-container" id="main-content">'), true, `${page} must use <main class="canvas-container" id="main-content">`);
+  });
+
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  prodPages.forEach(page => {
+    const clean = fs.readFileSync(path.join(ROOT, page), 'utf-8').replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+    const levels = [...clean.matchAll(/<h([1-6])\b/g)].map(m => +m[1]);
+    for (let i = 1; i < levels.length; i++) {
+      assert.strictEqual(levels[i] <= levels[i - 1] + 1, true, `${page} skips heading level h${levels[i - 1]} -> h${levels[i]}`);
+    }
+  });
 });
 
 // ─────────────────────────────────────────────────────────────

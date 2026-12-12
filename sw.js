@@ -1,14 +1,14 @@
 'use strict';
 
-const CACHE_NAME = 'pr-v9';
+const CACHE_NAME = 'pr-v10';
 
 const CORE_ASSETS = [
   '/',
   '/index.html',
-  '/css/core.fd201748.css',
-  '/css/prompt.1436089f.css',
+  '/css/core.7d992384.css',
+  '/css/prompt.7fe2c439.css',
   '/js/locales.45576c57.js',
-  '/js/prompt.4051b98d.js',
+  '/js/prompt.6358025d.js',
   '/site.webmanifest',
   '/clumsy.svg',
   '/favicon.ico',

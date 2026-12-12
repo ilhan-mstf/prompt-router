@@ -248,6 +248,7 @@ function clearActiveTemplate(e) {
   if (e) e.stopPropagation();
   activeItemId = null;
   updateActiveBadge(null);
+  clearCardSelections();
   renderSidebar();
 }
 
@@ -334,7 +335,7 @@ function renderSidebar() {
       qList.innerHTML = filteredTpls.map(t => `
         <button type="button" class="item-btn ${activeItemId === t.id ? 'active' : ''}" onclick="loadPromptById('${t.id}')">
           <div class="item-label-wrap">
-            <span class="material-symbols-outlined item-icon">bolt</span>
+            <span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span>
             <span class="item-title">${escapeHTML(t.label)}</span>
           </div>
           <span class="m3-state-layer"></span>
@@ -613,6 +614,7 @@ document.addEventListener('click', () => {
   const btn = document.getElementById('topbarNavDropdownBtn') || dd?.querySelector('.nav-dropdown-btn');
   if (dd) dd.classList.remove('open');
   if (btn) btn.setAttribute('aria-expanded', 'false');
+  closeLangDropdown();
 });
 
 /* ── Providers Grid Rendering ───────────────────────────────── */
@@ -731,6 +733,148 @@ function toggleTheme() {
 }
 
 /* ── Language Handling ───────────────────────────────────────── */
+function closeLangDropdown(restoreFocus) {
+  const wrap = document.querySelector ? document.querySelector('.lang-select-wrap') : null;
+  const btn = document.getElementById('langDropdownBtn');
+  if (wrap) wrap.classList.remove('open');
+  if (btn) {
+    btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) btn.focus();
+  }
+}
+
+function syncLangDropdown(lang) {
+  const langSel = document.getElementById('langSelect');
+  const lbl = document.getElementById('langDropdownLabel');
+  const menu = document.getElementById('langDropdownMenu');
+  if (!langSel || !lbl || !menu) return;
+  const opts = Array.from(langSel.options || []);
+  const activeOpt = opts.find(o => o.value === lang) || opts[0];
+  if (activeOpt) lbl.textContent = activeOpt.textContent;
+  menu.querySelectorAll('.lang-dropdown-option').forEach(item => {
+    item.setAttribute('aria-selected', item.dataset.lang === lang ? 'true' : 'false');
+  });
+}
+
+function initCustomLangDropdown() {
+  const langSel = document.getElementById('langSelect');
+  if (!langSel || !langSel.closest || !document.createElement) return;
+  const wrap = langSel.closest('.lang-select-wrap');
+  if (!wrap || wrap.classList.contains('enhanced')) return;
+
+  const opts = Array.from(langSel.options || []);
+  if (!opts.length) return;
+  const active = langSel.value || 'en';
+  const activeOpt = opts.find(o => o.value === active) || opts[0];
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'lang-dropdown-btn';
+  trigger.id = 'langDropdownBtn';
+  trigger.setAttribute('aria-haspopup', 'listbox');
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-controls', 'langDropdownMenu');
+  trigger.setAttribute('aria-label', langSel.getAttribute('aria-label') || 'Language selector');
+  trigger.innerHTML = `
+    <span class="lang-dropdown-btn-left">
+      <span class="material-symbols-outlined lang-dropdown-icon" aria-hidden="true">language</span>
+      <span class="lang-dropdown-label" id="langDropdownLabel">${escapeHTML(activeOpt.textContent)}</span>
+    </span>
+    <span class="material-symbols-outlined lang-dropdown-arrow" aria-hidden="true">expand_more</span>
+  `;
+
+  const menu = document.createElement('ul');
+  menu.className = 'lang-dropdown-menu';
+  menu.id = 'langDropdownMenu';
+  menu.setAttribute('role', 'listbox');
+  menu.setAttribute('aria-label', langSel.getAttribute('aria-label') || 'Language selector');
+  menu.innerHTML = opts.map(o => `
+    <li role="option" class="lang-dropdown-option" tabindex="-1" data-lang="${escapeHTML(o.value)}" aria-selected="${o.value === active ? 'true' : 'false'}">
+      <span>${escapeHTML(o.textContent)}</span>
+      <span class="material-symbols-outlined lang-dropdown-check" aria-hidden="true">check</span>
+    </li>
+  `).join('');
+
+  const focusOptionAt = idx => {
+    const items = Array.from(menu.querySelectorAll('.lang-dropdown-option'));
+    if (!items.length) return;
+    const clamped = (idx + items.length) % items.length;
+    items[clamped].focus();
+  };
+
+  const openMenu = focusFirstSelected => {
+    wrap.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
+    if (focusFirstSelected) {
+      const items = Array.from(menu.querySelectorAll('.lang-dropdown-option'));
+      const selIdx = Math.max(0, items.findIndex(i => i.getAttribute('aria-selected') === 'true'));
+      items[selIdx]?.focus();
+    }
+  };
+
+  trigger.addEventListener('click', e => {
+    e.stopPropagation();
+    const isOpen = wrap.classList.contains('open');
+    if (isOpen) closeLangDropdown(false);
+    else openMenu(false);
+  });
+
+  trigger.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openMenu(true);
+    }
+  });
+
+  menu.addEventListener('click', e => {
+    e.stopPropagation();
+    const opt = e.target.closest ? e.target.closest('.lang-dropdown-option') : null;
+    if (!opt || !opt.dataset.lang) return;
+    const chosen = opt.dataset.lang;
+    langSel.value = chosen;
+    syncLangDropdown(chosen);
+    closeLangDropdown(true);
+    setLanguage(chosen);
+  });
+
+  menu.addEventListener('keydown', e => {
+    const items = Array.from(menu.querySelectorAll('.lang-dropdown-option'));
+    const cur = items.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      focusOptionAt(cur === -1 ? 0 : cur + 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      focusOptionAt(cur === -1 ? items.length - 1 : cur - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      focusOptionAt(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      focusOptionAt(items.length - 1);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      const target = items[cur];
+      if (target && target.dataset.lang) {
+        langSel.value = target.dataset.lang;
+        syncLangDropdown(target.dataset.lang);
+        closeLangDropdown(true);
+        setLanguage(target.dataset.lang);
+      }
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLangDropdown(true);
+    }
+  });
+
+  wrap.classList.add('enhanced');
+  langSel.hidden = true;
+  langSel.tabIndex = -1;
+  langSel.setAttribute('aria-hidden', 'true');
+  wrap.appendChild(trigger);
+  wrap.appendChild(menu);
+}
+
 function setLanguage(lang) {
   if (typeof LOCALES === 'undefined' || !LOCALES[lang]) return;
   currentLocale = LOCALES[lang];
@@ -739,6 +883,7 @@ function setLanguage(lang) {
 
   const langSel = document.getElementById('langSelect');
   if (langSel && langSel.value !== lang) langSel.value = lang;
+  syncLangDropdown(lang);
 
   const tagline = document.getElementById('tagline');
   if (tagline && currentLocale.taglineHTML) tagline.innerHTML = currentLocale.taglineHTML;
@@ -851,6 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
     langSel.addEventListener('change', e => {
       setLanguage(e.target.value);
     });
+    initCustomLangDropdown();
   }
 
   // Restore desktop collapsed sidebar
@@ -868,6 +1014,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const collapseBtn = document.getElementById('collapseSidebarBtn');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', 'true');
+  } else if (sb && !isDesktop) {
+    sb.setAttribute('aria-hidden', 'true');
   }
 
   // Textarea listeners
@@ -889,9 +1037,30 @@ document.addEventListener('DOMContentLoaded', () => {
   // Keyboard Shortcuts
   document.addEventListener('keydown', e => {
     const inTextarea = document.activeElement === promptEl;
+    const libMenu = document.getElementById('topbarLibMenu');
+    const dd = document.getElementById('topbarNavDropdown');
+    if (dd && dd.classList.contains('open') && libMenu && libMenu.contains(document.activeElement)) {
+      const links = Array.from(libMenu.querySelectorAll('a'));
+      const curIdx = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const nextIdx = e.key === 'Home' ? 0
+          : e.key === 'End' ? links.length - 1
+          : e.key === 'ArrowDown' ? (curIdx + 1) % links.length
+          : (curIdx - 1 + links.length) % links.length;
+        links[nextIdx]?.focus();
+        return;
+      }
+    }
+
     if (e.key === 'Escape') {
+      const langWrap = document.querySelector ? document.querySelector('.lang-select-wrap') : null;
+      if (langWrap && langWrap.classList.contains('open')) {
+        closeLangDropdown(true);
+        return;
+      }
+
       // Close topbar dropdown first if open
-      const dd = document.getElementById('topbarNavDropdown');
       if (dd && dd.classList.contains('open')) {
         dd.classList.remove('open');
         const ddBtn = document.getElementById('topbarNavDropdownBtn');

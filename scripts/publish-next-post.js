@@ -153,7 +153,7 @@ export function wireUnlinkedBlogPosts() {
         <span class="cat-pill">${cat}</span>
         <span class="post-card-date">${dateStr}</span>
       </div>
-      <h3 class="post-card-title">${title.replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, '&amp;')}</h3>
+      <h2 class="post-card-title">${title.replace(/&(?!amp;|lt;|gt;|quot;|#\d+;)/g, '&amp;')}</h2>
       <p class="post-card-desc">${desc}</p>
       <div class="post-card-footer">
         <span class="post-card-arrow">Read article &nearr;</span>
