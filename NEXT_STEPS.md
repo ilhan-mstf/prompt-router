@@ -11,6 +11,7 @@ Primary Focus: **Doubling down on Retail Investing (`/stocks`) & Personal Financ
 - **28-Day Performance:** **20 clicks** / **868 impressions**
 - **Dec 2 Inflection Point:** Daily impressions jumped from a baseline of **5–15/day** to **61–87/day** following multilingual SSR indexing and library expansion.
 - **Top Converting Vertical:** **Stock Analysis (`/stocks`) + Personal Finance (`/finance`) = 12 of 24 non-homepage clicks (50%)**, proving strong consumer pull for structured financial prompt templates.
+- **Blog vs. Tool Pages:** Across **19 existing blog posts**, the entire blog drove **only 1 click total in 3 months** (`blog-writing-prompts`), whereas library/tool pages drove nearly all non-homepage organic clicks. Future content should prioritize interactive tools and high-signal proof pieces rather than generic listicles.
 - **Multilingual CTR Edge:**
   - **Italy (`it`):** **10.7% CTR**
   - **Spain (`es`):** **5.0% CTR**
@@ -44,10 +45,28 @@ Primary Focus: **Doubling down on Retail Investing (`/stocks`) & Personal Financ
 
 ---
 
+## Round 1.5 (Blog Queue Triage, Material Design 3 Finish, Menu Priority & Quick Prompts — Before Round 2)
+
+### Objective
+Publish the ready-made investing/finance article, prevent off-niche blog dilution, and land the nearly complete Material Design 3 redesign (`feat/material-design`) + navigation upgrades before building Round 2 interactive components.
+
+### Scope
+1. **Blog Queue Triage:**
+   - **Publish `queue/01-stocks-and-personal-finance-prompts` (`blog-stocks-and-personal-finance-prompts.html`):** Refresh `datePublished`/`dateModified` from `2026-10-08` to Dec 2026, tighten `<title>` to `<= 65` chars, and ensure prominent internal links into `/stocks` and `/finance`.
+   - **Pause `queue/02`–`queue/10`:** Disable or pause scheduled auto-publishing in `.github/workflows/publish-post.yml` for off-niche generic posts (dev, legal, sales, student, etc.) to avoid diluting topical focus.
+2. **Finish & Merge Material Design 3 Redesign (`feat/material-design`):**
+   - Complete final visual QA across the 17 existing commits on `feat/material-design` (~90% complete), rebase onto `main` after Round 1 (`feat/seo-stocks-finance-step1`) merges, and merge to `main`.
+   - Landing M3 before Round 2 prevents styling the new Ticker/Finance Context Bars twice or resolving 50-file merge conflicts later.
+3. **Navigation Priority & Quick Prompts (Bundled into the M3 Finish Pass):**
+   - **Promote `/stocks` & `/finance` in Navigation:** Move **Stock Analysis** and **Personal Finance** from #12/#13 to **#1/#2** in `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across app/library HTML pages so homepage and mobile users see the winning vertical immediately.
+   - **Append 2 Quick Prompts (`t_10` & `t_11`):** Add **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) to the end of `LOCALES.*.templates` (preserving existing users' `t_0`–`t_9` `localStorage` pins) across `js/locales.js`, `_worker.js`, `scripts/generate-seo.js` (update 10 → 12 core templates), `test/test_router.js`, and app HTML pages.
+
+---
+
 ## Round 2 (Step 2: Core Product Value — Interactive Ticker & Finance Context Bar + Multi-AI Verification Presets)
 
 ### Objective
-Eliminate manual bracket editing (`[Ticker]`, `[Company]`, `[Price]`, `[Income]`, `[Goal]`) and turn single-model clicks into structured multi-AI verification workflows.
+Built directly on top of the merged Material Design 3 UI from Round 1.5, eliminate manual bracket editing (`[Ticker]`, `[Company]`, `[Price]`, `[Income]`, `[Goal]`) and turn single-model clicks into structured multi-AI verification workflows.
 
 ### Scope & UX Specification
 1. **Stock Context Bar (on `/stocks`):**
