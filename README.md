@@ -13,7 +13,7 @@ Live at: **[prompt-router.pages.dev](https://prompt-router.pages.dev)**
 - **Zero friction** — No account, no login, no database, no tracking. Your prompts stay in your browser.
 - **12 AI Providers** — ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), Perplexity, DeepSeek, Grok (xAI), Le Chat (Mistral), Qwen (Alibaba), Kimi (Moonshot), Z.ai (Zhipu), and Meta AI.
 - **13 Curated Prompt Libraries** — Battle-tested prompts across Dev & Coding, Writing, Marketing, Job Search, Startup, Data Analysis, Design & UX, Student, Productivity, Legal, Sales, Stock Analysis, and Personal Finance.
-- **10 Quick Templates** — Core prompt patterns (Summarize, Explain it, Improve text, Brainstorm, Compare, Write email, Fix my code, Make a plan, Pros & cons, Ask questions) with pin-to-top capability.
+- **12 Quick Templates** — Core prompt patterns (Summarize, Explain it, Improve text, Brainstorm, Compare, Write email, Fix my code, Make a plan, Pros & cons, Ask questions, Analyze a stock, Plan my budget) with pin-to-top capability.
 - **My Prompts & History** — Save, pin, search, and manage custom prompts in `localStorage` with dispatch history and safe undo buffer (`⌘Z`).
 - **7 Languages with Edge SSR** — English (`/`), Spanish (`/es`), Turkish (`/tr`), French (`/fr`), German (`/de`), Italian (`/it`), and Portuguese (`/pt`).
 - **Dark & Light Mode** — Automatically follows OS system preferences (`prefers-color-scheme`) with an accessible topbar toggle and session persistence.

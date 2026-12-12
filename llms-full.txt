@@ -33,7 +33,7 @@ Prompt Router supports server-side edge rendering (SSR) for 7 languages across t
 
 ---
 ## Core Quick Templates
-Ten standard templates available directly from the workbench sidebar:
+Twelve standard templates available directly from the workbench sidebar:
 
 ### Summarize
 ```
@@ -93,6 +93,30 @@ List the pros and cons of [decision or option]. Be thorough and include consider
 ### Ask questions
 ```
 I'm trying to understand [topic or problem]. What are the 10 most important questions I should be asking about this?
+```
+
+### Analyze a stock
+```
+Analyze [Company / Ticker] as an equity research analyst.
+
+1. Business model & economic moat
+2. Revenue growth, operating margins & Free Cash Flow quality
+3. Valuation sanity check vs. historical multiples & key peers
+4. Top 3 bull catalysts & top 3 bear risks
+
+Conclude with what must go right over the next 3 years.
+```
+
+### Plan my budget
+```
+Build a practical 2027 monthly budget & savings plan.
+
+Monthly net income: [amount]
+Fixed expenses: [rent, utilities, minimums]
+Debts (balance & APR): [list or none]
+Main goal: [emergency fund / debt payoff / ETF investing]
+
+Break down a 50/30/20 allocation, debt payoff priority, and exact next steps.
 ```
 
 ---

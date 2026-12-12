@@ -7,7 +7,7 @@ const CORE_ASSETS = [
   '/index.html',
   '/css/core.c127155e.css',
   '/css/prompt.fcc99920.css',
-  '/js/locales.97acb04b.js',
+  '/js/locales.45576c57.js',
   '/js/prompt.dc9402f5.js',
   '/site.webmanifest',
   '/clumsy.svg',

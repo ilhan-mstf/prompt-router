@@ -22,13 +22,13 @@ const SECURITY_HEADERS = {
 };
 
 const QUICK_TEMPLATES = {
-  en: ['Summarize', 'Explain it', 'Improve text', 'Brainstorm', 'Compare', 'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions'],
-  es: ['Resumir', 'Explicar', 'Mejorar texto', 'Ideas', 'Comparar', 'Redactar email', 'Corregir código', 'Hacer un plan', 'Pros y contras', 'Preguntas clave'],
-  it: ['Riassumi', 'Spiega', 'Migliora testo', 'Brainstorming', 'Confronta', 'Scrivi email', 'Correggi codice', 'Fai un piano', 'Pro e contro', 'Domande chiave'],
-  pt: ['Resumir', 'Explicar', 'Melhorar texto', 'Brainstorming', 'Comparar', 'Escrever email', 'Corrigir código', 'Fazer um plano', 'Prós e contras', 'Perguntas-chave'],
-  fr: ['Résumer', 'Expliquer', 'Améliorer texte', 'Brainstorming', 'Comparer', 'Écrire email', 'Corriger code', 'Faire un plan', 'Pour et contre', 'Questions clés'],
-  de: ['Zusammenfassen', 'Erklären', 'Text verbessern', 'Brainstorming', 'Vergleichen', 'E-Mail schreiben', 'Code korrigieren', 'Plan erstellen', 'Vor- und Nachteile', 'Fragen stellen'],
-  tr: ['Özetle', 'Açıkla', 'Metni geliştir', 'Fikir üret', 'Kıyasla', 'E-posta yaz', 'Kodu düzelt', 'Plan yap', 'Artı ve eksiler', 'Sorular sor'],
+  en: ['Summarize', 'Explain it', 'Improve text', 'Brainstorm', 'Compare', 'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions', 'Analyze a stock', 'Plan my budget'],
+  es: ['Resumir', 'Explicar', 'Mejorar texto', 'Ideas', 'Comparar', 'Redactar email', 'Corregir código', 'Hacer un plan', 'Pros y contras', 'Preguntas clave', 'Analizar acción', 'Planear presupuesto'],
+  it: ['Riassumi', 'Spiega', 'Migliora testo', 'Brainstorming', 'Confronta', 'Scrivi email', 'Correggi codice', 'Fai un piano', 'Pro e contro', 'Domande chiave', 'Analizza azione', 'Piano budget'],
+  pt: ['Resumir', 'Explicar', 'Melhorar texto', 'Brainstorming', 'Comparar', 'Escrever email', 'Corrigir código', 'Fazer um plano', 'Prós e contras', 'Perguntas-chave', 'Analisar ação', 'Planejar orçamento'],
+  fr: ['Résumer', 'Expliquer', 'Améliorer texte', 'Brainstorming', 'Comparer', 'Écrire email', 'Corriger code', 'Faire un plan', 'Pour et contre', 'Questions clés', 'Analyser action', 'Planifier budget'],
+  de: ['Zusammenfassen', 'Erklären', 'Text verbessern', 'Brainstorming', 'Vergleichen', 'E-Mail schreiben', 'Code korrigieren', 'Plan erstellen', 'Vor- und Nachteile', 'Fragen stellen', 'Aktie analysieren', 'Budget planen'],
+  tr: ['Özetle', 'Açıkla', 'Metni geliştir', 'Fikir üret', 'Kıyasla', 'E-posta yaz', 'Kodu düzelt', 'Plan yap', 'Artı ve eksiler', 'Sorular sor', 'Hisse analiz et', 'Bütçe planla'],
 };
 
 
@@ -191,7 +191,7 @@ function getLocalizedQuickListHtml(lang) {
   const tpls = QUICK_TEMPLATES[lang] || QUICK_TEMPLATES.en;
   let html = '\n';
   tpls.forEach((label, i) => {
-    html += `<button type="button" class="item-btn" data-tid="t_${i}"><span class="item-title">${escHtml(label)}</span><span class="p-arrow">&nearr;</span></button>\n`;
+    html += `<button type="button" class="item-btn" data-tid="t_${i}"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">${escHtml(label)}</span></div><span class="m3-state-layer"></span></button>\n`;
   });
   return html;
 }

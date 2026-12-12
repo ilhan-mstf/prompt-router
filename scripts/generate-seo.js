@@ -209,7 +209,7 @@ export function generateLlmsTxt() {
   txt += '> Write one prompt. Open every AI. Compare responses side-by-side across ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai, and Meta AI.\n\n';
   txt += 'Prompt Router is a free, privacy-first web utility for prompt engineers, developers, writers, and AI power users. It allows users to compose a prompt once and immediately launch it in 12 major LLMs pre-filled via direct URL parameter routing. No account, no login, and no backend data storage.\n\n';
   txt += `- [Website](${BASE_URL}): Free, privacy-first multi-LLM prompt router and side-by-side comparator.\n`;
-  txt += `- [Full Documentation & Prompt Dump](${BASE_URL}/llms-full.txt): Complete prompt collection across 13 libraries, 10 core quick templates, edge routing syntax, and API endpoints.\n`;
+  txt += `- [Full Documentation & Prompt Dump](${BASE_URL}/llms-full.txt): Complete prompt collection across 13 libraries, 12 core quick templates, edge routing syntax, and API endpoints.\n`;
   txt += `- [Repository](https://github.com/ilhan-mstf/prompt-router): Open-source codebase on GitHub.\n\n`;
 
   txt += '## AI Provider URL Routing Syntax\n\n';
@@ -247,6 +247,8 @@ export function generateLlmsTxt() {
     { label: 'Make a plan', desc: 'Step-by-step implementation plan broken into realistic phases.' },
     { label: 'Pros & cons', desc: 'Comprehensive evaluation of a decision including edge cases.' },
     { label: 'Ask questions', desc: 'Uncover the 10 most critical questions to understand a problem deeply.' },
+    { label: 'Analyze a stock', desc: 'Equity research breakdown covering moat, margins, Free Cash Flow, valuation, and bull/bear risks.' },
+    { label: 'Plan my budget', desc: 'Practical 50/30/20 monthly budget, debt payoff priority, and savings/ETF action plan.' },
   ];
   for (const tpl of CORE_TEMPLATES_SUMMARY) {
     txt += `- **${tpl.label}**: ${tpl.desc}\n`;
@@ -333,7 +335,7 @@ export function generateLlmsFullTxt() {
 
   txt += '---\n';
   txt += '## Core Quick Templates\n';
-  txt += 'Ten standard templates available directly from the workbench sidebar:\n\n';
+  txt += 'Twelve standard templates available directly from the workbench sidebar:\n\n';
 
   for (const tpl of LOCALES.en.templates) {
     txt += `### ${tpl.label}\n\`\`\`\n${tpl.text}\n\`\`\`\n\n`;

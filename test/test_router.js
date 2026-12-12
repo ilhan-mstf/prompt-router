@@ -220,14 +220,15 @@ it('llms.txt documents blog index and all 13 prompt libraries', () => {
   });
 });
 
-it('llms-full.txt has zero mojibake, contains 10 core quick templates, and all 13 prompt libraries', () => {
+it('llms-full.txt has zero mojibake, contains 12 core quick templates, and all 13 prompt libraries', () => {
   assert.strictEqual(/â€|â\x80|\ufffd/.test(llmsFullTxt), false, 'Found mojibake in llms-full.txt');
   VALID_LIBS.forEach(lib => {
     assert.strictEqual(llmsFullTxt.includes(`https://prompt-router.pages.dev/${lib}`), true, `llms-full.txt missing library link: /${lib}`);
   });
   const coreTemplates = [
     'Summarize', 'Explain it', 'Improve text', 'Brainstorm', 'Compare',
-    'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions'
+    'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions',
+    'Analyze a stock', 'Plan my budget'
   ];
   coreTemplates.forEach(tpl => {
     assert.strictEqual(llmsFullTxt.includes(`### ${tpl}`), true, `llms-full.txt missing core template: ${tpl}`);
@@ -1219,6 +1220,40 @@ it('faq.html links to /stocks and /finance and documents both domains in FAQPage
   const libAnswer = faqSchema.mainEntity.map(q => q.acceptedAnswer.text).join(' ');
   assert.strictEqual(libAnswer.includes('Stock Analysis'), true, 'faq.html JSON-LD missing Stock Analysis');
   assert.strictEqual(libAnswer.includes('Personal Finance'), true, 'faq.html JSON-LD missing Personal Finance');
+});
+
+it('Navigation menus prioritize /stocks (#1) and /finance (#2) across app, library, and footer grids', () => {
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    const libBlock = html.match(/<div class="item-list" id="librariesList"[^>]*>([\s\S]*?)<\/div>\s*<\/div>/);
+    const topbarBlock = html.match(/<div class="nav-dropdown-menu" id="topbarLibMenu"[^>]*>([\s\S]*?)<\/div>/);
+    const footerBlock = html.match(/<nav class="footer-grid"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(libBlock && topbarBlock && footerBlock, `Missing menu blocks in ${page}`);
+    for (const [name, block] of [['#librariesList', libBlock[1]], ['#topbarLibMenu', topbarBlock[1]], ['.footer-grid', footerBlock[1]]]) {
+      const hrefs = [...block.matchAll(/href="\/([a-z-]+)"/g)].map(m => m[1]);
+      assert.strictEqual(hrefs[0], 'stocks', `${page} ${name} must list /stocks first (got ${hrefs[0]})`);
+      assert.strictEqual(hrefs[1], 'finance', `${page} ${name} must list /finance second (got ${hrefs[1]})`);
+    }
+  });
+});
+
+it('Quick Prompts include 12 templates (t_0..t_11) across all 7 languages and static HTML', () => {
+  const localesRaw = fs.readFileSync(path.join(ROOT, 'js/locales.js'), 'utf-8');
+  const LOCALES_OBJ = new Function(`${localesRaw}; return LOCALES;`)();
+  SUPPORTED_LANGS.forEach(lang => {
+    assert.strictEqual(LOCALES_OBJ[lang].templates.length, 12, `LOCALES.${lang}.templates must have 12 entries`);
+  });
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    assert.strictEqual(html.includes('<span class="section-badge" id="quickCount">12</span>'), true, `${page} #quickCount must be 12`);
+    assert.strictEqual(html.includes('data-tid="t_10"'), true, `${page} missing t_10 Quick Prompt`);
+    assert.strictEqual(html.includes('data-tid="t_11"'), true, `${page} missing t_11 Quick Prompt`);
+  });
+});
+
+it('blog-stocks-and-personal-finance-prompts.html loads Material Symbols for M3 parity', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'blog-stocks-and-personal-finance-prompts.html'), 'utf-8');
+  assert.strictEqual(html.includes('Material+Symbols+Outlined'), true, 'blog-stocks-and-personal-finance-prompts.html missing M3 Material Symbols font');
 });
 
 // ─────────────────────────────────────────────────────────────

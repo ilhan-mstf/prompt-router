@@ -122,7 +122,7 @@
         <button type="button" class="section-title-wrap" id="btnQuickSection" onclick="toggleSection('quickSection')" aria-expanded="true" aria-controls="quickList">
           <span class="section-title">
             <span id="lblQuickPrompts">Quick Prompts</span>
-            <span class="section-badge" id="quickCount">10</span>
+            <span class="section-badge" id="quickCount">12</span>
           </span>
           <span class="material-symbols-outlined item-chevron" id="quickChevron" aria-hidden="true">expand_more</span>
         </button>
@@ -137,6 +137,8 @@
   <button type="button" class="item-btn" data-tid="t_7"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">Make a plan</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></button>
   <button type="button" class="item-btn" data-tid="t_8"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">Pros &amp; cons</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></button>
   <button type="button" class="item-btn" data-tid="t_9"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">Ask questions</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></button>
+  <button type="button" class="item-btn" data-tid="t_10"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">Analyze a stock</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></button>
+  <button type="button" class="item-btn" data-tid="t_11"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">Plan my budget</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></button>
 </div>
       </div>
 
@@ -150,6 +152,8 @@
           <span class="material-symbols-outlined item-chevron" id="librariesChevron" aria-hidden="true">expand_more</span>
         </button>
         <div class="item-list" id="librariesList">
+<a href="/stocks" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">show_chart</span><span class="item-title">Stock Analysis</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
+<a href="/finance" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">account_balance_wallet</span><span class="item-title">Personal Finance</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
 <a href="/dev" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">code</span><span class="item-title">Dev &amp; Coding</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
 <a href="/writing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">edit_note</span><span class="item-title">Writing &amp; Content</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
 <a href="/marketing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">campaign</span><span class="item-title">Marketing &amp; Growth</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
@@ -161,8 +165,6 @@
 <a href="/productivity" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">task_alt</span><span class="item-title">Productivity</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
 <a href="/legal" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">gavel</span><span class="item-title">Legal &amp; Contracts</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
 <a href="/sales" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">payments</span><span class="item-title">Sales &amp; Deals</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
-<a href="/stocks" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">show_chart</span><span class="item-title">Stock Analysis</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
-<a href="/finance" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">account_balance_wallet</span><span class="item-title">Personal Finance</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span></a>
         </div>
       </div>
 
@@ -233,6 +235,8 @@
             <span class="material-symbols-outlined nav-dropdown-arrow" aria-hidden="true">expand_more</span>
           </button>
           <div class="nav-dropdown-menu" id="topbarLibMenu" role="menu">
+            <a href="/stocks" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></a>
+            <a href="/finance" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></a>
             <a href="/dev" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">code</span><span class="item-title">Dev &amp; Coding</span></a>
             <a href="/writing" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span><span class="item-title">Writing &amp; Content</span></a>
             <a href="/marketing" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">campaign</span><span class="item-title">Marketing &amp; Growth</span></a>
@@ -244,8 +248,6 @@
             <a href="/productivity" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">task_alt</span><span class="item-title">Productivity</span></a>
             <a href="/legal" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">gavel</span><span class="item-title">Legal &amp; Contracts</span></a>
             <a href="/sales" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">payments</span><span class="item-title">Sales &amp; Deals</span></a>
-            <a href="/stocks" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></a>
-            <a href="/finance" role="menuitem"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></a>
           </div>
         </div>
         <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle dark/light mode" onclick="toggleTheme()" aria-label="Toggle theme">
@@ -668,6 +670,8 @@ Calculate and explain:
         <div class="footer-section">
           <span class="footer-heading" id="lblFooterLibraries">Prompt Libraries</span>
           <nav class="footer-grid" aria-label="Prompt libraries">
+            <a href="/stocks">Stock Analysis</a>
+            <a href="/finance">Personal Finance</a>
             <a href="/dev">Dev &amp; Coding</a>
             <a href="/writing">Writing &amp; Content</a>
             <a href="/marketing">Marketing &amp; Growth</a>
@@ -679,8 +683,6 @@ Calculate and explain:
             <a href="/productivity">Productivity</a>
             <a href="/legal">Legal &amp; Contracts</a>
             <a href="/sales">Sales &amp; Deals</a>
-            <a href="/stocks">Stock Analysis</a>
-            <a href="/finance">Personal Finance</a>
           </nav>
         </div>
         <div class="footer-bottom">
@@ -704,7 +706,7 @@ Calculate and explain:
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="/js/locales.97acb04b.js"></script>
+<script src="/js/locales.45576c57.js"></script>
 <script src="/js/prompt.dc9402f5.js"></script>
 <script>
 (function() {

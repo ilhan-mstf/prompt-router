@@ -38,6 +38,8 @@ const LOCALES = {
       { label: 'Make a plan',  text: "Create a step-by-step action plan for [goal]. Break it into clear phases with specific tasks. Keep it realistic and actionable." },
       { label: 'Pros & cons',  text: "List the pros and cons of [decision or option]. Be thorough and include considerations I might not have thought of." },
       { label: 'Ask questions',text: "I'm trying to understand [topic or problem]. What are the 10 most important questions I should be asking about this?" },
+      { label: 'Analyze a stock', text: "Analyze [Company / Ticker] as an equity research analyst.\n\n1. Business model & economic moat\n2. Revenue growth, operating margins & Free Cash Flow quality\n3. Valuation sanity check vs. historical multiples & key peers\n4. Top 3 bull catalysts & top 3 bear risks\n\nConclude with what must go right over the next 3 years." },
+      { label: 'Plan my budget',  text: "Build a practical 2027 monthly budget & savings plan.\n\nMonthly net income: [amount]\nFixed expenses: [rent, utilities, minimums]\nDebts (balance & APR): [list or none]\nMain goal: [emergency fund / debt payoff / ETF investing]\n\nBreak down a 50/30/20 allocation, debt payoff priority, and exact next steps." },
     ],
   },
   es: {
@@ -77,6 +79,8 @@ const LOCALES = {
       { label: 'Hacer un plan',  text: "Crea un plan de acci\u00f3n paso a paso para [objetivo]. Div\u00eddelo en fases claras con tareas espec\u00edficas. Que sea realista y accionable." },
       { label: 'Pros y contras', text: "Lista los pros y contras de [decisi\u00f3n u opci\u00f3n]. S\u00e9 exhaustivo e incluye consideraciones que quiz\u00e1s no haya pensado." },
       { label: 'Preguntas clave',text: "Estoy intentando entender [tema o problema]. \u00bfCu\u00e1les son las 10 preguntas m\u00e1s importantes que deber\u00eda hacerme al respecto?" },
+      { label: 'Analizar acci\u00f3n', text: "Analiza [Empresa / Ticker] como analista burs\u00e1til.\n\n1. Modelo de negocio y ventaja competitiva (moat)\n2. Crecimiento, m\u00e1rgenes y calidad del flujo de caja libre (FCF)\n3. Valoraci\u00f3n frente a m\u00faltiplos hist\u00f3ricos y competidores\n4. 3 catalizadores alcistas y 3 riesgos bajistas clave\n\nConcluye con qu\u00e9 debe cumplirse en los pr\u00f3ximos 3 a\u00f1os." },
+      { label: 'Planear presupuesto', text: "Crea un presupuesto mensual pr\u00e1ctico para 2027.\n\nIngresos netos mensuales: [importe]\nGastos fijos: [alquiler, suministros, m\u00ednimos]\nDeudas (saldo y TAE): [lista o ninguna]\nObjetivo principal: [fondo de emergencia / liquidar deudas / invertir en ETFs]\n\nDetalla la regla 50/30/20, orden de pago y pasos inmediatos." },
     ],
   },
   it: {
@@ -116,6 +120,8 @@ const LOCALES = {
       { label: 'Fai un piano',   text: "Crea un piano d'azione passo dopo passo per [obiettivo]. Dividilo in fasi chiare con compiti specifici. Mantienilo realistico e attuabile." },
       { label: 'Pro e contro',   text: "Elenca i pro e i contro di [decisione o opzione]. Sii esauriente e includi considerazioni a cui potrei non aver pensato." },
       { label: 'Domande chiave', text: "Sto cercando di capire [argomento o problema]. Quali sono le 10 domande pi\u00f9 importanti che dovrei pormi al riguardo?" },
+      { label: 'Analizza azione', text: "Analizza [Societ\u00e0 / Ticker] come analista azionario.\n\n1. Modello di business e fossato competitivo (moat)\n2. Crescita dei ricavi, margini e qualit\u00e0 del Free Cash Flow\n3. Verifica della valutazione rispetto ai multipli storici e ai concorrenti\n4. 3 catalizzatori rialzisti e 3 rischi principali\n\nConcludi con ci\u00f2 che deve avverarsi nei prossimi 3 anni." },
+      { label: 'Piano budget',    text: "Costruisci un budget mensile pratico per il 2027.\n\nReddito netto mensile: [importo]\nSpese fisse: [affitto, utenze, rate minime]\nDebiti (importo e TAEG): [lista o nessuno]\nObiettivo principale: [fondo emergenza / estinzione debiti / PAC ETF]\n\nDettaglia ripartizione 50/30/20, priorit\u00e0 di rimborso e prossimi passi." },
     ],
   },
   pt: {
@@ -155,6 +161,8 @@ const LOCALES = {
       { label: 'Fazer um plano',  text: "Crie um plan de a\u00e7\u00e3o passo a passo para [objetivo]. Divida em fases claras com tarefas espec\u00edficas. Mantenha realista e acion\u00e1vel." },
       { label: 'Pr\u00f3s e contras', text: "Liste os pr\u00f3s e contras de [decis\u00e3o ou op\u00e7\u00e3o]. Seja completo e inclua considera\u00e7\u00f5es que eu possa n\u00e3o ter pensado." },
       { label: 'Perguntas-chave', text: "Estou tentando entender [t\u00f3pico ou problema]. Quais s\u00e3o as 10 perguntas mais importantes que devo fazer sobre isso?" },
+      { label: 'Analisar a\u00e7\u00e3o',     text: "Analise [Empresa / Ticker] como analista de investimentos.\n\n1. Modelo de neg\u00f3cio e vantagem competitiva (moat)\n2. Crescimento de receita, margens e qualidade do Fluxo de Caixa Livre\n3. Valuation frente aos m\u00faltiplos hist\u00f3ricos e pares do setor\n4. 3 principais catalisadores de alta e 3 riscos da tese\n\nConclua com o que precisa acontecer nos pr\u00f3ximos 3 anos." },
+      { label: 'Planejar or\u00e7amento', text: "Monte um or\u00e7amento mensal pr\u00e1tico para 2027.\n\nRenda l\u00edquida mensal: [valor]\nCustos fixos: [moradia, contas essenciais]\nD\u00edvidas (saldo e juros): [lista ou nenhuma]\nObjetivo principal: [reserva de emerg\u00eancia / quitar d\u00edvidas / investir em ETFs]\n\nDetalhe divis\u00e3o 50/30/20, prioridade de pagamento e a\u00e7\u00f5es pr\u00e1ticas." },
     ],
   },
   fr: {
@@ -194,6 +202,8 @@ const LOCALES = {
       { label: 'Faire un plan',      text: "Créez un plan d'action étape par étape pour [objectif]. Divisez-le en phases claires avec des tâches spécifiques. Restez réaliste et actionnable." },
       { label: 'Pour et contre',     text: "Listez les pour et les contre de [décision ou option]. Soyez exhaustif et incluez des considérations auxquelles je n'aurais pas pensé." },
       { label: 'Questions clés', text: "J'essaie de comprendre [sujet ou problème]. Quelles sont les 10 questions les plus importantes que je devrais me poser à ce sujet ?" },
+      { label: 'Analyser action',  text: "Analysez [Entreprise / Ticker] comme un analyste financier.\n\n1. Mod\u00e8le \u00e9conomique et avantage concurrentiel (moat)\n2. Croissance, marges et qualit\u00e9 du Free Cash Flow\n3. Valorisation face aux multiples historiques et aux pairs\n4. 3 catalyseurs haussiers et 3 risques majeurs\n\nConcluez avec les conditions cl\u00e9s sur 3 ans." },
+      { label: 'Planifier budget', text: "Construisez un budget mensuel concret pour 2027.\n\nRevenu net mensuel : [montant]\nCharges fixes : [loyer, factures]\nDettes (montant et taux) : [liste ou aucune]\nObjectif prioritaire : [épargne de pr\u00e9caution / remboursement / ETF]\n\nD\u00e9taillez l'allocation 50/30/20 et le plan d'action." },
     ],
   },
   de: {
@@ -233,6 +243,8 @@ const LOCALES = {
       { label: 'Plan erstellen',    text: "Erstelle einen schrittweisen Aktionsplan f\u00fcr [Ziel]. Unterteile ihn in klare Phasen mit spezifischen Aufgaben. Halte ihn realistisch und umsetzbar." },
       { label: 'Vor- und Nachteile',text: "Liste die Vor- und Nachteile von [Entscheidung oder Option] auf. Sei gr\u00fcndlich und ber\u00fccksichtige auch \u00dcberlegungen, die mir m\u00f6glicherweise nicht eingefallen sind." },
       { label: 'Fragen stellen',    text: "Ich versuche, [Thema oder Problem] zu verstehen. Was sind die 10 wichtigsten Fragen, die ich dazu stellen sollte?" },
+      { label: 'Aktie analysieren', text: "Analysiere [Unternehmen / Ticker] aus Sicht eines Aktienanalysten.\n\n1. Gesch\u00e4ftsmodell & wirtschaftlicher Burggraben (Moat)\n2. Umsatzwachstum, Margen & Free-Cashflow-Qualit\u00e4t\n3. Bewertung im Vergleich zur Historie & den wichtigsten Wettbewerbern\n4. Top-3-Chancen & Top-3-Risiken (Bear Case)\n\nZiehe ein Fazit f\u00fcr die n\u00e4chsten 3 Jahre." },
+      { label: 'Budget planen',     text: "Erstelle einen praxisnahen Monatsbudget- und Sparplan f\u00fcr 2027.\n\nNettoeinkommen: [Betrag]\nFixkosten: [Miete, Nebenkosten, Raten]\nSchulden (Stand & Zins): [Liste oder keine]\nHauptziel: [Notgroschen / Schuldenabbau / ETF-Sparplan]\n\nGliedere nach 50/30/20-Regel, Tilgungspriorit\u00e4t und n\u00e4chsten Schritten." },
     ],
   },
   tr: {
@@ -272,6 +284,8 @@ const LOCALES = {
       { label: 'Plan yap',            text: "[Hedef] i\u00e7in ad\u0131m ad\u0131m bir eylem plan\u0131 olu\u015ftur. Belirli g\u00f6revlerle net a\u015famalara b\u00f6l. Ger\u00e7ek\u00e7i ve uygulanabilir tut." },
       { label: 'Art\u0131 ve eksiler', text: "[Karar veya se\u00e7ene\u011fin] art\u0131 ve eksilerini listele. Kapsaml\u0131 ol ve d\u00fc\u015f\u00fcnmemi\u015f olabilece\u011fim konular\u0131 da ekle." },
       { label: 'Sorular sor',         text: "[Konu veya sorunu] anlamaya \u00e7al\u0131\u015f\u0131yorum. Bu konuda sormam gereken en \u00f6nemli 10 soru nedir?" },
+      { label: 'Hisse analiz et',     text: "[Şirket / Hisse Kodu] için temel ve değerleme analizi yap.\n\n1. İş modeli ve rekabet avantajı (moat)\n2. Gelir büyümesi, kâr marjları ve Serbest Nakit Akışı kalitesi\n3. Tarihsel çarpanlar ve rakiplere göre değerleme özeti\n4. En güçlü 3 yükseliş katalizörü ve en büyük 3 risk\n\nÖnümüzdeki 3 yıl için kritik izleme metrikleriyle bitir." },
+      { label: 'Bütçe planla',        text: "2027 için uygulanabilir bir aylık bütçe ve tasarruf planı oluştur.\n\nAylık net gelir: [tutar]\nSabit giderler: [kira, faturalar, zorunlu ödemeler]\nBorçlar (bakiye ve faiz): [liste veya yok]\nAna hedef: [acil durum fonu / borç kapatma / ETF yatırımı]\n\n50/30/20 dağılımını, ödeme sırasını ve ilk adımları çıkar." },
     ],
   },
 };

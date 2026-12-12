@@ -54,12 +54,12 @@ Publish the ready-made investing/finance article, prevent off-niche blog dilutio
 1. **Blog Queue Triage (Completed):**
    - [x] **Published `queue/01-stocks-and-personal-finance-prompts` (`blog-stocks-and-personal-finance-prompts.html`):** Refreshed dates to `2026-12-12`, tightened `<title>` to `<= 65` chars, added `/finance` CTA link alongside `/stocks`, wired into `blog.html` / `sw.js` / `llms*.txt` / `sitemap.xml`, and deleted the merged `queue/01` branch.
    - [x] **Enabled Daily Auto-Publishing (`queue/02`–`queue/10`) & Fixed CI:** Updated `.github/workflows/publish-post.yml` to daily `cron: '0 0 * * *'` on Node `22`, added a mock `navigator` in `test/test_router.js`, added live UTC publish-date stamping in `scripts/publish-next-post.js`, and added dynamic blog indexing in `scripts/generate-seo.js`.
-2. **Finish & Merge Material Design 3 Redesign (`feat/material-design`):**
-   - Complete final visual QA across the 17 existing commits on `feat/material-design` (~90% complete), rebase onto `main` after Round 1 (`feat/seo-stocks-finance-step1`) merges, and merge to `main`.
-   - Landing M3 before Round 2 prevents styling the new Ticker/Finance Context Bars twice or resolving 50-file merge conflicts later.
-3. **Navigation Priority & Quick Prompts (Bundled into the M3 Finish Pass):**
-   - **Promote `/stocks` & `/finance` in Navigation:** Move **Stock Analysis** and **Personal Finance** from #12/#13 to **#1/#2** in `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across app/library HTML pages so homepage and mobile users see the winning vertical immediately.
-   - **Append 2 Quick Prompts (`t_10` & `t_11`):** Add **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) to the end of `LOCALES.*.templates` (preserving existing users' `t_0`–`t_9` `localStorage` pins) across `js/locales.js`, `_worker.js`, `scripts/generate-seo.js` (update 10 → 12 core templates), `test/test_router.js`, and app HTML pages.
+2. **Finish & Merge Material Design 3 Redesign (`feat/material-design` — In Local Review):**
+   - [x] Merged latest `main` (`64c6455`) into `feat/material-design`, migrated `blog-stocks-and-personal-finance-prompts.html` to Material Design 3 fonts/CSS, and updated `index.html` `<noscript>` library count (`13+`).
+   - [ ] Complete 2–3 day Step 1 GSC observation window and final local visual review (`npm run preview` / `npm run dev`) before merging `feat/material-design` to `main` and pushing.
+3. **Navigation Priority & Quick Prompts (Bundled on `feat/material-design`):**
+   - [x] **Promoted `/stocks` & `/finance` in Navigation:** Moved **Stock Analysis** (#1) and **Personal Finance** (#2) to the top of `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across all 36 HTML files.
+   - [x] **Appended 2 Quick Prompts (`t_10` & `t_11`):** Added **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) across all 7 languages (`js/locales.js`, `_worker.js`, `scripts/generate-seo.js`, `README.md`, `test/test_router.js`, and 14 app/library HTML pages).
 
 ---
 
