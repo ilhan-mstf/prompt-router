@@ -111,6 +111,15 @@ Increase session depth, repeat visits, and multi-prompt engagement by turning st
 2. **3-Step 2027 Money Reset Playbook on `/finance`:**
    - Guided sequence: `1. 50/30/20 Budget & Subscription Audit` → `2. Debt Avalanche vs. Snowball Plan` → `3. Emergency Fund & Index ETF Allocation`.
    - Tracks completion state in `localStorage` (`pr_finance_checklist`) with zero server telemetry.
+3. **Warren Buffett Value-Investing Principles Pack on `/stocks`:**
+   - Add a dedicated **`Warren Buffett Principles`** category inside `stocks.html` (and localized across all 7 languages in `data/prompts/{de,es,fr,it,pt,tr}.js`) with 6 specialized prompts:
+     1. *Circle of Competence & Business Simplicity Filter*
+     2. *Owner Earnings Calculation (Buffett's True Cash Flow)*
+     3. *10-Year Durable Economic Moat ("Castle & Moat") Audit*
+     4. *Margin of Safety & Intrinsic Value Purchase Discipline*
+     5. *Management Integrity, Rationality & Shareholder Letter Check*
+     6. *Mr. Market Volatility & Permanent Capital Loss Stress Test*
+   - Update prompt parity assertion in `test/test_router.js` (`316` → `322`) and regenerate `llms-full.txt` via `npm run build`.
 
 ---
 
@@ -124,6 +133,7 @@ Capture high-intent calculator/builder queries and earn organic backlinks/social
    - **Portfolio Review Prompt Builder:** Inputs for asset weights, sector exposure, and risk tolerance → generates a comprehensive rebalancing & correlation-risk prompt.
    - **Reverse DCF Assumption Builder:** Inputs for Market Cap, FCF, WACC, and Terminal Growth → builds an exact expectations-investing prompt ready for Claude/ChatGPT/DeepSeek.
    - **50/30/20 + Debt Payoff Prompt Builder:** Structured form generating an amortization + cash-flow optimization prompt.
+   - **Warren Buffett Principles Sub-Page (`/stocks/warren-buffett-prompts`):** Dedicated SEO landing page & interactive value-investing checklist capturing high-intent Warren Buffett stock-analysis queries.
 2. **Flagship Proof Content (Community Distribution):**
    - Publish a deep-dive **AI Model Showdown** blog post: *ChatGPT vs. Claude vs. Perplexity vs. DeepSeek on a Real 2027 Earnings Report* — showing side-by-side strengths (citation accuracy, DCF math, bear-case rigor) and linking directly into `/stocks` workflows for Reddit (`r/investing`, `r/ValueInvesting`, `r/SecurityAnalysis`), Hacker News, and X/LinkedIn sharing.
 
