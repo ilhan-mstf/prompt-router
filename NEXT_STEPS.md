@@ -159,3 +159,50 @@ Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US
    - **Day 30 Check:** Compare `/de/stocks` and `/de/finance` CTR vs. baseline `0%` (46 imp @ pos 7.13); verify `FAQPage` rich result impressions in GSC Enhancements.
    - **Day 60 Check:** Track non-homepage clicks on `/stocks` and `/finance` across all 7 languages (target: 2× baseline from 12 clicks/28d to 24+ clicks/28d) and monitor Round 2 context-bar adoption.
    - **Day 90 Check:** Evaluate top-performing country verticals (`it`, `es`, `pt`, `de`, `en`), review Round 4 showdown referral traffic, and finalize custom-domain migration go/no-go decision.
+
+---
+
+## Round 6 (Step 6: Multi-AI Verification & Triangulation Workbench + Monetization Roadmap)
+
+### Strategic Context & Inspiration
+- **Source Insight — IBM Technology, *"7 AI Skills You Actually Need"* (`https://www.youtube.com/watch?v=q90cWKfItQU`):** Highlights why raw prompting alone is no longer enough—real-world value comes from **Skill #2 (Sharp Questioning)**, **Skill #3 (Collaborative Iteration / Counterarguments)**, **Skill #4 (Rigorous Verification of load-bearing claims: numbers, dates, names, citations)** because LLMs can be *"confidently wrong"*, and **Skill #5 (Multi-Source Synthesis / Triangulation)**.
+- **Big-Picture Positioning Shift:** Evolve Prompt Router from a *multi-tab prompt launcher* (convenience-only, low moat) into a **Multi-AI Verification & Triangulation Workbench** (*decision-confidence & anti-hallucination workflow*), anchored in high-stakes verticals (`/stocks`, `/finance`, `/legal`, `/dev`) where wrong numbers carry real financial risk.
+
+### Part A — Product Roadmap (Zero-Backend First → Retention Loop → Pro SaaS)
+1. **Composer Modes (`Write` | `Verify Answer` | `Synthesize`) — Zero Backend:**
+   - **`Verify Answer` Mode:** User pastes an existing AI answer and picks a verification lens chip:
+     1. *Load-Bearing Claim Audit:* Extract every number, date, ticker metric, and citation that must be true and flag unverified assumptions.
+     2. *Red-Team / Counterarguments:* Force rival models to argue the bear case, missing variables, and logical blind spots.
+     3. *Primary Source & Recency Check:* Web-grounded verification prompt optimized for Perplexity and Gemini.
+     4. *Math & Formula Re-Check:* Re-derive DCF, CAGR, debt APR, or budget math from scratch without trusting prior steps.
+     - Smart rival-model nudges (e.g., *"Drafted in ChatGPT? Cross-check with Perplexity + Claude"*).
+   - **`Synthesize (2–3 Models)` Mode:** Paste 2–3 model outputs into collapsible inputs → auto-generates a **Consensus & Contradiction Judge Prompt** highlighting points of agreement, exact numerical/factual discrepancies, claims needing primary-source checks, and a unified brief.
+   - **Standing Architecture Rule:** Fully localized across all 7 languages (`en`, `es`, `tr`, `fr`, `de`, `it`, `pt`) and consistent across all app and library pages.
+2. **Dedicated `/verify` Landing & Tool Page (SEO Capture):**
+   - Target high-intent verification queries (`"verify AI answers"`, `"cross check ChatGPT with Claude"`, `"AI fact-check prompt"`, `"compare AI answers side by side"`) across all 7 languages with localized Edge SSR metadata, `FAQPage` JSON-LD, and funnel links into `/stocks` and `/finance`.
+3. **Browser Extension — *"Verify This Answer"* Retention Loop (Chrome / Edge / Firefox):**
+   - Lightweight companion extension injecting a non-intrusive **"Verify in Prompt Router"** button beside AI responses inside ChatGPT, Claude, Gemini, and Perplexity, opening Prompt Router directly in `Verify Answer` mode with the answer pre-loaded. Turns occasional search visits into a daily cross-checking habit and funnels power users to Pro.
+4. **In-App Side-by-Side Multi-Model Diff & Contradiction Highlighter (Pro / BYOK):**
+   - Run one prompt across 2–4 models inside Prompt Router using **BYOK** (OpenRouter / OpenAI / Anthropic / Gemini / Perplexity keys stored locally in browser — near-100% gross margin) or optional managed credits later.
+   - Fast judge pass highlights **agreements vs. conflicting numbers/claims** side by side and exports a **Verified Research Memo (Markdown / PDF / Notion)**.
+
+### Part B — Phased Monetization Strategy (Fastest ROI → Recurring SaaS)
+1. **Phase 1 — Immediate / Low-Traffic Friendly (Zero Backend):**
+   - **Contextual Finance & Research Affiliates (*"Verify Primary Data With"*):** Clearly labeled partner cards on `/stocks` and `/finance` linking to primary-source filing/market-data tools and region-native brokers (e.g., Fiscal.ai, Koyfin, TradingView, Seeking Alpha, IBKR; localized per market: Trade Republic / Scalable Capital in `de`, Fineco / Directa in `it`, XP / BTG in `pt`, MyInvestor in `es`). Reinforces *"verify AI numbers against primary sources"* while earning 5–10× higher finance CPA/recurring rev-share.
+   - **One-Time Digital Pro Playbook Packs ($9–$29 via LemonSqueezy / Gumroad):** Curated kits (e.g., *2027 Value Investor & Warren Buffett Verification Kit*, *Earnings Season Red-Team Pack*) including an **importable `.json` prompt pack** that loads directly into Prompt Router's `Saved` library (`pr_library`) alongside Notion/Obsidian templates.
+   - **Demand Validation Waitlist:** Add a lightweight *"Join Pro Side-by-Side Diff Waitlist"* CTA to validate willingness to pay before writing auth/billing backend code.
+2. **Phase 2 — Product-Led Freemium SaaS (*"Prompt Router Pro"*: $7–$12/mo or $39–$49 Early-Adopter Lifetime):**
+   - **Free Forever:** Multi-tab prompt routing, all prompt libraries, and manual `Write / Verify / Synthesize` prompt builders remain **100% free & no-login** to protect SEO CTR.
+   - **Pro Unlocks:** BYOK Side-by-Side Multi-Model Runner + Automated Claim/Contradiction Diff, encrypted cloud sync for watchlists/saved prompts/playbooks, 1-click Export Verified Research Memo (PDF/Markdown), and Browser Extension Pro.
+3. **Phase 3 — Scale & Higher ARPU (5k–20k+ Monthly Visits):**
+   - **Managed Verification Credits Tier ($15–$19/mo):** Bundled monthly multi-model verification runs for non-technical retail investors who do not want to manage API keys.
+   - **Curated Single-Slot Sponsorships:** One tasteful `"Supported by"` card on `/stocks` or `/finance` for fintech/AI research platforms (instead of generic display ad networks).
+   - **Team / Advisory Verification Playbooks (B2B):** Shared verification SOPs and exportable audit logs for small research, advisory, and agency teams.
+4. **Monetization Guardrails:**
+   - Never add intrusive display ad networks (e.g., AdSense) or mandatory login walls to the free router—protect Material Design 3 clarity, Core Web Vitals, privacy-first trust, and *"free, no login"* search CTR.
+   - Always label affiliate and sponsored placements transparently (`Partner` / `Affiliate`).
+   - Sequence engineering by validation: ship Phase 1 (Affiliates + JSON Import/Export + Pro Pack + Waitlist) before committing to Phase 2 backend/billing infrastructure.
+
+### Validation Milestones
+- **Gate 1 (Affiliates & Packs):** Track `/stocks` and `/finance` affiliate click-through rates, JSON pack imports (`pr_library`), and initial Pro Pack sales before expanding SKU count.
+- **Gate 2 (SaaS Readiness):** Trigger Phase 2 BYOK Side-by-Side Diff & Sync build once the waitlist conversion rate on `Verify` / `Synthesize` sessions validates recurring demand.
