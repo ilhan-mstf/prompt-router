@@ -12,7 +12,7 @@ Live at: **[prompt-router.pages.dev](https://prompt-router.pages.dev)**
 
 - **Zero friction** — No account, no login, no database, no tracking. Your prompts stay in your browser.
 - **12 AI Providers** — ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), Perplexity, DeepSeek, Grok (xAI), Le Chat (Mistral), Qwen (Alibaba), Kimi (Moonshot), Z.ai (Zhipu), and Meta AI.
-- **11 Curated Prompt Libraries** — Battle-tested prompts across Dev & Coding, Writing, Marketing, Job Search, Startup, Data Analysis, Design & UX, Student, Productivity, Legal, and Sales.
+- **13 Curated Prompt Libraries** — Battle-tested prompts across Dev & Coding, Writing, Marketing, Job Search, Startup, Data Analysis, Design & UX, Student, Productivity, Legal, Sales, Stock Analysis, and Personal Finance.
 - **10 Quick Templates** — Core prompt patterns (Summarize, Explain it, Improve text, Brainstorm, Compare, Write email, Fix my code, Make a plan, Pros & cons, Ask questions) with pin-to-top capability.
 - **My Prompts & History** — Save, pin, search, and manage custom prompts in `localStorage` with dispatch history and safe undo buffer (`⌘Z`).
 - **7 Languages with Edge SSR** — English (`/`), Spanish (`/es`), Turkish (`/tr`), French (`/fr`), German (`/de`), Italian (`/it`), and Portuguese (`/pt`).
@@ -47,6 +47,8 @@ promptrouter/
 ├── productivity.html           # Productivity & workflow prompt library
 ├── legal.html                  # Legal & contracts prompt library
 ├── sales.html                  # Sales & outreach prompt library
+├── stocks.html                 # Stock analysis & equity research prompt library
+├── finance.html                # Personal finance & wealth prompt library
 ├── blog.html                   # Blog index listing 18 articles
 ├── blog-*.html                 # 18 individual blog guides & technical deep dives
 ├── css/
@@ -63,7 +65,7 @@ promptrouter/
 │   └── test_router.js          # Automated regression test suite (164 checks)
 ├── site.webmanifest            # PWA manifest
 ├── robots.txt                  # Search engine and AI crawler rules
-├── sitemap.xml                 # Multilingual XML sitemap (all 77 library + 7 root URLs)
+├── sitemap.xml                 # Multilingual XML sitemap (all 91 library + 7 root URLs + blog & FAQ)
 ├── llms.txt                    # Standardized AI agent documentation index
 ├── llms-full.txt               # Complete prompt library and routing reference for LLMs
 └── qa-report.md                # Principal QA audit report and remediation log

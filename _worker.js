@@ -168,6 +168,24 @@ function renderCardsHtml(groups) {
   return html;
 }
 
+const FAQ_HEADINGS = {
+  es: 'Preguntas Frecuentes',
+  tr: 'Sıkça Sorulan Sorular',
+  fr: 'Questions Fréquentes',
+  de: 'Häufig gestellte Fragen',
+  it: 'Domande Frequenti',
+  pt: 'Perguntas Frequentes',
+};
+
+function renderFaqHtml(faqs) {
+  if (!Array.isArray(faqs) || faqs.length === 0) return null;
+  let html = '\n';
+  faqs.forEach(item => {
+    html += `<details class="faq-item"><summary class="faq-question"><span>${escHtml(item.q)}</span><span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${escHtml(item.a)}</p></div></details>\n`;
+  });
+  return html;
+}
+
 function getLocalizedQuickListHtml(lang) {
   const tpls = QUICK_TEMPLATES[lang] || QUICK_TEMPLATES.en;
   let html = '\n';
@@ -365,8 +383,9 @@ export default {
         const localizedGroups = (PROMPTS_I18N[langSub] && PROMPTS_I18N[langSub][lib]) || [];
         const localizedCatsHtml = localizedGroups.length ? renderCatsHtml(localizedGroups, langSub) : null;
         const localizedCardsHtml = localizedGroups.length ? renderCardsHtml(localizedGroups) : null;
+        const localizedFaqHtml = renderFaqHtml(libMeta.faqs);
 
-        // Structured Data: WebPage & ItemList
+        // Structured Data: WebPage, ItemList & optional FAQPage
         const webPageSchema = {
           "@context": "https://schema.org",
           "@type": "WebPage",
@@ -402,7 +421,23 @@ export default {
           "itemListElement": listItems
         };
 
-        const schemaHTML = `\n  <script type="application/ld+json">${JSON.stringify(webPageSchema)}</script>\n  <script type="application/ld+json" data-server="true">${JSON.stringify(itemListSchema)}</script>\n`;
+        const faqSchema = (Array.isArray(libMeta.faqs) && libMeta.faqs.length > 0) ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": libMeta.faqs.map(item => ({
+            "@type": "Question",
+            "name": item.q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": item.a
+            }
+          }))
+        } : null;
+
+        let schemaHTML = `\n  <script type="application/ld+json">${JSON.stringify(webPageSchema)}</script>\n  <script type="application/ld+json" data-server="true">${JSON.stringify(itemListSchema)}</script>\n`;
+        if (faqSchema) {
+          schemaHTML += `  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>\n`;
+        }
 
         // Generate complete reciprocal hreflang tags
         let hreflangHTML = `<link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/${lib}">\n`;
@@ -443,6 +478,8 @@ export default {
           .on('p#footer-desc',                    { element: el => el.setInnerContent(getFooterDescHTML(langSub), { html: true }) })
           .on('#cats',                            { element: el => { if (localizedCatsHtml) el.setInnerContent(localizedCatsHtml, { html: true }); } })
           .on('#prompt-cards',                    { element: el => { if (localizedCardsHtml) el.setInnerContent(localizedCardsHtml, { html: true }); } })
+          .on('span#lbl-faq',                     { element: el => { if (FAQ_HEADINGS[langSub]) el.setInnerContent(FAQ_HEADINGS[langSub]); } })
+          .on('div#faqList',                      { element: el => { if (localizedFaqHtml) el.setInnerContent(localizedFaqHtml, { html: true }); } })
           .on('script[type="application/ld+json"]',{ element: el => el.remove() })
           .on('head',                             { element: el => el.append(`${hreflangHTML}${schemaHTML}<script>window.__LANG__="${langSub}";window.__LIB__="${lib}";window.__PROMPTS__=${JSON.stringify(localizedGroups)};</script>`, { html: true }) })
           .on('a.brand-link',                     { element: el => el.setAttribute('href', `/${langSub}`) })

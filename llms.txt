@@ -72,6 +72,8 @@ Example localized library endpoints:
 - `https://prompt-router.pages.dev/tr/dev` (Yazılımcılar için En İyi Yapay Zeka Promptları)
 - `https://prompt-router.pages.dev/es/writing` (Mejores Prompts de IA para Redacción)
 - `https://prompt-router.pages.dev/de/marketing` (Beste KI-Prompts für Marketing & Growth)
+- `https://prompt-router.pages.dev/de/stocks` (KI-Prompts für Aktienanalyse 2027)
+- `https://prompt-router.pages.dev/it/finance` (Migliori Prompt AI per la Finanza Personale 2027)
 
 ## Guides & Blog Articles
 

@@ -575,103 +575,299 @@ export const LIB_LOCALES = {
   stocks: {
     en: {
       name: 'Stock Analysis',
-      title: 'Best AI Prompts for Stock Analysis & Investing — Prompt Router',
-      desc: 'Curated AI prompts for stock analysis, equity research, valuation modeling, earnings calls, and thesis validation. Send to ChatGPT, Claude, Gemini in one click.',
+      title: 'Best AI Prompts for Stock Analysis 2027 | Prompt Router',
+      desc: '24 free stock analysis AI prompts for 2027 — no login. Run 10-K, DCF, moat & earnings prompts on ChatGPT, Claude, Perplexity & Gemini in one click.',
       tagline: 'Best AI Prompts for Stock Analysis',
-      sub: 'Curated prompts for DCF modeling, financial statement teardowns, earnings calls, and moat evaluation.<br>Click any prompt below to load it into the router.'
+      sub: 'Curated prompts for DCF modeling, financial statement teardowns, earnings calls, and moat evaluation.<br>Click any prompt below to load it into the router.',
+      faqs: [
+        {
+          q: 'What are the best AI prompts for stock analysis?',
+          a: 'The highest-leverage prompts cover 10-K/10-Q teardowns, DCF and reverse DCF valuation, earnings call Q&A audits, economic moat ratings, and bear-case pre-mortems. Prompt Router provides 24 ready-to-use equity research templates.'
+        },
+        {
+          q: 'Which AI is best for stock analysis: ChatGPT, Claude, Perplexity, or Gemini?',
+          a: 'Pair live-search AIs like Perplexity, Gemini, and Grok for recent filings and market data with reasoning AIs like Claude, ChatGPT, and DeepSeek for valuation modeling and thesis stress-testing.'
+        },
+        {
+          q: 'Is my stock watchlist or financial data stored on Prompt Router?',
+          a: 'No. Prompt Router is 100% local-first with zero backend storage or login required. Your edited prompts and saved templates stay strictly inside your browser.'
+        }
+      ]
     },
     es: {
       name: 'Análisis de Acciones',
-      title: 'Los Mejores Prompts de IA para Análisis de Acciones — Prompt Router',
-      desc: 'Prompts de IA seleccionados para análisis bursátil, modelos de valoración, llamadas de resultados y tesis de inversión. Envíalos a ChatGPT, Claude, Gemini en un clic.',
+      title: 'Prompts de IA para Análisis de Acciones 2027 — Prompt Router',
+      desc: '24 prompts gratis para análisis de acciones 2027 — sin registro. DCF, balances y resultados en ChatGPT, Claude, Perplexity y Gemini en un clic.',
       tagline: 'Mejores Prompts de IA para Análisis de Acciones',
-      sub: 'Prompts seleccionados para modelos DCF, análisis de estados financieros y evaluación de ventajas competitivas.<br>Haz clic en cualquier prompt para cargarlo en el router.'
+      sub: 'Prompts seleccionados para modelos DCF, análisis de estados financieros y evaluación de ventajas competitivas.<br>Haz clic en cualquier prompt para cargarlo en el router.',
+      faqs: [
+        {
+          q: '¿Cuáles son los mejores prompts de IA para analizar acciones?',
+          a: 'Los más efectivos cubren el desglose de informes 10-K, valoración DCF y DCF inverso, análisis de llamadas de resultados, foso competitivo (moat) y pruebas de estrés bajistas.'
+        },
+        {
+          q: '¿Qué IA es mejor para invertir: ChatGPT, Claude o Perplexity?',
+          a: 'Combina modelos con búsqueda en tiempo real como Perplexity y Gemini para datos actualizados con modelos de razonamiento como Claude, ChatGPT y DeepSeek para tesis y valoración.'
+        },
+        {
+          q: '¿Es gratis y privado usar Prompt Router para análisis bursátil?',
+          a: 'Sí, 100% gratis y sin registro. Tus prompts y empresas analizadas permanecen solo en el almacenamiento local de tu navegador.'
+        }
+      ]
     },
     tr: {
       name: 'Hisse Senedi Analizi',
-      title: 'Hisse Senedi Analizi ve Yatırım için En İyi Yapay Zeka Promptları — Prompt Router',
-      desc: 'Hisse analizi, finansal tablo incelemesi, bilanço analizi, değerleme modelleri ve yatırım tezi doğrulama için seçilmiş yapay zeka promptları. Tek tıkla ChatGPT ve Claude\'a gönderin.',
+      title: 'Hisse Senedi Analizi AI Promptları 2027 — Prompt Router',
+      desc: '2027 için 24 ücretsiz hisse analizi promptu — kayıtsız. Bilanço, DCF ve risk analizini tek tıkla ChatGPT, Claude, Perplexity ve Gemini\'de açın.',
       tagline: 'Hisse Senedi Analizi için En İyi Yapay Zeka Promptları',
-      sub: 'DCF değerlemesi, bilanço analizi, bilanço konferansları ve rekabet avantajı değerlendirmesi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
+      sub: 'DCF değerlemesi, bilanço analizi, bilanço konferansları ve rekabet avantajı değerlendirmesi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.',
+      faqs: [
+        {
+          q: 'Hisse senedi analizi için en iyi yapay zeka promptları hangileridir?',
+          a: 'En yüksek verimi sağlayan şablonlar; faaliyet raporu/bilanço analizi, İNA (DCF) değerleme varsayımları, temettü sürdürülebilirliği, rekabet avantajı (moat) ve ayı senaryosu stres testleridir.'
+        },
+        {
+          q: 'Hisse analizinde ChatGPT, Claude ve Perplexity nasıl birlikte kullanılır?',
+          a: 'Güncel piyasa verileri ve haberler için Perplexity veya Gemini\'yi; derin finansal modelleme ve yatırım tezi eleştirisi için Claude, ChatGPT veya DeepSeek\'i tek tıkla karşılaştırabilirsiniz.'
+        },
+        {
+          q: 'Prompt Router ücretsiz mi ve finansal verilerim saklanıyor mu?',
+          a: 'Tamamen ücretsizdir ve üyelik gerektirmez. Yazdığınız tüm hisse notları ve promptlar yalnızca tarayıcınızın yerel belleğinde kalır.'
+        }
+      ]
     },
     fr: {
       name: 'Analyse Boursière',
-      title: 'Meilleurs Prompts IA pour l\'Analyse Boursière & l\'Investissement — Prompt Router',
-      desc: 'Prompts IA pour l\'analyse d\'actions, modèles de valorisation DCF, analyse des résultats financiers et thèses d\'investissement. Envoyez vers ChatGPT, Claude, Gemini en un clic.',
+      title: 'Prompts IA pour Analyse Boursière 2027 (DCF) — Prompt Router',
+      desc: '24 prompts gratuits d\'analyse boursière 2027 — sans compte. DCF, bilans et résultats à ouvrir dans ChatGPT, Claude, Perplexity et Gemini en un clic.',
       tagline: 'Meilleurs Prompts IA pour l\'Analyse Boursière',
-      sub: 'Prompts sélectionnés pour l\'analyse financière, la valorisation et l\'évaluation des avantages concurrentiels.<br>Cliquez sur un prompt pour le charger dans le routeur.'
+      sub: 'Prompts sélectionnés pour l\'analyse financière, la valorisation et l\'évaluation des avantages concurrentiels.<br>Cliquez sur un prompt pour le charger dans le routeur.',
+      faqs: [
+        {
+          q: 'Quels sont les meilleurs prompts IA pour analyser une action en bourse ?',
+          a: 'Les modèles les plus utiles couvrent l\'analyse fondamentale des bilans, la modélisation DCF et DCF inversé, l\'audit des conférences de résultats, l\'avantage concurrentiel (moat) et le scénario baissier.'
+        },
+        {
+          q: 'Quelle IA choisir pour la bourse : ChatGPT, Claude ou Perplexity ?',
+          a: 'Associez des IA connectées au web comme Perplexity ou Gemini pour les chiffres récents avec Claude, ChatGPT ou DeepSeek pour le raisonnement financier et l\'analyse critique.'
+        },
+        {
+          q: 'Prompt Router est-il gratuit et sans création de compte ?',
+          a: 'Oui, l\'outil est 100 % gratuit, sans compte ni base de données serveur : vos prompts restent exclusivement dans votre navigateur.'
+        }
+      ]
     },
     de: {
       name: 'Aktienanalyse',
-      title: 'Beste KI-Prompts für Aktienanalyse & Investments — Prompt Router',
-      desc: 'Kuratierte KI-Prompts für Aktienanalyse, DCF-Bewertungsmodelle, Bilanzanalysen und Quartalsberichte. Mit einem Klick an ChatGPT, Claude, Gemini senden.',
+      title: 'KI-Prompts für Aktienanalyse 2027 (DCF, Bilanz) | Prompt Router',
+      desc: '24 kostenlose KI-Prompts für Aktienanalyse 2027 — ohne Login. Bilanz, DCF & Earnings Calls direkt in ChatGPT, Claude, Perplexity & Gemini öffnen.',
       tagline: 'Beste KI-Prompts für Aktienanalyse',
-      sub: 'Kuratierte Prompts für Bewertungsmodelle, Bilanzprüfungen, Earnings Calls und Burggraben-Analysen.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
+      sub: 'Kuratierte Prompts für Bewertungsmodelle, Bilanzprüfungen, Earnings Calls und Burggraben-Analysen.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.',
+      faqs: [
+        {
+          q: 'Welche KI-Prompts eignen sich am besten für die Aktienanalyse?',
+          a: 'Besonders wirkungsvoll sind strukturierte Prompts für Geschäftsberichte (10-K), DCF- und Reverse-DCF-Bewertungen, Earnings-Call-Analysen, Burggraben-Checks (Moat) sowie Bear-Case-Stresstests.'
+        },
+        {
+          q: 'Welche KI ist für Aktien besser: ChatGPT, Claude oder Perplexity?',
+          a: 'Nutzen Sie Live-Search-KIs wie Perplexity oder Gemini für aktuelle Zahlen und Quartalsberichte und vergleichen Sie die Analyse direkt mit Claude, ChatGPT oder DeepSeek.'
+        },
+        {
+          q: 'Ist Prompt Router kostenlos und werden meine Depotdaten gespeichert?',
+          a: 'Ja, Prompt Router ist komplett kostenlos und funktioniert ohne Login. Alle Prompts bleiben lokal in Ihrem Browser und werden nicht auf unseren Servern gespeichert.'
+        }
+      ]
     },
     it: {
       name: 'Analisi Azionaria',
-      title: 'Migliori Prompt AI per Analisi Azionaria & Investimenti — Prompt Router',
-      desc: 'Prompt AI selezionati per analisi fondamentale, modelli di valutazione, analisi dei bilanci e tesi di investimento. Invia a ChatGPT, Claude, Gemini con un solo clic.',
+      title: 'Prompt AI per Analisi Azionaria 2027 (DCF) — Prompt Router',
+      desc: '24 prompt gratis per analisi azionaria 2027 — senza login. DCF, bilanci e trimestrali su ChatGPT, Claude, Perplexity e Gemini in un solo clic.',
       tagline: 'Migliori Prompt AI per Analisi Azionaria',
-      sub: 'Prompt selezionati per modelli DCF, analisi del bilancio, conference call sugli utili e vantaggi competitivi.<br>Fai clic su un prompt per caricarlo nel router.'
+      sub: 'Prompt selezionati per modelli DCF, analisi del bilancio, conference call sugli utili e vantaggi competitivi.<br>Fai clic su un prompt per caricarlo nel router.',
+      faqs: [
+        {
+          q: 'Quali sono i migliori prompt AI per l\'analisi delle azioni?',
+          a: 'I prompt più efficaci coprono l\'analisi di bilancio e 10-K, la valutazione DCF e reverse DCF, l\'analisi delle conference call sugli utili, il fossato economico (moat) e lo stress test ribassista.'
+        },
+        {
+          q: 'Quale AI è migliore per analizzare azioni: ChatGPT, Claude o Perplexity?',
+          a: 'Combina AI con ricerca live come Perplexity e Gemini per i dati aggiornati con modelli di ragionamento come Claude, ChatGPT e DeepSeek per modellazione finanziaria e tesi critiche.'
+        },
+        {
+          q: 'Prompt Router è gratuito e tutela la privacy delle mie analisi?',
+          a: 'Sì, è 100% gratuito e senza account: i tuoi prompt e le note restano esclusivamente nella memoria locale del browser.'
+        }
+      ]
     },
     pt: {
       name: 'Análise de Ações',
-      title: 'Melhores Prompts de IA para Análise de Ações e Investimentos — Prompt Router',
-      desc: 'Prompts de IA selecionados para análise fundamentalista, modelos de valuation, teleconferências de resultados e teses de investimento. Envie para ChatGPT, Claude e Gemini em um clique.',
+      title: 'Prompts de IA para Análise de Ações 2027 — Prompt Router',
+      desc: '24 prompts grátis de análise de ações 2027 — sem login. Valuation DCF, balanços e resultados no ChatGPT, Claude, Perplexity e Gemini em um clique.',
       tagline: 'Melhores Prompts de IA para Análise de Ações',
-      sub: 'Prompts selecionados para modelos de DCF, análise de balanços, teleconferências e vantagens competitivas.<br>Clique em qualquer prompt para carregá-lo no router.'
+      sub: 'Prompts selecionados para modelos de DCF, análise de balanços, teleconferências e vantagens competitivas.<br>Clique em qualquer prompt para carregá-lo no router.',
+      faqs: [
+        {
+          q: 'Quais são os melhores prompts de IA para análise de ações?',
+          a: 'Os prompts de maior impacto cobrem análise de balanços, valuation DCF e DCF reverso, teleconferências de resultados, fosso competitivo (moat), segurança de dividendos e teses contrárias.'
+        },
+        {
+          q: 'Qual IA é melhor para analisar ações: ChatGPT, Claude ou Perplexity?',
+          a: 'Combine IAs com busca em tempo real como Perplexity e Gemini para dados recentes com modelos analíticos como Claude, ChatGPT e DeepSeek para revisar premissas de valuation.'
+        },
+        {
+          q: 'O Prompt Router é gratuito e exige cadastro?',
+          a: 'É 100% gratuito e sem login. Seus prompts e rascunhos ficam armazenados apenas localmente no seu navegador.'
+        }
+      ]
     }
   },
   finance: {
     en: {
       name: 'Personal Finance',
-      title: 'Best AI Prompts for Personal Finance & Wealth Building — Prompt Router',
-      desc: 'Curated AI prompts for budgeting, debt payoff, investing, retirement planning, and tax optimization. Send to ChatGPT, Claude, Gemini in one click.',
+      title: 'Best AI Prompts for Personal Finance 2027 | Prompt Router',
+      desc: '24 free personal finance AI prompts for 2027 — no login. 50/30/20 budgets, debt payoff, ETFs & FI/RE on ChatGPT, Claude, Perplexity & Gemini.',
       tagline: 'Best AI Prompts for Personal Finance',
-      sub: 'Curated prompts for budgeting frameworks, debt snowball vs avalanche, asset allocation, and FIRE planning.<br>Click any prompt below to load it into the router.'
+      sub: 'Curated prompts for budgeting frameworks, debt snowball vs avalanche, asset allocation, and FIRE planning.<br>Click any prompt below to load it into the router.',
+      faqs: [
+        {
+          q: 'What are the best AI prompts for personal finance and budgeting?',
+          a: 'High-impact personal finance prompts turn your monthly income, fixed costs, and APRs into actionable 50/30/20 budgets, debt snowball vs. avalanche plans, index fund allocations, and FI/RE milestones.'
+        },
+        {
+          q: 'Is it safe to use Prompt Router for personal finance prompts?',
+          a: 'Yes. Prompt Router uses a strict zero-backend, local-first architecture so your prompts stay in your browser. For extra safety, always use rounded numbers and never paste bank account or tax ID numbers.'
+        },
+        {
+          q: 'Is Prompt Router free and does it require an account?',
+          a: 'Prompt Router is 100% free with no account or API key required. Launch any personal finance prompt pre-filled in ChatGPT, Claude, Perplexity, or Gemini in one click.'
+        }
+      ]
     },
     es: {
       name: 'Finanzas Personales',
-      title: 'Los Mejores Prompts de IA para Finanzas Personales — Prompt Router',
-      desc: 'Prompts de IA para presupuestos, eliminación de deudas, ahorro, inversión y planificación de jubilación. Envíalos a ChatGPT, Claude, Gemini en un solo clic.',
+      title: 'Prompts de IA para Finanzas Personales 2027 — Prompt Router',
+      desc: '24 prompts gratis de finanzas personales 2027 — sin registro. Presupuesto 50/30/20, deudas, ETFs y ahorro en ChatGPT, Claude, Perplexity y Gemini.',
       tagline: 'Mejores Prompts de IA para Finanzas Personales',
-      sub: 'Prompts seleccionados para presupuestos, pago de deudas, asignación de activos y planificación de retiro.<br>Haz clic en cualquier prompt para cargarlo en el router.'
+      sub: 'Prompts seleccionados para presupuestos, pago de deudas, asignación de activos y planificación de retiro.<br>Haz clic en cualquier prompt para cargarlo en el router.',
+      faqs: [
+        {
+          q: '¿Cuáles son los mejores prompts de IA para finanzas personales y presupuesto?',
+          a: 'Los mejores prompts estructuran tu presupuesto 50/30/20, comparan métodos bola de nieve vs. avalancha para deudas y diseñan carteras con fondos indexados según tu horizonte.'
+        },
+        {
+          q: '¿Es seguro usar Prompt Router para planificar mis finanzas?',
+          a: 'Sí. Prompt Router no tiene base de datos ni guarda tus textos en servidor. Usa cifras aproximadas y evita introducir números de cuenta bancaria o documentos personales.'
+        },
+        {
+          q: '¿Necesito crear cuenta o pagar por usar estos prompts?',
+          a: 'No. Es 100% gratuito y sin registro: envías cualquier plantilla en un clic a ChatGPT, Claude, Perplexity o Gemini.'
+        }
+      ]
     },
     tr: {
       name: 'Kişisel Finans',
-      title: 'Kişisel Finans ve Tasarruf için En İyi Yapay Zeka Promptları — Prompt Router',
-      desc: 'Bütçe yönetimi, borç kapatma, birikim, varlık dağılımı ve emeklilik planlaması için seçilmiş yapay zeka promptları. Tek tıkla ChatGPT ve Claude\'a gönderin.',
+      title: 'Kişisel Finans ve Bütçe AI Promptları 2027 — Prompt Router',
+      desc: '2027 için 24 ücretsiz kişisel finans promptu — kayıtsız. 50/30/20 bütçe, borç kapatma, acil fon ve ETF planını ChatGPT, Claude ve Perplexity\'de açın.',
       tagline: 'Kişisel Finans için En İyi Yapay Zeka Promptları',
-      sub: 'Bütçeleme stratejileri, borç kartopu yöntemi, portföy dağılımı ve finansal özgürlük planlaması için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
+      sub: 'Bütçeleme stratejileri, borç kartopu yöntemi, portföy dağılımı ve finansal özgürlük planlaması için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.',
+      faqs: [
+        {
+          q: 'Bütçe ve kişisel finans için en iyi yapay zeka promptları nelerdir?',
+          a: '50/30/20 bütçe optimizasyonu, kartopu ve çığ yöntemleriyle borç kapatma planı, acil durum fonu hesaplama ve uzun vadeli endeks/ETF varlık dağılımı şablonları en yüksek faydayı sağlar.'
+        },
+        {
+          q: 'Kişisel finans promptlarını Prompt Router\'da kullanmak güvenli mi?',
+          a: 'Evet. Prompt Router sunucusuz ve yerel öncelikli çalışır; yazdıklarınız sunucuya kaydedilmez. Ek güvenlik için hesap numarası veya kimlik bilgisi paylaşmadan yuvarlanmış tutarlar kullanın.'
+        },
+        {
+          q: 'Prompt Router tamamen ücretsiz ve üyelik gerektirmiyor mu?',
+          a: 'Evet, tamamen ücretsizdir ve hesap açmadan ChatGPT, Claude, Perplexity veya Gemini\'ye tek tıkla prompt gönderebilirsiniz.'
+        }
+      ]
     },
     fr: {
       name: 'Finances Personnelles',
-      title: 'Meilleurs Prompts IA pour les Finances Personnelles — Prompt Router',
-      desc: 'Prompts IA pour le budget, le remboursement de dettes, l\'épargne, l\'investissement et la préparation à la retraite. Envoyez vers ChatGPT, Claude, Gemini en un clic.',
+      title: 'Prompts IA Finances Personnelles 2027 — Prompt Router',
+      desc: '24 prompts gratuits finances personnelles 2027 — sans compte. Budget 50/30/20, dettes, épargne et ETF sur ChatGPT, Claude, Perplexity et Gemini.',
       tagline: 'Meilleurs Prompts IA pour les Finances Personnelles',
-      sub: 'Prompts sélectionnés pour l\'optimisation du budget, le remboursement des dettes et la planification financière.<br>Cliquez sur un prompt pour le charger dans le routeur.'
+      sub: 'Prompts sélectionnés pour l\'optimisation du budget, le remboursement des dettes et la planification financière.<br>Cliquez sur un prompt pour le charger dans le routeur.',
+      faqs: [
+        {
+          q: 'Quels sont les meilleurs prompts IA pour gérer son budget et ses finances ?',
+          a: 'Les modèles les plus efficaces couvrent la règle 50/30/20, l\'audit des abonnements, le remboursement des dettes (boule de neige vs avalanche) et l\'allocation en ETF indiciels.'
+        },
+        {
+          q: 'Est-il sûr d\'utiliser Prompt Router pour des prompts financiers ?',
+          a: 'Oui, Prompt Router fonctionne sans base de données serveur et garde vos textes dans votre navigateur. Par prudence, saisissez des montants arrondis sans numéros de compte.'
+        },
+        {
+          q: 'Faut-il un compte ou un abonnement pour utiliser Prompt Router ?',
+          a: 'Non, l\'outil est 100 % gratuit et sans inscription pour envoyer vos prompts vers ChatGPT, Claude, Perplexity ou Gemini.'
+        }
+      ]
     },
     de: {
       name: 'Persönliche Finanzen',
-      title: 'Beste KI-Prompts für persönliche Finanzen & Vermögensaufbau — Prompt Router',
-      desc: 'Kuratierte KI-Prompts für Haushaltsbudget, Schuldenabbau, Vermögensaufbau, Altersvorsorge und Steueroptimierung. Mit einem Klick an ChatGPT, Claude, Gemini senden.',
+      title: 'KI-Prompts für persönliche Finanzen 2027 — Prompt Router',
+      desc: '24 kostenlose KI-Prompts für Finanzen 2027 — ohne Login. Budget, Schuldenabbau, ETF-Sparplan & Altersvorsorge in ChatGPT, Claude & Perplexity.',
       tagline: 'Beste KI-Prompts für persönliche Finanzen',
-      sub: 'Kuratierte Prompts für Budgetierung, Schuldenabbau, Asset-Allocation und finanzielle Unabhängigkeit.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
+      sub: 'Kuratierte Prompts für Budgetierung, Schuldenabbau, Asset-Allocation und finanzielle Unabhängigkeit.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.',
+      faqs: [
+        {
+          q: 'Welche KI-Prompts helfen am besten bei Budget, ETFs und Vermögensaufbau?',
+          a: 'Bewährt sind Prompts für das 50/30/20-Haushaltsbudget, einen Tilgungsplan (Schneeball- vs. Lawinenmethode), Notgroschen-Berechnung, ETF-Portfolio-Allokation und FI/RE-Szenarien.'
+        },
+        {
+          q: 'Ist die Nutzung von Prompt Router für persönliche Finanzdaten sicher?',
+          a: 'Ja. Prompt Router speichert keine Eingaben auf eigenen Servern, sondern arbeitet lokal im Browser. Geben Sie aus Datenschutzgründen dennoch nur gerundete Beträge und keine Kontonummern ein.'
+        },
+        {
+          q: 'Ist Prompt Router kostenlos und ohne Registrierung nutzbar?',
+          a: 'Ja, alle 24 Finanz-Prompts lassen sich kostenlos und ohne Login mit einem Klick an ChatGPT, Claude, Perplexity oder Gemini senden.'
+        }
+      ]
     },
     it: {
       name: 'Finanza Personale',
-      title: 'Migliori Prompt AI per la Finanza Personale — Prompt Router',
-      desc: 'Prompt AI per budgeting, estinzione debiti, risparmio, investimenti e pianificazione pensionistica. Invia a ChatGPT, Claude, Gemini con un solo clic.',
+      title: 'Migliori Prompt AI Finanza Personale 2027 — Prompt Router',
+      desc: '24 prompt gratis di finanza personale 2027 — senza login. Budget 50/30/20, debiti, risparmio ed ETF su ChatGPT, Claude, Perplexity e Gemini.',
       tagline: 'Migliori Prompt AI per la Finanza Personale',
-      sub: 'Prompt selezionati per budgeting, rimborso debiti, asset allocation e libertà finanziaria.<br>Fai clic su un prompt per caricarlo nel router.'
+      sub: 'Prompt selezionati per budgeting, rimborso debiti, asset allocation e libertà finanziaria.<br>Fai clic su un prompt per caricarlo nel router.',
+      faqs: [
+        {
+          q: 'Quali sono i migliori prompt AI per gestire budget e finanza personale?',
+          a: 'I template più utili includono il budget 50/30/20, il piano di estinzione debiti (valanga vs palla di neve), il fondo di emergenza, l\'allocazione in ETF e la pianificazione FI/RE.'
+        },
+        {
+          q: 'È sicuro usare Prompt Router per la propria pianificazione finanziaria?',
+          a: 'Sì: Prompt Router è local-first e non salva i tuoi testi su nessun server. Come buona norma, usa cifre arrotondate ed evita di inserire IBAN o codici fiscali.'
+        },
+        {
+          q: 'Prompt Router è gratuito e richiede un account?',
+          a: 'È 100% gratuito e senza registrazione: puoi inviare qualsiasi prompt a ChatGPT, Claude, Perplexity o Gemini in un clic.'
+        }
+      ]
     },
     pt: {
       name: 'Finanças Pessoais',
-      title: 'Melhores Prompts de IA para Finanças Pessoais — Prompt Router',
-      desc: 'Prompts de IA para orçamento doméstico, quitação de dívidas, investimentos, previdência e planejamento financeiro. Envie para ChatGPT, Claude e Gemini em um clique.',
+      title: 'Prompts de IA para Finanças Pessoais 2027 — Prompt Router',
+      desc: '24 prompts grátis de finanças pessoais 2027 — sem login. Orçamento 50/30/20, dívidas, reserva e ETFs no ChatGPT, Claude, Perplexity e Gemini.',
       tagline: 'Melhores Prompts de IA para Finanças Pessoais',
-      sub: 'Prompts selecionados para orçamento, quitação de dívidas, alocação de ativos e independência financeira.<br>Clique em qualquer prompt para carregá-lo no router.'
+      sub: 'Prompts selecionados para orçamento, quitação de dívidas, alocação de ativos e independência financeira.<br>Clique em qualquer prompt para carregá-lo no router.',
+      faqs: [
+        {
+          q: 'Quais são os melhores prompts de IA para finanças pessoais e orçamento?',
+          a: 'Os prompts mais práticos cobrem orçamento 50/30/20, quitação de dívidas (bola de neve vs. avalanche), reserva de emergência, alocação de investimentos e metas de aposentadoria.'
+        },
+        {
+          q: 'É seguro usar o Prompt Router para montar meu planejamento financeiro?',
+          a: 'Sim. O Prompt Router não possui banco de dados nem armazena seus prompts no servidor. Por segurança, use valores aproximados e nunca insira CPF ou números de conta.'
+        },
+        {
+          q: 'O Prompt Router é gratuito e precisa de cadastro?',
+          a: 'É 100% gratuito e sem login: basta clicar para enviar o prompt preenchido para ChatGPT, Claude, Perplexity ou Gemini.'
+        }
+      ]
     }
   }
 };

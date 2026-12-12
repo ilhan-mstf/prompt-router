@@ -238,7 +238,9 @@ export function generateLlmsTxt() {
   txt += 'Example localized library endpoints:\n';
   txt += `- \`${BASE_URL}/tr/dev\` (Yazılımcılar için En İyi Yapay Zeka Promptları)\n`;
   txt += `- \`${BASE_URL}/es/writing\` (Mejores Prompts de IA para Redacción)\n`;
-  txt += `- \`${BASE_URL}/de/marketing\` (Beste KI-Prompts für Marketing & Growth)\n\n`;
+  txt += `- \`${BASE_URL}/de/marketing\` (Beste KI-Prompts für Marketing & Growth)\n`;
+  txt += `- \`${BASE_URL}/de/stocks\` (KI-Prompts für Aktienanalyse 2027)\n`;
+  txt += `- \`${BASE_URL}/it/finance\` (Migliori Prompt AI per la Finanza Personale 2027)\n\n`;
 
   txt += '## Guides & Blog Articles\n\n';
   txt += `- [Frequently Asked Questions (FAQ)](${BASE_URL}/faq): Comprehensive answers to common questions about Prompt Router, privacy, model routing, supported AI providers, and prompt engineering.\n`;

@@ -3401,7 +3401,7 @@ URL: https://prompt-router.pages.dev/stocks
 Conduct a deep-dive analysis of this company's latest 10-K or 10-Q filing.
 
 Company: [Ticker / Company Name]
-Filing Period: [e.g. FY 2025 10-K or Q2 2026 10-Q]
+Filing Period: [e.g. FY 2026 10-K or Q1 2027 10-Q]
 Key financial metrics: [Revenue, Gross Margin, Net Income, Free Cash Flow if known]
 
 Analyze and summarize:
@@ -3557,7 +3557,7 @@ Rating: Safe / Vulnerable / At-Risk of Cut with specific triggers to monitor.
 Analyze this earnings call transcript or summary to extract the signal from the noise.
 
 Company: [Company Name / Ticker]
-Quarter: [e.g. Q4 2025 / Q1 2026]
+Quarter: [e.g. Q4 2026 / Q1 2027]
 Transcript text or key highlights:
 [paste key remarks from CEO/CFO and analyst Q&A]
 
@@ -3574,7 +3574,7 @@ Provide:
 Analyze this company's newly released quarterly guidance versus Wall Street consensus expectations.
 
 Company: [Ticker]
-Quarter / Year Being Guided: [e.g. Q2 2026 / FY 2026]
+Quarter / Year Being Guided: [e.g. Q1 2027 / FY 2027]
 Reported Guidance:
 - Revenue: [Range]
 - Gross Margin / Operating Margin: [Range]
