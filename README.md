@@ -13,21 +13,20 @@ Live at: **[prompt-router.pages.dev](https://prompt-router.pages.dev)**
 - **Zero friction** — No account, no login, no database, no tracking. Your prompts stay in your browser.
 - **12 AI Providers** — ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), Perplexity, DeepSeek, Grok (xAI), Le Chat (Mistral), Qwen (Alibaba), Kimi (Moonshot), Z.ai (Zhipu), and Meta AI.
 - **13 Curated Prompt Libraries** — Battle-tested prompts across Dev & Coding, Writing, Marketing, Job Search, Startup, Data Analysis, Design & UX, Student, Productivity, Legal, Sales, Stock Analysis, and Personal Finance.
-- **12 Quick Templates** — Core prompt patterns (Summarize, Explain it, Improve text, Brainstorm, Compare, Write email, Fix my code, Make a plan, Pros & cons, Ask questions, Analyze a stock, Plan my budget) with pin-to-top capability.
+- **12 Quick Templates** — Core prompt patterns (Summarize, Explain it, Improve text, Brainstorm, Compare, Write email, Fix my code, Make a plan, Pros & cons, Ask questions, Analyze a stock, Plan my budget) across all 7 languages.
 - **My Prompts & History** — Save, pin, search, and manage custom prompts in `localStorage` with dispatch history and safe undo buffer (`⌘Z`).
 - **7 Languages with Edge SSR** — English (`/`), Spanish (`/es`), Turkish (`/tr`), French (`/fr`), German (`/de`), Italian (`/it`), and Portuguese (`/pt`).
 - **Dark & Light Mode** — Automatically follows OS system preferences (`prefers-color-scheme`) with an accessible topbar toggle and session persistence.
-- **PWA & Offline Ready** — Installable on desktop and mobile with a Service Worker precaching core assets, libraries, and articles.
-- **Accessibility (WCAG 2.1 AAA)** — Fully navigable by keyboard, accessible skip links, screen-reader friendly heading hierarchies, and high-contrast color tokens.
-- **Design Token System & Architecture** — Strict 6-step typographic scale (`--text-xs` to `--text-2xl`), standardized vertical rhythm (`--leading-*`), tracking (`--tracking-*`), centralized blog reading styles, and automated zero-drift CSS token guardrails.
+- **PWA & Offline Ready** — Installable on desktop and mobile with a Service Worker precaching core assets and prompt libraries.
+- **Material Design 3 & Accessibility (WCAG 2.1 AA)** — Top-level landmark layout, keyboard-accessible navigation/dropdowns, verified dark/light contrast, `aria-hidden` icon hygiene, and automated zero-drift CSS token & DOM guardrails.
+- **Design Token System & Architecture** — Unified typography scale (`--text-2xs` to `--text-2xl`), standardized vertical rhythm (`--leading-*`), minified fingerprinted CSS, and subsetted icon fonts.
 - **Keyboard Shortcuts**:
-  - `⌘Enter` / `Ctrl+Enter` — Dispatch prompt to active AI provider
   - `⌘S` / `Ctrl+S` — Save prompt to library
-  - `⌘C` / `Ctrl+C` (when unfocused) — Copy prompt to clipboard
-  - `Esc` — Safe clear prompt with non-destructive undo buffer
+  - `⌘C` / `Ctrl+C` (in empty selection) — Copy prompt to clipboard
+  - `Esc` — Safe clear prompt (when focused) or clear sidebar search
   - `⌘Z` / `Ctrl+Z` — Restore cleared prompt
   - `⌘B` / `Ctrl+B` — Toggle sidebar navigation
-- **18 In-Depth Articles** — Guides on prompt engineering, multi-model cascades, and AI cost optimization.
+- **20 In-Depth Articles** — Guides on AI investing, finance, prompt engineering, multi-model comparisons, and workflows.
 
 ---
 
@@ -49,26 +48,33 @@ promptrouter/
 ├── sales.html                  # Sales & outreach prompt library
 ├── stocks.html                 # Stock analysis & equity research prompt library
 ├── finance.html                # Personal finance & wealth prompt library
-├── blog.html                   # Blog index listing 18 articles
-├── blog-*.html                 # 18 individual blog guides & technical deep dives
+├── blog.html                   # Blog index listing 20 articles
+├── faq.html                    # Frequently asked questions page with FAQPage schema
+├── blog-*.html                 # 20 individual blog guides & technical deep dives
 ├── css/
-│   ├── core.css                # Global 6-step typography tokens, vertical rhythm, centralized blog styles, topbars, and footers
-│   └── prompt.css              # Canvas, sidebar accordion, provider grid, and toasts
+│   ├── core.css                # M3 tokens, shared layout, blog styles, topbars, and footers
+│   └── prompt.css              # Canvas, sidebar accordion, provider grid, dropdowns, and toasts
 ├── js/
-│   ├── prompt.js               # Application logic, keyboard handlers, history, and theme sync
-│   ├── locales.js              # UI translations for homepage and navigation
-│   └── lib-locales.js          # Localized library content, prompt text, and categories
+│   ├── prompt.js               # Application logic, keyboard handlers, history, custom dropdowns, and theme sync
+│   ├── locales.js              # UI translations for homepage and navigation (7 languages)
+│   └── lib-locales.js          # Localized library content, FAQs, and UI bundles (7 languages)
+├── scripts/
+│   ├── build.js                # Minifies CSS, generates fingerprinted assets & updates HTML/sw.js
+│   ├── generate-seo.js         # Generates sitemap.xml (with hreflang), llms.txt & llms-full.txt
+│   ├── sync-pages.js           # Idempotently syncs metadata, landmarks, and parity across all 36 HTML pages
+│   ├── audit-site.js           # Audits HTML5, ARIA, JSON-LD schemas, SEO tags & 7-locale key parity
+│   └── publish-next-post.js    # Daily queue publisher for scheduled blog posts
 ├── _worker.js                  # Cloudflare Pages Worker for Edge SSR, clean URLs & security headers
 ├── sw.js                       # Service Worker for PWA precaching and offline navigation fallback
 ├── serve.py                    # Lightweight Python preview server with clean URL support
 ├── test/
-│   └── test_router.js          # Automated regression test suite (164 checks)
+│   └── test_router.js          # Automated regression test suite (205 checks)
 ├── site.webmanifest            # PWA manifest
 ├── robots.txt                  # Search engine and AI crawler rules
-├── sitemap.xml                 # Multilingual XML sitemap (all 91 library + 7 root URLs + blog & FAQ)
+├── sitemap.xml                 # Multilingual XML sitemap with xhtml:link hreflang alternates (120 URLs)
 ├── llms.txt                    # Standardized AI agent documentation index
-├── llms-full.txt               # Complete prompt library and routing reference for LLMs
-└── qa-report.md                # Principal QA audit report and remediation log
+├── llms-full.txt               # Complete prompt library and routing reference for LLMs (316 prompts)
+└── NEXT_STEPS.md               # Product growth, SEO, verification & monetization roadmap
 ```
 
 ---
@@ -93,17 +99,20 @@ npm run preview
 # Starts local preview at http://localhost:8088
 ```
 
-### 3. Run Automated Tests & Linters
-The test suite performs 164 automated checks across routing, edge rewrites, typography design token adherence, navigation parity, sitemaps, WCAG AAA contrast, security headers, fingerprinted asset caches, and PWA caches:
+### 3. Run Automated Tests, Linters & Site Audit
+The test suite performs 205 automated checks across routing, edge rewrites, CSS tokens, navigation parity, sitemaps, contrast, security headers, fingerprinted assets, PWA caches, and SSR output:
 ```bash
 npm test
+npm run audit
 ```
 
-Individual checks:
+Individual checks & automation:
 ```bash
-npm run build      # Generates content-hashed assets (CSS/JS) and updates HTML & sw.js
-npm run lint:html  # Scans all HTML files with HTMLHint
-npm run lint:js    # Scans _worker.js and config with ESLint
+npm run build       # Generates icons, SEO manifests, minified hashed CSS/JS & updates sw.js
+npm run sync:pages  # Idempotently syncs all 36 production HTML pages
+npm run audit       # Runs scripts/audit-site.js across all 36 HTML pages & 7 locales
+npm run lint:html   # Scans all HTML files with HTMLHint
+npm run lint:js     # Scans _worker.js and config with ESLint
 npm run test:routes # Executes test/test_router.js
 ```
 

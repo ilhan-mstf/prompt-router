@@ -1,7 +1,7 @@
 # Prompt Router — Growth & Product Roadmap (`NEXT_STEPS.md`)
 
-Last Updated: **2026-12-12**
-Primary Focus: **Doubling down on Retail Investing (`/stocks`) & Personal Finance (`/finance`) multi-AI workflows and multilingual CTR.**
+Last Updated: **2026-12-13**
+Primary Focus: **Doubling down on Retail Investing (`/stocks`), Personal Finance (`/finance`), and Job Search & Career (`/job`) multi-AI workflows and multilingual CTR.**
 
 ---
 
@@ -54,9 +54,10 @@ Publish the ready-made investing/finance article, prevent off-niche blog dilutio
 1. **Blog Queue Triage (Completed):**
    - [x] **Published `queue/01-stocks-and-personal-finance-prompts` (`blog-stocks-and-personal-finance-prompts.html`):** Refreshed dates to `2026-12-12`, tightened `<title>` to `<= 65` chars, added `/finance` CTA link alongside `/stocks`, wired into `blog.html` / `sw.js` / `llms*.txt` / `sitemap.xml`, and deleted the merged `queue/01` branch.
    - [x] **Enabled Daily Auto-Publishing (`queue/02`–`queue/10`) & Fixed CI:** Updated `.github/workflows/publish-post.yml` to daily `cron: '0 0 * * *'` on Node `22`, added a mock `navigator` in `test/test_router.js`, added live UTC publish-date stamping in `scripts/publish-next-post.js`, and added dynamic blog indexing in `scripts/generate-seo.js`.
-2. **Finish & Merge Material Design 3 Redesign (`feat/material-design` — In Local Review):**
+2. **Finish & Merge Material Design 3 Redesign (`feat/material-design` — Preview Testing Ready):**
    - [x] Merged latest `main` (`64c6455`) into `feat/material-design`, migrated `blog-stocks-and-personal-finance-prompts.html` to Material Design 3 fonts/CSS, and updated `index.html` `<noscript>` library count (`13+`).
-   - [ ] Complete 2–3 day Step 1 GSC observation window and final local visual review (`npm run preview` / `npm run dev`) before merging `feat/material-design` to `main` and pushing.
+   - [x] Completed 3-agent roast remediation (`6a464ea`): desktop single logo/toggle, mobile drawer close button & focus trap, aligned custom language dropdown, `#activeBadgeText` truncation with always-visible `×`, non-blocking subsetted Google Fonts (`168.4 KB` app total, `-15%` vs `main`), minified CSS, 7-language Edge SSR & UI parity, WCAG contrast fixes, hidden-`FAQPage` removal, reusable `scripts/sync-pages.js` & `scripts/audit-site.js`, and **205 / 205** automated tests passing.
+   - [ ] Validate preview deployment (`https://feat-material-design.prompt-router.pages.dev`) for PageSpeed Insights & Lighthouse, finish 2–3 day Step 1 GSC observation window, then merge `feat/material-design` to `main`.
 3. **Navigation Priority & Quick Prompts (Bundled on `feat/material-design`):**
    - [x] **Promoted `/stocks` & `/finance` in Navigation:** Moved **Stock Analysis** (#1) and **Personal Finance** (#2) to the top of `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across all 36 HTML files.
    - [x] **Appended 2 Quick Prompts (`t_10` & `t_11`):** Added **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) across all 7 languages (`js/locales.js`, `_worker.js`, `scripts/generate-seo.js`, `README.md`, `test/test_router.js`, and 14 app/library HTML pages).
@@ -78,14 +79,19 @@ Built directly on top of the merged Material Design 3 UI from Round 1.5, elimina
    - Privacy reminder badge (`Local-only in browser — use rounded figures, never account numbers`).
    - **Local Profile Persistence (`localStorage` key: `pr_finance_ctx`):** Persists non-sensitive rounded parameters across sessions with a one-click `Reset` button.
 3. **Multi-AI Verification Presets (Research Pairs):**
-   - Preset action bar on `/stocks` and `/finance` (and reusable via `js/prompt.js`) with curated 2-tab / 3-tab launch combos:
-     - **Fact-Check + Reasoning:** `Perplexity + Claude` (live filings/prices + financial modeling).
+   - Preset action bar on `/stocks`, `/finance`, and `/job` (and reusable via `js/prompt.js`) with curated 2-tab / 3-tab launch combos:
+     - **Fact-Check + Reasoning:** `Perplexity + Claude` (live filings/prices or company/interviewer research + deep analysis).
      - **Consensus Cross-Check:** `ChatGPT + Gemini + DeepSeek` (compare valuation math & spot hallucinations).
+     - **Career Polish Pair (on `/job`):** `Claude + ChatGPT` (resume rewriting, cover letters & mock-interview grading).
    - Graceful popup-blocker fallback: if browser blocks secondary tabs, copy prompt to clipboard and surface a crisp toast with clickable fallback links.
+4. **Job Search Context Bar (on `/job`):**
+   - Compact toolbar above `#cats` with optional local inputs (`Target Role`, `Company`, `Experience Level`, `Job Description / Core Skills`).
+   - Clicking any `/job` prompt card auto-interpolates matching placeholders (`[Role]`, `[Company]`, `[Job Description]`) live into `#prompt` while keeping persisted context local (`localStorage` key: `pr_job_ctx`) with a one-click `Reset`.
 
 ### Files to Touch
 - `stocks.html`
 - `finance.html`
+- `job.html`
 - `js/prompt.js`
 - `css/prompt.css`
 - `js/lib-locales.js` (localized context-bar labels, placeholders, and preset button strings across all 7 languages)
@@ -121,6 +127,10 @@ Increase session depth, repeat visits, and multi-prompt engagement by turning st
      6. *Mr. Market Volatility & Permanent Capital Loss Stress Test*
    - Update prompt parity assertion in `test/test_router.js` (`316` → `322`) and regenerate `llms-full.txt` via `npm run build`.
 
+4. **5-Step Job-Landing Playbook on `/job` (Career Niche):**
+   - Guided sequence: `1. ATS Resume & Keyword Tailoring` → `2. Hiring-Manager Outreach & Cover Letter` → `3. Company & Interviewer Deep-Dive` → `4. STAR Behavioral & Technical Mock Interview` → `5. Offer Evaluation & Salary Negotiation`.
+   - Tracks completion state in `localStorage` (`pr_job_checklist`), paired with queued `queue/07-job-interview-prompts` and a Quick Prompt candidate (`Tailor my resume` as `t_12` across all 7 languages).
+
 ---
 
 ## Round 4 (Step 4: Interactive Micro-Tool Sub-Pages & Proof Content)
@@ -134,6 +144,7 @@ Capture high-intent calculator/builder queries and earn organic backlinks/social
    - **Reverse DCF Assumption Builder:** Inputs for Market Cap, FCF, WACC, and Terminal Growth → builds an exact expectations-investing prompt ready for Claude/ChatGPT/DeepSeek.
    - **50/30/20 + Debt Payoff Prompt Builder:** Structured form generating an amortization + cash-flow optimization prompt.
    - **Warren Buffett Principles Sub-Page (`/stocks/warren-buffett-prompts`):** Dedicated SEO landing page & interactive value-investing checklist capturing high-intent Warren Buffett stock-analysis queries.
+   - **ATS Resume & Interview Prep Builder + `/job` Visible FAQs:** Add 4 localized visible `<details class="faq-item">` + `FAQPage` JSON-LD across all 7 languages on `/job` (matching `/stocks` & `/finance`) plus an interactive JD-to-Resume Gap & Salary Negotiation prompt builder.
 2. **Flagship Proof Content (Community Distribution):**
    - Publish a deep-dive **AI Model Showdown** blog post: *ChatGPT vs. Claude vs. Perplexity vs. DeepSeek on a Real 2027 Earnings Report* — showing side-by-side strengths (citation accuracy, DCF math, bear-case rigor) and linking directly into `/stocks` workflows for Reddit (`r/investing`, `r/ValueInvesting`, `r/SecurityAnalysis`), Hacker News, and X/LinkedIn sharing.
 
@@ -150,6 +161,7 @@ Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US
    - **Brazil / Portugal (`pt`):** B3 stocks, FIIs (Fundos Imobiliários), Tesouro Direto, CDI/Selic benchmarks, Dividend Yield / JCP.
    - **Italy (`it`):** PAC su ETF (Piano di Accumulo), BTP / Titoli di Stato, Fondo Pensione vs. TFR, tassazione 26% vs. 12,5%.
    - **Spain (`es`):** Fondos indexados (traspasos sin peaje fiscal), IBEX 35, Letras del Tesoro, planificación fiscal IRPF.
+   - **Job Search & Career (`/job`) Localized Workflows Across All 6 Non-English Markets:** Adapt to native hiring norms — `Lebenslauf` / `Anschreiben` / `Gehaltsverhandlung` (`de`), `CV` / `colloquio` (`it`), `currículo` / `entrevista técnica` (`pt`), `CV` / `carta de presentación` (`es`), `CV` / `lettre de motivation` / `entretien` (`fr`), and `özgeçmiş` / `mülakat hazırlığı` (`tr`).
 2. **Custom Domain & 301 Migration Checklist (Evaluate before executing):**
    - Register/configure dedicated domain (e.g., `promptrouter.app` or `.io`) in Cloudflare Pages.
    - Verify canonical tags, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `_worker.js` `BASE_URL`, and `og:url` updates.
@@ -175,6 +187,7 @@ Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US
      2. *Red-Team / Counterarguments:* Force rival models to argue the bear case, missing variables, and logical blind spots.
      3. *Primary Source & Recency Check:* Web-grounded verification prompt optimized for Perplexity and Gemini.
      4. *Math & Formula Re-Check:* Re-derive DCF, CAGR, debt APR, or budget math from scratch without trusting prior steps.
+     5. *Hiring-Manager / ATS Grader (`/job` Lens):* Paste AI-drafted resume bullets or STAR interview answers into a second model to audit exaggeration risk, missing job-description keywords, and vague metrics.
      - Smart rival-model nudges (e.g., *"Drafted in ChatGPT? Cross-check with Perplexity + Claude"*).
    - **`Synthesize (2–3 Models)` Mode:** Paste 2–3 model outputs into collapsible inputs → auto-generates a **Consensus & Contradiction Judge Prompt** highlighting points of agreement, exact numerical/factual discrepancies, claims needing primary-source checks, and a unified brief.
    - **Standing Architecture Rule:** Fully localized across all 7 languages (`en`, `es`, `tr`, `fr`, `de`, `it`, `pt`) and consistent across all app and library pages.
@@ -188,8 +201,8 @@ Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US
 
 ### Part B — Phased Monetization Strategy (Fastest ROI → Recurring SaaS)
 1. **Phase 1 — Immediate / Low-Traffic Friendly (Zero Backend):**
-   - **Contextual Finance & Research Affiliates (*"Verify Primary Data With"*):** Clearly labeled partner cards on `/stocks` and `/finance` linking to primary-source filing/market-data tools and region-native brokers (e.g., Fiscal.ai, Koyfin, TradingView, Seeking Alpha, IBKR; localized per market: Trade Republic / Scalable Capital in `de`, Fineco / Directa in `it`, XP / BTG in `pt`, MyInvestor in `es`). Reinforces *"verify AI numbers against primary sources"* while earning 5–10× higher finance CPA/recurring rev-share.
-   - **One-Time Digital Pro Playbook Packs ($9–$29 via LemonSqueezy / Gumroad):** Curated kits (e.g., *2027 Value Investor & Warren Buffett Verification Kit*, *Earnings Season Red-Team Pack*) including an **importable `.json` prompt pack** that loads directly into Prompt Router's `Saved` library (`pr_library`) alongside Notion/Obsidian templates.
+   - **Contextual Finance, Research & Career Affiliates (*"Verify Primary Data With"*):** Clearly labeled partner cards on `/stocks`, `/finance`, and `/job` linking to primary-source filing/market-data tools, region-native brokers (Fiscal.ai, Koyfin, TradingView, Seeking Alpha, IBKR; Trade Republic / Scalable Capital in `de`, Fineco / Directa in `it`, XP / BTG in `pt`, MyInvestor in `es`), and high-intent career platforms on `/job` (Teal, Jobscan, Kickresume, mock-interview platforms).
+   - **One-Time Digital Pro Playbook Packs ($9–$29 via LemonSqueezy / Gumroad):** Curated kits (e.g., *2027 Value Investor & Warren Buffett Verification Kit*, *Earnings Season Red-Team Pack*, *2027 AI Job-Landing & Interview Kit*) including an **importable `.json` prompt pack** that loads directly into Prompt Router's `Saved` library (`pr_library`) alongside Notion/Obsidian templates.
    - **Demand Validation Waitlist:** Add a lightweight *"Join Pro Side-by-Side Diff Waitlist"* CTA to validate willingness to pay before writing auth/billing backend code.
 2. **Phase 2 — Product-Led Freemium SaaS (*"Prompt Router Pro"*: $7–$12/mo or $39–$49 Early-Adopter Lifetime):**
    - **Free Forever:** Multi-tab prompt routing, all prompt libraries, and manual `Write / Verify / Synthesize` prompt builders remain **100% free & no-login** to protect SEO CTR.
@@ -204,5 +217,13 @@ Convert high-CTR non-English markets (`it`, `es`, `pt`, `de`) from translated US
    - Sequence engineering by validation: ship Phase 1 (Affiliates + JSON Import/Export + Pro Pack + Waitlist) before committing to Phase 2 backend/billing infrastructure.
 
 ### Validation Milestones
-- **Gate 1 (Affiliates & Packs):** Track `/stocks` and `/finance` affiliate click-through rates, JSON pack imports (`pr_library`), and initial Pro Pack sales before expanding SKU count.
+- **Gate 1 (Affiliates & Packs):** Track `/stocks`, `/finance`, and `/job` affiliate click-through rates, JSON pack imports (`pr_library`), and initial Pro Pack sales before expanding SKU count.
 - **Gate 2 (SaaS Readiness):** Trigger Phase 2 BYOK Side-by-Side Diff & Sync build once the waitlist conversion rate on `Verify` / `Synthesize` sessions validates recurring demand.
+
+---
+
+### Documentation Policy (Canonical Root Markdowns)
+Only two markdown documents live at the repository root:
+1. [`README.md`](README.md) — Engineering overview, architecture, local scripts, and test commands.
+2. [`NEXT_STEPS.md`](NEXT_STEPS.md) — Consolidated growth, SEO, UX/UI, job-finding & investing verticals, verification, and monetization roadmap.
+Obsolete drafts (`qa-report.md`, `blog-post.md`, `devto-article.md`) were removed from root on `feat/material-design` (preserved in git history) to keep deployments clean.
