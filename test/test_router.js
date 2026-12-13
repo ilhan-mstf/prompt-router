@@ -270,7 +270,7 @@ it('Zero files contain mojibake or corrupt encoding sequences across repository'
   });
 });
 
-it('Prompt parity: llms-full.txt contains exactly 316 prompts matching all 13 library HTML files', () => {
+it('Prompt parity: llms-full.txt contains exactly 324 prompts matching all 13 library HTML files', () => {
   let expectedTotal = 0;
   for (const lib of VALID_LIBS) {
     const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
@@ -283,7 +283,7 @@ it('Prompt parity: llms-full.txt contains exactly 316 prompts matching all 13 li
   }
   const fullPromptsCount = (llmsFullTxt.match(/##### /g) || []).length;
   assert.strictEqual(fullPromptsCount, expectedTotal, `Mismatch: llms-full.txt has ${fullPromptsCount} prompts, HTML files have ${expectedTotal}`);
-  assert.strictEqual(fullPromptsCount, 316, `Expected exactly 316 prompts, got ${fullPromptsCount}`);
+  assert.strictEqual(fullPromptsCount, 324, `Expected exactly 324 prompts, got ${fullPromptsCount}`);
 });
 
 it('Sitemap 1:1 parity: every non-exempt HTML file corresponds to an indexed sitemap URL', () => {
@@ -1182,9 +1182,9 @@ await itAsync('Edge worker injects localized FAQPage, WebPage, ItemList JSON-LD 
   };
 
   try {
-    for (const [route, expectedCanonical, expectedFaqHeading] of [
-      ['https://prompt-router.pages.dev/de/stocks', 'https://prompt-router.pages.dev/de/stocks', 'Häufig gestellte Fragen'],
-      ['https://prompt-router.pages.dev/it/finance', 'https://prompt-router.pages.dev/it/finance', 'Domande Frequenti']
+    for (const [route, expectedCanonical, expectedFaqHeading, expectedItems] of [
+      ['https://prompt-router.pages.dev/de/stocks', 'https://prompt-router.pages.dev/de/stocks', 'Häufig gestellte Fragen', 32],
+      ['https://prompt-router.pages.dev/it/finance', 'https://prompt-router.pages.dev/it/finance', 'Domande Frequenti', 24]
     ]) {
       const res = await worker.fetch(new Request(route), mockEnv);
       assert.strictEqual(res.status, 200);
@@ -1198,7 +1198,7 @@ await itAsync('Edge worker injects localized FAQPage, WebPage, ItemList JSON-LD 
 
       assert.ok(webPage, `Missing WebPage JSON-LD for ${route}`);
       assert.strictEqual(webPage.breadcrumb.itemListElement[1].item, expectedCanonical, `Wrong localized breadcrumb for ${route}`);
-      assert.ok(itemList && itemList.numberOfItems === 24, `Expected 24 ItemList items for ${route}`);
+      assert.ok(itemList && itemList.numberOfItems === expectedItems, `Expected ${expectedItems} ItemList items for ${route}`);
       assert.ok(faqPage && Array.isArray(faqPage.mainEntity) && faqPage.mainEntity.length >= 3, `Missing or incomplete FAQPage JSON-LD for ${route}`);
       assert.strictEqual(html.includes(`<span id="lbl-faq">${expectedFaqHeading}</span>`), true, `Missing localized FAQ heading for ${route}`);
       assert.strictEqual(html.includes('<details class="faq-item">'), true, `Missing localized visible FAQ items for ${route}`);
@@ -2391,6 +2391,16 @@ it('css/core.css defines off-screen .skip + .skip:focus and scripts/publish-next
   const publisherSrc = fs.readFileSync(path.join(ROOT, 'scripts/publish-next-post.js'), 'utf-8');
   assert.strictEqual(publisherSrc.includes("run('npm run audit'"), true, 'scripts/publish-next-post.js must run npm run audit before committing');
   assert.strictEqual(publisherSrc.includes("run('npm run sync:pages'"), true, 'scripts/publish-next-post.js must run npm run sync:pages');
+
+  const stocksHtml = fs.readFileSync(path.join(ROOT, 'stocks.html'), 'utf-8');
+  const m = stocksHtml.match(/const\s+DEV_PROMPTS\s*=\s*(\[\s*\{[\s\S]*?\n\]);/);
+  assert.ok(m, 'Missing DEV_PROMPTS in stocks.html');
+  const stocksCats = eval(m[1]);
+  assert.strictEqual(stocksCats[0].cat, 'Visual Dashboards & Beginners', 'stocks.html category #1 must be Visual Dashboards & Beginners');
+  assert.strictEqual(stocksCats[1].cat, 'Warren Buffett Principles', 'stocks.html category #2 must be Warren Buffett Principles');
+  assert.strictEqual(stocksCats.length, 8, 'stocks.html must have 8 categories');
+  const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf-8');
+  assert.strictEqual(robotsTxt.includes('ChatGPT-User') && robotsTxt.includes('Claude-User') && robotsTxt.includes('Perplexity-User'), true, 'robots.txt must allow AI-user agents');
 });
 
 // ─────────────────────────────────────────────────────────────

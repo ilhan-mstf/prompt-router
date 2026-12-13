@@ -57,49 +57,37 @@ Publish the ready-made investing/finance article, prevent off-niche blog dilutio
 2. **Finish & Merge Material Design 3 Redesign (`feat/material-design` — Preview Testing Ready):**
    - [x] Merged latest `main` (`64c6455`) into `feat/material-design`, migrated `blog-stocks-and-personal-finance-prompts.html` to Material Design 3 fonts/CSS, and updated `index.html` `<noscript>` library count (`13+`).
    - [x] Completed 3-agent roast remediation (`6a464ea`): desktop single logo/toggle, mobile drawer close button & focus trap, aligned custom language dropdown, `#activeBadgeText` truncation with always-visible `×`, non-blocking subsetted Google Fonts (`168.4 KB` app total, `-15%` vs `main`), minified CSS, 7-language Edge SSR & UI parity, WCAG contrast fixes, hidden-`FAQPage` removal, reusable `scripts/sync-pages.js` & `scripts/audit-site.js`, and **205 / 205** automated tests passing.
-   - [ ] Validate preview deployment (`https://feat-material-design.prompt-router.pages.dev`) for PageSpeed Insights & Lighthouse, finish 2–3 day Step 1 GSC observation window, then merge `feat/material-design` to `main`.
+   - [x] Validate preview deployment (`https://feat-material-design.prompt-router.pages.dev`) for PageSpeed Insights & Lighthouse, finish 2–3 day Step 1 GSC observation window, then merge `feat/material-design` to `main` (`4fef570`, live in production).
 3. **Navigation Priority & Quick Prompts (Bundled on `feat/material-design`):**
    - [x] **Promoted `/stocks` & `/finance` in Navigation:** Moved **Stock Analysis** (#1) and **Personal Finance** (#2) to the top of `#librariesList`, `#topbarLibMenu`, and `.footer-grid` across all 36 HTML files.
    - [x] **Appended 2 Quick Prompts (`t_10` & `t_11`):** Added **`Analyze a stock`** (`t_10`) and **`Plan my budget`** (`t_11`) across all 7 languages (`js/locales.js`, `_worker.js`, `scripts/generate-seo.js`, `README.md`, `test/test_router.js`, and 14 app/library HTML pages).
 
 ---
 
-## Round 2 (Step 2: Core Product Value — Interactive Ticker & Finance Context Bar + Multi-AI Verification Presets)
+## Round 2 (3-Step Split: 2A → 2B → 2C — Visual Stock Dashboards, 1-Input Ticker UX & Multi-AI Cross-Check)
 
 ### Objective
-Built directly on top of the merged Material Design 3 UI from Round 1.5, eliminate manual bracket editing (`[Ticker]`, `[Company]`, `[Price]`, `[Income]`, `[Goal]`) and turn single-model clicks into structured multi-AI verification workflows.
+Built directly on top of the merged Material Design 3 UI from Round 1.5, replace multi-field prompt homework with beginner-friendly visual stock dashboards, Warren Buffett value-investing filters, a minimal 1-input ticker bar, and a guided multi-AI verification experience.
 
-### Scope & UX Specification
-1. **Stock Context Bar (on `/stocks`):**
-   - Compact toolbar above `#cats` with inputs for `Ticker / Company` (e.g., `NVDA` / `Microsoft`), `Filing Period` (e.g., `Q1 2027`), `Share Price`, and `Peers`.
-   - Clicking any prompt card auto-interpolates matching placeholders (`[Ticker]`, `[Company / Ticker]`, `[Company Name / Ticker]`, `[Price]`, `[Peers]`) live into `#prompt` without mutating the underlying template definitions.
-   - **Local Watchlist Chips (`localStorage` key: `pr_stocks_ctx`):** Save up to 8 pinned tickers/context profiles locally in the browser; clicking a chip switches the active ticker context immediately.
-2. **Personal Finance Context Bar (on `/finance`):**
-   - Compact toolbar with optional rounded inputs (`Monthly Net Income`, `Currency`, `Savings Rate / Goal`, `Top Debt APR`).
-   - Privacy reminder badge (`Local-only in browser — use rounded figures, never account numbers`).
-   - **Local Profile Persistence (`localStorage` key: `pr_finance_ctx`):** Persists non-sensitive rounded parameters across sessions with a one-click `Reset` button.
-3. **Multi-AI Verification Presets (Research Pairs):**
-   - Preset action bar on `/stocks`, `/finance`, and `/job` (and reusable via `js/prompt.js`) with curated 2-tab / 3-tab launch combos:
-     - **Fact-Check + Reasoning:** `Perplexity + Claude` (live filings/prices or company/interviewer research + deep analysis).
-     - **Consensus Cross-Check:** `ChatGPT + Gemini + DeepSeek` (compare valuation math & spot hallucinations).
-     - **Career Polish Pair (on `/job`):** `Claude + ChatGPT` (resume rewriting, cover letters & mock-interview grading).
-   - Graceful popup-blocker fallback: if browser blocks secondary tabs, copy prompt to clipboard and surface a crisp toast with clickable fallback links.
-4. **Job Search Context Bar (on `/job`):**
-   - Compact toolbar above `#cats` with optional local inputs (`Target Role`, `Company`, `Experience Level`, `Job Description / Core Skills`).
-   - Clicking any `/job` prompt card auto-interpolates matching placeholders (`[Role]`, `[Company]`, `[Job Description]`) live into `#prompt` while keeping persisted context local (`localStorage` key: `pr_job_ctx`) with a one-click `Reset`.
+### Phased Rollout (`2A` → `2B` → `2C`)
+- [x] **Step 2A *(Completed in current work)*:**
+  - Added **Visual Dashboards & Beginners** (4 prompts: 1-ticker visual stock dashboard, portfolio CSV health dashboard, 60-second beginner check, beginner dividend income & safety snapshot) and **Warren Buffett Principles** (4 prompts: circle of competence & moat filter, owner earnings, margin of safety, management integrity & Mr. Market stress test) at the top of `/stocks` (**32 prompts on `/stocks`**, **324 total across 13 libraries in all 7 languages**).
+  - Updated `scripts/sync-pages.js` to regenerate static `#cats` alongside `#prompt-cards`, updated `LIB_LOCALES.stocks` across all 7 languages, and added AI-user `robots.txt` allowlist entries (`ChatGPT-User`, `Claude-User`, `Perplexity-User`, `MistralAI-User`, `DuckAssistBot`).
+- [ ] **Step 2B *(Next)*:**
+  - Minimal **1-input Ticker box + `Popular: AAPL · NVDA · MSFT · SCHD · KO`** chips on `/stocks` (zero multi-field homework — clicking any chip or typing a ticker auto-interpolates `[Ticker / Company]` live into `#prompt` without mutating base templates, with local persistence).
+  - Compact local context bars on `/finance` (`Monthly Net Income`, `Currency`, `Savings Rate / Goal`, `Top Debt APR`, `pr_finance_ctx`) and `/job` (`Target Role`, `Company`, `Experience Level`, `Core Skills`, `pr_job_ctx`) with one-click Reset.
+- [ ] **Step 2C:**
+  - Static **Example Output Preview** showing what the visual dashboard prompts produce (clean static showcase, no paste-HTML box) + **Step-by-Step Multi-AI cross-check bar** (`Fact-Check + Reasoning`: `Perplexity + Claude`; `Consensus Cross-Check`: `ChatGPT + Gemini + DeepSeek`; `Career Polish`: `Claude + ChatGPT`) with graceful popup-blocker fallback toast.
 
-### Files to Touch
-- `stocks.html`
-- `finance.html`
-- `job.html`
-- `js/prompt.js`
-- `css/prompt.css`
-- `js/lib-locales.js` (localized context-bar labels, placeholders, and preset button strings across all 7 languages)
+### Files for Remaining Round 2 Work (`2B`–`2C`)
+- `stocks.html`, `finance.html`, `job.html`
+- `js/prompt.js`, `css/prompt.css`
+- `js/lib-locales.js` (localized ticker bar, finance/job context labels, and multi-AI cross-check strings across all 7 languages)
 
 ### Acceptance Criteria
-- Filling `Ticker = AAPL` and clicking any `/stocks` card populates `AAPL` cleanly in `#prompt` while keeping the `316` base prompt count unchanged.
-- Watchlist chips and finance context survive page reload via `localStorage` and clear cleanly via Reset.
-- Multi-AI Verification Preset opens the selected providers with prefilled prompt (or displays accessible fallback links if popups are blocked).
+- Filling `Ticker = AAPL` (or clicking a `Popular` chip) on `/stocks` populates `AAPL` cleanly in `#prompt` while keeping the `324` base prompt count unchanged.
+- Watchlist/ticker chips and finance/job context survive page reload via `localStorage` and clear cleanly via Reset.
+- Multi-AI cross-check bar opens the selected providers with prefilled prompt (or displays accessible fallback links if popups are blocked).
 - All CSS uses existing design tokens (zero raw `px`/`rem` font-size drift) and passes `npm test` (HTMLHint, ESLint, and route/schema tests).
 
 ---
@@ -117,17 +105,7 @@ Increase session depth, repeat visits, and multi-prompt engagement by turning st
 2. **3-Step 2027 Money Reset Playbook on `/finance`:**
    - Guided sequence: `1. 50/30/20 Budget & Subscription Audit` → `2. Debt Avalanche vs. Snowball Plan` → `3. Emergency Fund & Index ETF Allocation`.
    - Tracks completion state in `localStorage` (`pr_finance_checklist`) with zero server telemetry.
-3. **Warren Buffett Value-Investing Principles Pack on `/stocks`:**
-   - Add a dedicated **`Warren Buffett Principles`** category inside `stocks.html` (and localized across all 7 languages in `data/prompts/{de,es,fr,it,pt,tr}.js`) with 6 specialized prompts:
-     1. *Circle of Competence & Business Simplicity Filter*
-     2. *Owner Earnings Calculation (Buffett's True Cash Flow)*
-     3. *10-Year Durable Economic Moat ("Castle & Moat") Audit*
-     4. *Margin of Safety & Intrinsic Value Purchase Discipline*
-     5. *Management Integrity, Rationality & Shareholder Letter Check*
-     6. *Mr. Market Volatility & Permanent Capital Loss Stress Test*
-   - Update prompt parity assertion in `test/test_router.js` (`316` → `322`) and regenerate `llms-full.txt` via `npm run build`.
-
-4. **5-Step Job-Landing Playbook on `/job` (Career Niche):**
+3. **5-Step Job-Landing Playbook on `/job` (Career Niche):**
    - Guided sequence: `1. ATS Resume & Keyword Tailoring` → `2. Hiring-Manager Outreach & Cover Letter` → `3. Company & Interviewer Deep-Dive` → `4. STAR Behavioral & Technical Mock Interview` → `5. Offer Evaluation & Salary Negotiation`.
    - Tracks completion state in `localStorage` (`pr_job_checklist`), paired with queued `queue/07-job-interview-prompts` and a Quick Prompt candidate (`Tailor my resume` as `t_12` across all 7 languages).
 

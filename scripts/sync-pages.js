@@ -389,19 +389,25 @@ function syncAppOrLibPage(filePath, isLib, lib) {
       `\nif (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { renderCats(); renderCards(); }); else { renderCats(); renderCards(); }\n`
     );
 
-    // 7f. Sync static #prompt-cards HTML from inline *_PROMPTS array and guard ItemList IIFE
+    // 7f. Sync static #cats & #prompt-cards HTML from inline *_PROMPTS array and guard ItemList IIFE
     const promptsMatch = html.match(/const\s+([A-Z_]+PROMPTS)\s*=\s*(\[\s*\{[\s\S]*?\n\]);/);
     const promptsVar = promptsMatch ? promptsMatch[1] : 'DEV_PROMPTS';
     if (promptsMatch) {
       const promptGroups = new Function('return ' + promptsMatch[2])();
+      const catLines = ['<button type="button" class="cat active" aria-pressed="true">All</button>'];
       const cardLines = [];
       promptGroups.forEach((group, idx) => {
+        catLines.push(`<button type="button" class="cat" aria-pressed="false">${escapeHtmlText(group.cat)}</button>`);
         const marginTop = idx === 0 ? '0' : '16px';
         cardLines.push(`<span class="lbl-heading" style="margin-top: ${marginTop}; display: block;">${escapeHtmlAttr(group.cat)}</span>`);
         for (const p of group.prompts) {
           cardLines.push(`<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">${escapeHtmlAttr(p.title)}</span><span class="prompt-card-preview">${escapeHtmlAttr(p.text)}</span></button>`);
         }
       });
+      html = html.replace(
+        /<div class="cats" id="cats" role="group" aria-label="Categories">[\s\S]*?<\/div>(\s*<\/section>)/,
+        (_, closeSection) => `<div class="cats" id="cats" role="group" aria-label="Categories">\n${catLines.join('\n')}\n</div>${closeSection}`
+      );
       html = html.replace(
         /<div class="prompt-cards" id="prompt-cards">[\s\S]*?<\/div>(\s*<\/section>)/,
         (_, closeSection) => `<div class="prompt-cards" id="prompt-cards">\n${cardLines.join('\n')}\n</div>${closeSection}`

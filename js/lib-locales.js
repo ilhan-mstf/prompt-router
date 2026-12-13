@@ -576,13 +576,13 @@ export const LIB_LOCALES = {
     en: {
       name: 'Stock Analysis',
       title: 'Best AI Prompts for Stock Analysis 2027 | Prompt Router',
-      desc: '24 free stock analysis AI prompts for 2027 — no login. Run 10-K, DCF, moat & earnings prompts on ChatGPT, Claude, Perplexity & Gemini in one click.',
+      desc: '32 free stock analysis AI prompts for 2027 — no login. Visual dashboards, Buffett checks, 10-K & DCF on ChatGPT, Claude, Perplexity & Gemini in 1 click.',
       tagline: 'Best AI Prompts for Stock Analysis',
-      sub: 'Curated prompts for DCF modeling, financial statement teardowns, earnings calls, and moat evaluation.<br>Click any prompt below to load it into the router.',
+      sub: 'Curated prompts for visual stock dashboards, Buffett value checks, DCF modeling, and earnings calls.<br>Click any prompt below to load it into the router.',
       faqs: [
         {
           q: 'What are the best AI prompts for stock analysis?',
-          a: 'The highest-leverage AI prompts for stock analysis cover 10-K and 10-Q filing teardowns, DCF and reverse DCF valuation modeling, earnings call Q&A audits, economic moat assessments, and bear-case pre-mortem stress tests. Prompt Router provides 24 structured equity research templates you can customize and launch in one click.'
+          a: 'The highest-leverage AI prompts for stock analysis cover visual stock dashboards, portfolio CSV health checks, Warren Buffett value-investing principles, 10-K and 10-Q filing teardowns, DCF valuation modeling, earnings call Q&A audits, and bear-case pre-mortem stress tests. Prompt Router provides 32 structured equity research templates you can customize and launch in one click.'
         },
         {
           q: 'Which AI is best for stock analysis: ChatGPT, Claude, Perplexity, or Gemini?',
@@ -601,13 +601,13 @@ export const LIB_LOCALES = {
     es: {
       name: 'Análisis de Acciones',
       title: 'Prompts de IA para Análisis de Acciones 2027 — Prompt Router',
-      desc: '24 prompts gratis para análisis de acciones 2027 — sin registro. DCF, balances y resultados en ChatGPT, Claude, Perplexity y Gemini en un clic.',
+      desc: '32 prompts gratis de análisis bursátil 2027 — sin registro. Dashboards visuales, Buffett, DCF y 10-K en ChatGPT, Claude, Perplexity y Gemini en un clic.',
       tagline: 'Mejores Prompts de IA para Análisis de Acciones',
-      sub: 'Prompts seleccionados para modelos DCF, análisis de estados financieros y evaluación de ventajas competitivas.<br>Haz clic en cualquier prompt para cargarlo en el router.',
+      sub: 'Prompts seleccionados para dashboards visuales, análisis Warren Buffett, modelos DCF y estados financieros.<br>Haz clic en cualquier prompt para cargarlo en el router.',
       faqs: [
         {
           q: '¿Cuáles son los mejores prompts de IA para analizar acciones?',
-          a: 'Los más efectivos cubren el desglose de informes 10-K, valoración DCF y DCF inverso, análisis de llamadas de resultados, foso competitivo (moat) y pruebas de estrés bajistas.'
+          a: 'Nuestros 32 prompts cubren dashboards visuales de acciones, revisión de carteras CSV, principios de Warren Buffett, desglose de informes 10-K, valoración DCF y pruebas de estrés bajistas listos para personalizar en un clic.'
         },
         {
           q: '¿Qué IA es mejor para invertir: ChatGPT, Claude o Perplexity?',
@@ -626,13 +626,13 @@ export const LIB_LOCALES = {
     tr: {
       name: 'Hisse Senedi Analizi',
       title: 'Hisse Senedi Analizi AI Promptları 2027 — Prompt Router',
-      desc: '2027 için 24 ücretsiz hisse analizi promptu — kayıtsız. Bilanço, DCF ve risk analizini tek tıkla ChatGPT, Claude, Perplexity ve Gemini\'de açın.',
+      desc: '2027 için 32 ücretsiz hisse analizi promptu — kayıtsız. Görsel panolar, Buffett analizi, bilanço ve DCF\'yi ChatGPT, Claude, Perplexity ve Gemini\'de açın.',
       tagline: 'Hisse Senedi Analizi için En İyi Yapay Zeka Promptları',
-      sub: 'DCF değerlemesi, bilanço analizi, bilanço konferansları ve rekabet avantajı değerlendirmesi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.',
+      sub: 'Görsel hisse panoları, Warren Buffett değer yatırımı, DCF değerlemesi ve bilanço analizi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.',
       faqs: [
         {
           q: 'Hisse senedi analizi için en iyi yapay zeka promptları hangileridir?',
-          a: 'En yüksek verimi sağlayan şablonlar; faaliyet raporu/bilanço analizi, İNA (DCF) değerleme varsayımları, temettü sürdürülebilirliği, rekabet avantajı (moat) ve ayı senaryosu stres testleridir.'
+          a: 'En yüksek verimi sağlayan 32 şablon; görsel hisse panoları, portföy CSV kontrolü, Warren Buffett değer yatırımı ilkeleri, bilanço analizi, İNA (DCF) değerlemesi ve ayı senaryosu stres testlerini kapsar.'
         },
         {
           q: 'Hisse analizinde ChatGPT, Claude ve Perplexity nasıl birlikte kullanılır?',
@@ -651,13 +651,13 @@ export const LIB_LOCALES = {
     fr: {
       name: 'Analyse Boursière',
       title: 'Prompts IA pour Analyse Boursière 2027 (DCF) — Prompt Router',
-      desc: '24 prompts gratuits d\'analyse boursière 2027 — sans compte. DCF, bilans et résultats à ouvrir dans ChatGPT, Claude, Perplexity et Gemini en un clic.',
+      desc: '32 prompts gratuits d\'analyse boursière 2027 — sans compte. Dashboards visuels, Buffett, DCF et bilans dans ChatGPT, Claude, Perplexity et Gemini.',
       tagline: 'Meilleurs Prompts IA pour l\'Analyse Boursière',
-      sub: 'Prompts sélectionnés pour l\'analyse financière, la valorisation et l\'évaluation des avantages concurrentiels.<br>Cliquez sur un prompt pour le charger dans le routeur.',
+      sub: 'Prompts sélectionnés pour dashboards visuels, critères Warren Buffett, valorisation DCF et bilans.<br>Cliquez sur un prompt pour le charger dans le routeur.',
       faqs: [
         {
           q: 'Quels sont les meilleurs prompts IA pour analyser une action en bourse ?',
-          a: 'Les modèles les plus utiles couvrent l\'analyse fondamentale des bilans, la modélisation DCF et DCF inversé, l\'audit des conférences de résultats, l\'avantage concurrentiel (moat) et le scénario baissier.'
+          a: 'Nos 32 modèles couvrent les dashboards boursiers visuels, l\'audit de portefeuille CSV, les principes de Warren Buffett, l\'analyse de bilans, la modélisation DCF et le scénario baissier.'
         },
         {
           q: 'Quelle IA choisir pour la bourse : ChatGPT, Claude ou Perplexity ?',
@@ -676,13 +676,13 @@ export const LIB_LOCALES = {
     de: {
       name: 'Aktienanalyse',
       title: 'KI-Prompts für Aktienanalyse 2027 (DCF, Bilanz) | Prompt Router',
-      desc: '24 kostenlose KI-Prompts für Aktienanalyse 2027 — ohne Login. Bilanz, DCF & Earnings Calls direkt in ChatGPT, Claude, Perplexity & Gemini öffnen.',
+      desc: '32 kostenlose KI-Prompts für Aktienanalyse 2027 — ohne Login. Visuelle Dashboards, Buffett, Bilanz & DCF in ChatGPT, Claude, Perplexity & Gemini öffnen.',
       tagline: 'Beste KI-Prompts für Aktienanalyse',
-      sub: 'Kuratierte Prompts für Bewertungsmodelle, Bilanzprüfungen, Earnings Calls und Burggraben-Analysen.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.',
+      sub: 'Kuratierte Prompts für visuelle Dashboards, Warren-Buffett-Checks, DCF-Modelle und Bilanzprüfungen.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.',
       faqs: [
         {
           q: 'Welche KI-Prompts eignen sich am besten für die Aktienanalyse?',
-          a: 'Besonders wirkungsvoll sind strukturierte Prompts für Geschäftsberichte (10-K), DCF- und Reverse-DCF-Bewertungen, Earnings-Call-Analysen, Burggraben-Checks (Moat) sowie Bear-Case-Stresstests.'
+          a: 'Besonders wirkungsvoll sind unsere 32 strukturierten Prompts für visuelle Aktien-Dashboards, Depot-CSV-Checks, Warren-Buffett-Prinzipien, Geschäftsberichte (10-K), DCF-Bewertungen und Bear-Case-Stresstests, die du mit einem Klick anpassen kannst.'
         },
         {
           q: 'Welche KI ist für Aktien besser: ChatGPT, Claude oder Perplexity?',
@@ -701,13 +701,13 @@ export const LIB_LOCALES = {
     it: {
       name: 'Analisi Azionaria',
       title: 'Prompt AI per Analisi Azionaria 2027 (DCF) — Prompt Router',
-      desc: '24 prompt gratis per analisi azionaria 2027 — senza login. DCF, bilanci e trimestrali su ChatGPT, Claude, Perplexity e Gemini in un solo clic.',
+      desc: '32 prompt gratis per analisi azionaria 2027 — senza login. Dashboard visive, Buffett, DCF e bilanci su ChatGPT, Claude, Perplexity e Gemini in un clic.',
       tagline: 'Migliori Prompt AI per Analisi Azionaria',
-      sub: 'Prompt selezionati per modelli DCF, analisi del bilancio, conference call sugli utili e vantaggi competitivi.<br>Fai clic su un prompt per caricarlo nel router.',
+      sub: 'Prompt selezionati per dashboard azionarie visive, principi Warren Buffett, modelli DCF e bilanci.<br>Fai clic su un prompt per caricarlo nel router.',
       faqs: [
         {
           q: 'Quali sono i migliori prompt AI per l\'analisi delle azioni?',
-          a: 'I prompt più efficaci coprono l\'analisi di bilancio e 10-K, la valutazione DCF e reverse DCF, l\'analisi delle conference call sugli utili, il fossato economico (moat) e lo stress test ribassista.'
+          a: 'I nostri 32 prompt più efficaci coprono dashboard azionarie visive, check CSV di portafoglio, principi di Warren Buffett, analisi di bilancio 10-K, valutazione DCF e stress test ribassisti.'
         },
         {
           q: 'Quale AI è migliore per analizzare azioni: ChatGPT, Claude o Perplexity?',
@@ -726,13 +726,13 @@ export const LIB_LOCALES = {
     pt: {
       name: 'Análise de Ações',
       title: 'Prompts de IA para Análise de Ações 2027 — Prompt Router',
-      desc: '24 prompts grátis de análise de ações 2027 — sem login. Valuation DCF, balanços e resultados no ChatGPT, Claude, Perplexity e Gemini em um clique.',
+      desc: '32 prompts grátis de análise de ações 2027 — sem login. Dashboards visuais, Buffett, DCF e balanços no ChatGPT, Claude, Perplexity e Gemini em 1 clique.',
       tagline: 'Melhores Prompts de IA para Análise de Ações',
-      sub: 'Prompts selecionados para modelos de DCF, análise de balanços, teleconferências e vantagens competitivas.<br>Clique em qualquer prompt para carregá-lo no router.',
+      sub: 'Prompts selecionados para dashboards visuais, princípios Warren Buffett, valuation DCF e balanços.<br>Clique em qualquer prompt para carregá-lo no router.',
       faqs: [
         {
           q: 'Quais são os melhores prompts de IA para análise de ações?',
-          a: 'Os prompts de maior impacto cobrem análise de balanços, valuation DCF e DCF reverso, teleconferências de resultados, fosso competitivo (moat), segurança de dividendos e teses contrárias.'
+          a: 'Nossos 32 prompts mais eficazes cobrem dashboards visuais de ações, check de carteira CSV, princípios de Warren Buffett, análise de balanços, valuation DCF, segurança de dividendos e teses contrárias.'
         },
         {
           q: 'Qual IA é melhor para analisar ações: ChatGPT, Claude ou Perplexity?',

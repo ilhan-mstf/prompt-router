@@ -73,7 +73,7 @@ promptrouter/
 ├── robots.txt                  # Search engine and AI crawler rules
 ├── sitemap.xml                 # Multilingual XML sitemap with xhtml:link hreflang alternates (120 URLs)
 ├── llms.txt                    # Standardized AI agent documentation index
-├── llms-full.txt               # Complete prompt library and routing reference for LLMs (316 prompts)
+├── llms-full.txt               # Complete prompt library and routing reference for LLMs (324 prompts)
 └── NEXT_STEPS.md               # Product growth, SEO, verification & monetization roadmap
 ```
 

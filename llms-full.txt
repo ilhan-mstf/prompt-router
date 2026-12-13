@@ -3436,6 +3436,167 @@ Tone: confident and data-grounded, not defensive.
 ### Stock Analysis Prompts
 URL: https://prompt-router.pages.dev/stocks
 
+#### Category: Visual Dashboards & Beginners
+##### Visual stock dashboard page (1-ticker)
+```
+Build a clean, visual stock research dashboard for this single company.
+
+Company / Ticker: [Ticker / Company, e.g. AAPL or NVDA]
+Optional notes: [leave blank for live web search]
+
+Output format: If your interface previews HTML (Claude Artifacts, ChatGPT Canvas, Gemini Canvas), generate a single self-contained responsive HTML page with clean financial styling, CSS variables, light/dark support, and inline SVG visuals (no external CDN scripts, no fake lock/upgrade buttons). Otherwise, render clean Markdown KPI cards, comparison tables, and 🟢/🟡/🔴 status badges.
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a number, show — instead of guessing.
+
+Include these sections:
+1. Header & Business Snapshot: Company, Ticker, Exchange, Current Price, Day Change ($ & %), Market Cap, 52-week range indicator, and a 1-sentence plain-English business description.
+2. Technical Trend Strip: 50-day, 100-day, and 200-day Moving Averages, current price vs. each SMA, and a breakout / pullback / crossover status badge.
+3. Three Metric Cards (each with a 1-sentence plain-English definition):
+   - Dividend Card: Forward Yield, Annual Dividend, 5Y Growth, FCF Payout Ratio, Recent Payment / Ex-Dividend Date.
+   - Earnings Card: Forward EPS, Forward P/E, 1Y / 3Y / 5Y EPS Growth, Next Earnings Date, Last Earnings Surprise.
+   - Financials Card: Revenue, Net Income, Net Margin, Operating Cash Flow, CapEx, Free Cash Flow (FCF), ROIC, Cash vs. Net Debt.
+4. Valuation & 3-Peer Comparison Table: Compare valuation and growth vs. 3 closest competitors + plain-English verdict (Undervalued / Fair / Stretched).
+5. Thesis & Verification: Top 3 Bull Drivers, Top 3 Key Risks, and 3 Questions to Check Before Investing.
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### Portfolio CSV to visual health dashboard
+```
+Turn my portfolio holdings into a clear visual health dashboard and risk check.
+
+Privacy first: Remove your name and account number before pasting. Paste any broker CSV export, holdings table, or simple list (e.g. VOO 50%, AAPL 30%, Cash 20%).
+
+Holdings: [paste portfolio CSV, table, or ticker weights here]
+
+Output format: If your interface previews HTML (Claude Artifacts, ChatGPT Canvas, Gemini Canvas), build a self-contained responsive HTML dashboard with CSS variables, light/dark support, and inline SVG allocation bars (no external CDN scripts). Otherwise, render clean Markdown KPI cards, text/SVG allocation bars, and 🟢/🟡/🔴 status badges.
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a figure, show — instead of guessing.
+
+Include these sections:
+1. Snapshot KPIs: Total Value or Weights, Estimated Portfolio Yield, and Estimated Annual & Monthly Dividend Income.
+2. Visual Allocation Bars: Top Holdings %, Sector Mix %, and Asset / Currency Split.
+3. Hidden ETF Overlap & Concentration Audit: Flag overlapping top underlying holdings across ETFs and any single-stock position above 15% risk.
+4. Simple Health Scorecard: 🟢/🟡/🔴 ratings across diversification, income durability, and drawdown risk + Top 3 Blind Spots.
+5. Three Concrete Review Questions to investigate next.
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### 60-second beginner stock check
+```
+Give me a clear 60-second beginner briefing on this stock with zero Wall Street jargon.
+
+Company / Ticker: [Ticker / Company, e.g. MSFT]
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a number, show — instead of guessing.
+
+Structure the briefing:
+1. What does it actually sell & how does it make money? (2-3 plain-English sentences)
+2. Five Green / Yellow / Red Health Flags (🟢/🟡/🔴) with a 1-sentence plain-English explanation for each:
+   - Revenue Growth
+   - Profit & Free Cash Flow
+   - Debt Safety
+   - 50/200-Day Price Trend
+   - Valuation vs. Peers
+3. Biggest Risk in Plain English: What is the main thing that could go wrong?
+4. "Worth deeper research?" summary: Who this stock fits, who should skip it, and what 1-2 numbers to watch next.
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### Beginner dividend income & safety snapshot
+```
+Create a beginner-friendly dividend income and safety snapshot for this stock or ETF.
+
+Company / Ticker: [Ticker / Company, e.g. SCHD or KO]
+Optional investment amount: [e.g. $5,000 or leave blank]
+
+Output format: If your interface previews HTML (Claude Artifacts, ChatGPT Canvas, Gemini Canvas), render a clean responsive HTML KPI card with inline SVG bars (no external CDN scripts). Otherwise, use clean Markdown KPI cards and tables.
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a figure, show — instead of guessing.
+
+Include:
+1. Forward Dividend Yield & Annual Dividend per Share
+2. Estimated Annual & Monthly Dividend Income (if investment amount is provided; otherwise show per $1,000 invested)
+3. Consecutive Dividend Growth Years & 5-Year Dividend CAGR
+4. FCF Payout Ratio Safety Verdict: Rate as Safe / Watch / At-Risk and explain in 1 simple sentence what that means for dividend stability
+5. Next Ex-Dividend Date & Payment Frequency
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+#### Category: Warren Buffett Principles
+##### Buffett circle of competence & moat filter
+```
+Evaluate this company through Warren Buffett's Circle of Competence and Economic Moat framework.
+
+Company / Ticker: [Ticker / Company, e.g. AAPL or KO]
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a figure, show — instead of guessing.
+
+Assess:
+1. Circle of Competence & Business Predictability: Can a regular investor clearly understand how this company earns money and what the business will look like in 10 years?
+2. 10-Year "Castle & Moat" Durability: Evaluate pricing power, customer switching costs, scale/cost advantages, and brand loyalty.
+3. Pricing Power vs. Competitors: Could the company raise prices by 5-10% without losing its best customers?
+4. Buffett Filter Table: Score each criterion as Pass / Watch / Fail with brief evidence.
+5. #1 Decade Threat: What single structural shift could realistically breach this moat over the next 10 years?
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### Buffett owner earnings (true cash flow)
+```
+Calculate and explain Warren Buffett's Owner Earnings (true cash flow available to shareholders) for this company.
+
+Company / Ticker: [Ticker / Company, e.g. BRK.B or MSFT]
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify any line item, show — instead of guessing.
+
+Provide:
+1. Owner Earnings Breakdown: Show Reported Net Income + Depreciation & Amortization − Maintenance CapEx ± Working Capital Changes, and explain each line in plain English.
+2. Reported Earnings vs. Owner Earnings: Does GAAP Net Income overstate or understate true economic cash generation?
+3. Maintenance vs. Growth CapEx Check: Estimate how much capital spending is strictly required just to protect the company's competitive position.
+4. Stock-Based Compensation (SBC) Dilution Check: Treat SBC as a real economic expense and check whether buybacks truly shrink share count or merely mask dilution.
+5. Plain-English Cash Quality Verdict: High / Moderate / Low cash conversion.
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### Margin of safety & intrinsic value check
+```
+Assess whether this stock offers a Warren Buffett-style Margin of Safety relative to its conservative intrinsic value.
+
+Company / Ticker: [Ticker / Company, e.g. GOOGL or V]
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a number, show — instead of guessing.
+
+Deliver:
+1. Conservative 10-Year Cash-Flow Range: Build a grounded Bear and Conservative Base estimate using Owner Earnings / Free Cash Flow (avoid heroic growth assumptions).
+2. Intrinsic Value Range vs. Current Price: Compare estimated intrinsic value per share to today's share price.
+3. 25-30% Margin-of-Safety Entry Zone: Show the price range that builds in a classic 25-30% cushion against analytical error.
+4. Simple Verdict: Wait / Fair / Attractive Margin of Safety, plus the 2-3 assumptions that matter most to the valuation.
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
+##### Management integrity & Mr. Market stress test
+```
+Evaluate management integrity, capital allocation discipline, and how this stock holds up under a Mr. Market stress test.
+
+Company / Ticker: [Ticker / Company, e.g. COST or AMZN]
+
+Use the latest verifiable web data and state the exact as-of date at the top. If you cannot verify a figure, show — instead of guessing.
+
+Analyze:
+1. Capital Allocation Candor: Does leadership communicate honestly about mistakes and headwinds, or rely heavily on adjusted metrics and hype?
+2. ROIC & Reinvestment Record: Has management compounded capital at high Returns on Invested Capital, or wasted cash on empire-building M&A?
+3. Buyback Discipline: Have share repurchases created value below intrinsic value, or occurred at peak multiples while insiders sold?
+4. Mr. Market Stress Test (-40% Drawdown): If the market closed or shares dropped 40% tomorrow, do balance-sheet strength, debt safety, and durable earnings justify holding or buying more—or is there risk of permanent capital loss?
+
+**Disclaimer: Not investment advice. For educational and research purposes only.**
+```
+
 #### Category: Fundamental Analysis
 ##### 10-K / 10-Q filing teardown
 ```

@@ -276,9 +276,21 @@ for (const lib of VALID_LIBS) {
     }
   }
 
-  // 13. Static #prompt-cards <-> inline *_PROMPTS parity
-  const expectedCount = lib === 'dev' ? 28 : 24;
+  // 13. Static #cats & #prompt-cards <-> inline *_PROMPTS parity
+  const expectedCount = lib === 'dev' ? 28 : lib === 'stocks' ? 32 : 24;
   check(jsTitles.length === expectedCount, `[${lib}.html] Expected ${expectedCount} inline prompts, found ${jsTitles.length}`);
+
+  const catsBlockMatch = html.match(/<div class="cats" id="cats"[^>]*>([\s\S]*?)<\/div>/);
+  check(Boolean(catsBlockMatch), `[${lib}.html] Missing static #cats container`);
+  if (catsBlockMatch) {
+    const staticCats = [...catsBlockMatch[1].matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)]
+      .map(m => decodeBasicEntities(m[1].trim()));
+    const expectedCats = ['All', ...groups.map(g => g.cat)];
+    check(
+      JSON.stringify(staticCats) === JSON.stringify(expectedCats),
+      `[${lib}.html] Static #cats buttons do not match inline *_PROMPTS categories 1:1`
+    );
+  }
 
   const cardsBlockMatch = html.match(/<div class="prompt-cards" id="prompt-cards">([\s\S]*?)<\/div>/);
   check(Boolean(cardsBlockMatch), `[${lib}.html] Missing static #prompt-cards container`);
@@ -292,7 +304,7 @@ for (const lib of VALID_LIBS) {
     );
   }
 }
-check(totalEnPrompts === 316, `Expected 316 EN library prompts, audited ${totalEnPrompts}`);
+check(totalEnPrompts === 324, `Expected 324 EN library prompts, audited ${totalEnPrompts}`);
 
 for (const lang of SUPPORTED_LANGS.filter(l => l !== 'en')) {
   for (const lib of VALID_LIBS) {
@@ -308,16 +320,20 @@ for (const lang of SUPPORTED_LANGS.filter(l => l !== 'en')) {
     }
   }
 }
-check(totalI18nPrompts === 1896, `Expected 1896 localized prompts, audited ${totalI18nPrompts}`);
+check(totalI18nPrompts === 1944, `Expected 1944 localized prompts, audited ${totalI18nPrompts}`);
 
 check(!STALE_YEAR_RE.test(JSON.stringify(LIB_LOCALES)), 'LIB_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
 check(!STALE_YEAR_RE.test(JSON.stringify(APP_LOCALES)), 'APP_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
 check(!STALE_YEAR_RE.test(JSON.stringify(LOCALES)), 'LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
 
-// 14. Skip-to-content CSS lives in css/core.css (loaded by blog/FAQ/404 as well as app/library pages)
+// 14. Skip-to-content CSS lives in css/core.css + robots.txt AI-user crawlers allowed
 const coreCss = fs.readFileSync(path.join(ROOT, 'css/core.css'), 'utf-8');
 check(/\.skip\s*\{[^}]*position:\s*absolute;[^}]*top:\s*-100px;/s.test(coreCss), '[css/core.css] .skip must position off-screen (top: -100px)');
 check(/\.skip:focus\s*\{[^}]*top:\s*0;/s.test(coreCss), '[css/core.css] .skip:focus must reveal at top: 0');
+const robotsTxt = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf-8');
+for (const bot of ['ChatGPT-User', 'Claude-User', 'Perplexity-User', 'MistralAI-User', 'DuckAssistBot']) {
+  check(robotsTxt.includes(`User-agent: ${bot}`), `[robots.txt] Missing User-agent: ${bot}`);
+}
 
 if (errors.length > 0) {
   console.error(`❌ Site audit failed with ${errors.length} issue(s):`);

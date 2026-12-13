@@ -447,10 +447,10 @@ async function run() {
     });
 
     // 2. Desktop '/stocks' (1440x900)
-    await step('Desktop /stocks: 24 cards, Enter category filtering keeps focus, card select/deselect toggle', async () => {
+    await step('Desktop /stocks: 32 cards, Enter category filtering keeps focus, card select/deselect toggle', async () => {
       await cdp.navigate(`${baseUrl}/stocks`);
       const totalCards = await cdp.evalJS(`document.querySelectorAll('#prompt-cards .prompt-card').length`);
-      assert.strictEqual(totalCards, 24, `Expected 24 prompt cards on /stocks, got ${totalCards}`);
+      assert.strictEqual(totalCards, 32, `Expected 32 prompt cards on /stocks, got ${totalCards}`);
 
       // Focus first non-All category button and press Enter via CDP
       await cdp.evalJS(`document.querySelectorAll('#cats button.cat')[1].focus()`);
@@ -489,7 +489,7 @@ async function run() {
         };
         return { allCount, afterSelect, afterDeselect };
       })()`);
-      assert.strictEqual(toggleCard.allCount, 24);
+      assert.strictEqual(toggleCard.allCount, 32);
       assert.ok(toggleCard.afterSelect.promptVal.length > 0);
       assert.strictEqual(toggleCard.afterSelect.badgeShow, true);
       assert.strictEqual(toggleCard.afterSelect.cardSelected, true);
