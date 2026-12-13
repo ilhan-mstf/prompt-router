@@ -261,19 +261,19 @@ export function generateLlmsTxt() {
   txt += `- [Repository](https://github.com/ilhan-mstf/prompt-router): Open-source codebase on GitHub.\n\n`;
 
   txt += '## AI Provider URL Routing Syntax\n\n';
-  txt += 'Prompt Router routes prefilled prompts to LLM chat interfaces using standard URL query parameters:\n\n';
+  txt += 'Prompt Router routes prefilled prompts to LLM chat interfaces using direct URL query parameters (and uses automatic clipboard copy + tab open for providers without query-param prefill):\n\n';
   txt += '- **ChatGPT (OpenAI)**: `https://chatgpt.com/?q={encoded_prompt}`\n';
   txt += '- **Claude (Anthropic)**: `https://claude.ai/new?q={encoded_prompt}`\n';
-  txt += '- **Gemini (Google)**: `https://gemini.google.com/app?q={encoded_prompt}`\n';
-  txt += '- **Microsoft Copilot**: `https://copilot.microsoft.com/?q={encoded_prompt}`\n';
+  txt += '- **Gemini (Google)**: `https://gemini.google.com/app` *(clipboard-assisted paste)*\n';
+  txt += '- **Microsoft Copilot**: `https://copilot.microsoft.com/` *(clipboard-assisted paste)*\n';
   txt += '- **Perplexity AI**: `https://www.perplexity.ai/search?q={encoded_prompt}`\n';
   txt += '- **DeepSeek**: `https://chat.deepseek.com/?q={encoded_prompt}`\n';
-  txt += '- **Grok (xAI)**: `https://x.com/i/grok?text={encoded_prompt}`\n';
+  txt += '- **Grok (xAI)**: `https://grok.com/?q={encoded_prompt}`\n';
   txt += '- **Mistral Le Chat**: `https://chat.mistral.ai/chat?q={encoded_prompt}`\n';
-  txt += '- **Qwen (Alibaba)**: `https://chat.qwen.ai/?q={encoded_prompt}`\n';
-  txt += '- **Kimi (Moonshot)**: `https://www.kimi.com/en?q={encoded_prompt}`\n';
-  txt += '- **Z.ai (Zhipu)**: `https://z.ai/chat?q={encoded_prompt}`\n';
-  txt += '- **Meta AI**: `https://www.meta.ai/?q={encoded_prompt}`\n\n';
+  txt += '- **Qwen (Alibaba)**: `https://chat.qwen.ai/` *(clipboard-assisted paste)*\n';
+  txt += '- **Kimi (Moonshot)**: `https://www.kimi.com/en` *(clipboard-assisted paste)*\n';
+  txt += '- **Z.ai (Zhipu)**: `https://z.ai/chat` *(clipboard-assisted paste)*\n';
+  txt += '- **Meta AI**: `https://www.meta.ai/?prompt={encoded_prompt}`\n\n';
 
   txt += '## Prompt Libraries\n\n';
   txt += 'Curated battle-tested prompt collections across 13 domains:\n\n';
@@ -357,19 +357,19 @@ export function generateLlmsFullTxt() {
   txt += 'Repository: https://github.com/ilhan-mstf/prompt-router\n\n';
 
   txt += '## AI Provider Routing URLs\n';
-  txt += 'Use these URL patterns to send pre-filled prompts to AI providers:\n\n';
+  txt += 'Use these URL patterns to send pre-filled prompts to AI providers (providers without query-param prefill use automatic clipboard copy + tab open):\n\n';
   txt += '- **ChatGPT (OpenAI)**: `https://chatgpt.com/?q={encoded_prompt}`\n';
   txt += '- **Claude (Anthropic)**: `https://claude.ai/new?q={encoded_prompt}`\n';
-  txt += '- **Gemini (Google)**: `https://gemini.google.com/app?q={encoded_prompt}`\n';
-  txt += '- **Microsoft Copilot**: `https://copilot.microsoft.com/?q={encoded_prompt}`\n';
+  txt += '- **Gemini (Google)**: `https://gemini.google.com/app` *(clipboard-assisted paste)*\n';
+  txt += '- **Microsoft Copilot**: `https://copilot.microsoft.com/` *(clipboard-assisted paste)*\n';
   txt += '- **Perplexity AI**: `https://www.perplexity.ai/search?q={encoded_prompt}`\n';
   txt += '- **DeepSeek**: `https://chat.deepseek.com/?q={encoded_prompt}`\n';
-  txt += '- **Grok (xAI)**: `https://x.com/i/grok?text={encoded_prompt}`\n';
+  txt += '- **Grok (xAI)**: `https://grok.com/?q={encoded_prompt}`\n';
   txt += '- **Mistral Le Chat**: `https://chat.mistral.ai/chat?q={encoded_prompt}`\n';
-  txt += '- **Qwen (Alibaba)**: `https://chat.qwen.ai/?q={encoded_prompt}`\n';
-  txt += '- **Kimi (Moonshot)**: `https://www.kimi.com/en?q={encoded_prompt}`\n';
-  txt += '- **Z.ai (Zhipu)**: `https://z.ai/chat?q={encoded_prompt}`\n';
-  txt += '- **Meta AI**: `https://www.meta.ai/?q={encoded_prompt}`\n\n';
+  txt += '- **Qwen (Alibaba)**: `https://chat.qwen.ai/` *(clipboard-assisted paste)*\n';
+  txt += '- **Kimi (Moonshot)**: `https://www.kimi.com/en` *(clipboard-assisted paste)*\n';
+  txt += '- **Z.ai (Zhipu)**: `https://z.ai/chat` *(clipboard-assisted paste)*\n';
+  txt += '- **Meta AI**: `https://www.meta.ai/?prompt={encoded_prompt}`\n\n';
 
   txt += '## Multi-Language Subdirectories\n';
   txt += 'Prompt Router supports server-side edge rendering (SSR) for 7 languages across the homepage and all 13 prompt libraries:\n';

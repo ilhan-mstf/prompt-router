@@ -10,7 +10,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { VALID_LIBS, SUPPORTED_LANGS, APP_LOCALES } from '../js/lib-locales.js';
+import { LIB_LOCALES, VALID_LIBS, SUPPORTED_LANGS, APP_LOCALES } from '../js/lib-locales.js';
+import PROMPTS_I18N from '../data/prompts/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -176,6 +177,139 @@ check(!ptAppStr.includes('avanzados'), 'APP_LOCALES.pt contains Spanish typo "av
 check(!JSON.stringify(LOCALES).includes('karşıstır'), 'LOCALES contains typo "karşıstır"');
 check(!JSON.stringify(APP_LOCALES).includes('karşıstır'), 'APP_LOCALES contains typo "karşıstır"');
 
+// 9. Material Symbols icon_names= full glyph parity across all 14 app/library pages, js/prompt.js & _worker.js
+const usedGlyphs = new Set(['info', 'check_circle', 'bolt', 'arrow_outward', 'star', 'delete', 'language', 'expand_more', 'check']);
+for (const page of APP_PAGES) {
+  const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+  for (const m of html.matchAll(/<span\s+class="material-symbols-outlined[^"]*"[^>]*>([^<]+)<\/span>/g)) {
+    const glyph = m[1].trim();
+    if (glyph) usedGlyphs.add(glyph);
+  }
+}
+const promptJsCode = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+for (const m of promptJsCode.matchAll(/<span\s+class="material-symbols-outlined[^"]*"[^>]*>([^<${}]+)<\/span>/g)) {
+  const glyph = m[1].trim();
+  if (glyph) usedGlyphs.add(glyph);
+}
+const workerJsCode = fs.readFileSync(path.join(ROOT, '_worker.js'), 'utf-8');
+for (const m of workerJsCode.matchAll(/<span\s+class="material-symbols-outlined[^"]*"[^>]*>([^<${}]+)<\/span>/g)) {
+  const glyph = m[1].trim();
+  if (glyph) usedGlyphs.add(glyph);
+}
+const libIconsMatch = workerJsCode.match(/const\s+LIB_MATERIAL_ICONS\s*=\s*(\{[\s\S]*?\});/);
+check(Boolean(libIconsMatch), '[_worker.js] Missing LIB_MATERIAL_ICONS');
+if (libIconsMatch) {
+  const libIcons = new Function(`return ${libIconsMatch[1]}`)();
+  Object.values(libIcons).forEach(g => usedGlyphs.add(g));
+}
+usedGlyphs.add('auto_stories');
+
+for (const page of APP_PAGES) {
+  const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+  const iconUrls = [...html.matchAll(/fonts\.googleapis\.com\/css2\?[^"]*icon_names=([a-z0-9_,]+)/g)];
+  check(iconUrls.length >= 1, `[${page}] Missing Material Symbols icon_names= URL`);
+  for (const m of iconUrls) {
+    const declared = new Set(m[1].split(',').map(s => s.trim()).filter(Boolean));
+    for (const glyph of usedGlyphs) {
+      check(declared.has(glyph), `[${page}] Material Symbols icon_names= missing glyph "${glyph}"`);
+    }
+  }
+}
+
+// 10. SERP Length Guards (title <= 65, desc/metaDesc <= 160)
+for (const lib of VALID_LIBS) {
+  for (const lang of SUPPORTED_LANGS) {
+    const meta = LIB_LOCALES[lib] && LIB_LOCALES[lib][lang];
+    check(Boolean(meta), `LIB_LOCALES.${lib}.${lang} missing`);
+    if (meta) {
+      check(meta.title.length <= 65, `[LIB_LOCALES.${lib}.${lang}] title exceeds 65 chars (${meta.title.length}): ${meta.title}`);
+      check(meta.desc.length <= 160, `[LIB_LOCALES.${lib}.${lang}] desc exceeds 160 chars (${meta.desc.length})`);
+    }
+  }
+}
+for (const lang of SUPPORTED_LANGS) {
+  const meta = APP_LOCALES[lang];
+  check(Boolean(meta), `APP_LOCALES.${lang} missing`);
+  if (meta) {
+    check(meta.title.length <= 65, `[APP_LOCALES.${lang}] title exceeds 65 chars (${meta.title.length}): ${meta.title}`);
+    check(meta.metaDesc.length <= 160, `[APP_LOCALES.${lang}] metaDesc exceeds 160 chars (${meta.metaDesc.length})`);
+  }
+}
+
+// 11. Zero Nested [... [ ... ] ...] Placeholders + 12. Zero Stale Years + 13. Static #prompt-cards <-> *_PROMPTS Parity
+const NESTED_BRACKET_RE = /\[[^\[\]]*\[/;
+const STALE_YEAR_RE = /\b(?:2025|2026|4T25|1T26|2T26)\b/i;
+
+function decodeBasicEntities(s) {
+  return String(s || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'");
+}
+
+let totalEnPrompts = 0;
+let totalI18nPrompts = 0;
+
+for (const lib of VALID_LIBS) {
+  const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+  const promptVarMatch = html.match(/const\s+[A-Z_]+PROMPTS\s*=\s*(\[\s*\{[\s\S]*?\n\]);/);
+  check(Boolean(promptVarMatch), `[${lib}.html] Could not parse inline *_PROMPTS`);
+  if (!promptVarMatch) continue;
+
+  const groups = new Function(`return ${promptVarMatch[1]}`)();
+  const jsTitles = [];
+
+  for (const g of groups) {
+    check(!STALE_YEAR_RE.test(g.cat || ''), `[${lib}.html] Stale year in category "${g.cat}"`);
+    for (const p of g.prompts) {
+      totalEnPrompts++;
+      jsTitles.push(p.title);
+      check(!NESTED_BRACKET_RE.test(p.text || ''), `[${lib}.html] Nested [ placeholder in "${p.title}"`);
+      check(!NESTED_BRACKET_RE.test(p.title || ''), `[${lib}.html] Nested [ placeholder in title "${p.title}"`);
+      check(!STALE_YEAR_RE.test(`${p.title} ${p.text}`), `[${lib}.html] Stale year in prompt "${p.title}"`);
+    }
+  }
+
+  // 13. Static #prompt-cards <-> inline *_PROMPTS parity
+  const expectedCount = lib === 'dev' ? 28 : 24;
+  check(jsTitles.length === expectedCount, `[${lib}.html] Expected ${expectedCount} inline prompts, found ${jsTitles.length}`);
+
+  const cardsBlockMatch = html.match(/<div class="prompt-cards" id="prompt-cards">([\s\S]*?)<\/div>/);
+  check(Boolean(cardsBlockMatch), `[${lib}.html] Missing static #prompt-cards container`);
+  if (cardsBlockMatch) {
+    const staticTitles = [...cardsBlockMatch[1].matchAll(/class="prompt-card-title">([\s\S]*?)<\/span>/g)]
+      .map(m => decodeBasicEntities(m[1].trim()));
+    check(staticTitles.length === expectedCount, `[${lib}.html] Expected ${expectedCount} static #prompt-cards, found ${staticTitles.length}`);
+    check(
+      JSON.stringify(staticTitles) === JSON.stringify(jsTitles),
+      `[${lib}.html] Static #prompt-cards titles do not match inline *_PROMPTS 1:1`
+    );
+  }
+}
+check(totalEnPrompts === 316, `Expected 316 EN library prompts, audited ${totalEnPrompts}`);
+
+for (const lang of SUPPORTED_LANGS.filter(l => l !== 'en')) {
+  for (const lib of VALID_LIBS) {
+    const groups = (PROMPTS_I18N[lang] && PROMPTS_I18N[lang][lib]) || [];
+    for (const g of groups) {
+      check(!STALE_YEAR_RE.test(g.cat || ''), `[data/prompts/${lang}.js:${lib}] Stale year in category "${g.cat}"`);
+      for (const p of g.prompts) {
+        totalI18nPrompts++;
+        check(!NESTED_BRACKET_RE.test(p.text || ''), `[data/prompts/${lang}.js:${lib}] Nested [ placeholder in "${p.title}"`);
+        check(!NESTED_BRACKET_RE.test(p.title || ''), `[data/prompts/${lang}.js:${lib}] Nested [ placeholder in title "${p.title}"`);
+        check(!STALE_YEAR_RE.test(`${p.title} ${p.text}`), `[data/prompts/${lang}.js:${lib}] Stale year in prompt "${p.title}"`);
+      }
+    }
+  }
+}
+check(totalI18nPrompts === 1896, `Expected 1896 localized prompts, audited ${totalI18nPrompts}`);
+
+check(!STALE_YEAR_RE.test(JSON.stringify(LIB_LOCALES)), 'LIB_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
+check(!STALE_YEAR_RE.test(JSON.stringify(APP_LOCALES)), 'APP_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
+check(!STALE_YEAR_RE.test(JSON.stringify(LOCALES)), 'LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
+
 if (errors.length > 0) {
   console.error(`❌ Site audit failed with ${errors.length} issue(s):`);
   for (const e of errors) console.error(`  - ${e}`);
@@ -189,4 +323,9 @@ console.log('  ✓ Complete hreflang, og:locale & og:image:alt on all 14 app/lib
 console.log('  ✓ /faq footer link, skip link & <main id="main-content"> on all 36 pages');
 console.log('  ✓ Monotonic headings on all 36 pages');
 console.log('  ✓ 100% key parity & zero typos across all 7 locales (LOCALES + APP_LOCALES)');
+console.log(`  ✓ Material Symbols icon_names= full glyph parity (${usedGlyphs.size} glyphs across 14 pages)`);
+console.log('  ✓ SERP length guards (91 LIB_LOCALES + 7 APP_LOCALES: title <= 65, desc <= 160)');
+console.log(`  ✓ Zero nested [...] placeholders (${totalEnPrompts} EN + ${totalI18nPrompts} i18n prompts)`);
+console.log('  ✓ Zero stale years (2025/2026/4T25/1T26/2T26) across prompts & all locale bundles');
+console.log('  ✓ 100% static #prompt-cards <-> inline *_PROMPTS parity across all 13 libraries');
 console.log('\n🎉 Site audit passed with 0 errors!');

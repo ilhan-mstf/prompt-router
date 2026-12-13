@@ -23,7 +23,7 @@ const SECURITY_HEADERS = {
 
 const QUICK_TEMPLATES = {
   en: ['Summarize', 'Explain it', 'Improve text', 'Brainstorm', 'Compare', 'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions', 'Analyze a stock', 'Plan my budget'],
-  es: ['Resumir', 'Explicar', 'Mejorar texto', 'Ideas', 'Comparar', 'Redactar email', 'Corregir código', 'Hacer un plan', 'Pros y contras', 'Preguntas clave', 'Analizar acción', 'Planear presupuesto'],
+  es: ['Resumir', 'Explicar', 'Mejorar texto', 'Ideas', 'Comparar', 'Redactar email', 'Corregir código', 'Hacer un plan', 'Pros y contras', 'Preguntas clave', 'Analizar acción', 'Planificar presupuesto'],
   it: ['Riassumi', 'Spiega', 'Migliora testo', 'Brainstorming', 'Confronta', 'Scrivi email', 'Correggi codice', 'Fai un piano', 'Pro e contro', 'Domande chiave', 'Analizza azione', 'Piano budget'],
   pt: ['Resumir', 'Explicar', 'Melhorar texto', 'Brainstorming', 'Comparar', 'Escrever email', 'Corrigir código', 'Fazer um plano', 'Prós e contras', 'Perguntas-chave', 'Analisar ação', 'Planejar orçamento'],
   fr: ['Résumer', 'Expliquer', 'Améliorer texte', 'Brainstorming', 'Comparer', 'Écrire email', 'Corriger code', 'Faire un plan', 'Pour et contre', 'Questions clés', 'Analyser action', 'Planifier budget'],
@@ -195,7 +195,7 @@ function getLocalizedQuickListHtml(lang) {
   const tpls = QUICK_TEMPLATES[lang] || QUICK_TEMPLATES.en;
   let html = '\n';
   tpls.forEach((label, i) => {
-    html += `<button type="button" class="item-btn" data-tid="t_${i}"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">${escHtml(label)}</span></span><span class="m3-state-layer"></span></button>\n`;
+    html += `<button type="button" class="item-btn" data-action="load" data-id="t${i + 1}"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">${escHtml(label)}</span></span><span class="m3-state-layer"></span></button>\n`;
   });
   return html;
 }
@@ -224,6 +224,7 @@ function getNoscriptHTML(lang) {
 function getFooterDescHTML(lang) {
   const m = LOCALES[lang];
   if (!m || !m.footerDescIntro) return '';
+  const conjSep = lang === 'en' ? ', ' : ' ';
   return `<strong>Prompt Router</strong> ${m.footerDescIntro} ` +
     '<a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, ' +
     '<a href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude</a>, ' +
@@ -231,11 +232,11 @@ function getFooterDescHTML(lang) {
     '<a href="https://copilot.microsoft.com" rel="noopener noreferrer" target="_blank">Copilot</a>, ' +
     '<a href="https://www.perplexity.ai" rel="noopener noreferrer" target="_blank">Perplexity</a>, ' +
     '<a href="https://chat.deepseek.com" rel="noopener noreferrer" target="_blank">DeepSeek</a>, ' +
-    '<a href="https://x.com/i/grok" rel="noopener noreferrer" target="_blank">Grok</a>, ' +
+    '<a href="https://grok.com" rel="noopener noreferrer" target="_blank">Grok</a>, ' +
     '<a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, ' +
     '<a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, ' +
     '<a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, ' +
-    '<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, ' + `${escHtml(m.conjAnd || 'and')} ` +
+    `<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>${conjSep}${escHtml(m.conjAnd || 'and')} ` +
     '<a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. ' +
     `${m.footerDescOutro || ''}`;
 }
@@ -273,12 +274,13 @@ export default {
       const search = url.search ? url.search : '';
       const cleanSub = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '');
       const subPath = (cleanSub === '' || cleanSub === '/') ? '' : (cleanSub.startsWith('/') ? cleanSub : `/${cleanSub}`);
+      const canLocalize = subPath === '' || VALID_LIBS.includes(subPath.slice(1));
       if (langParam === 'en') {
         const target = (subPath || '/') + search;
         return Response.redirect(new URL(target, request.url).toString(), 301);
       }
       if (NON_EN_LANGS.has(langParam)) {
-        const target = `/${langParam}${subPath}` + search;
+        const target = canLocalize ? (`/${langParam}${subPath}` + search) : ((subPath || '/') + search);
         return Response.redirect(new URL(target, request.url).toString(), 301);
       }
     }
@@ -319,11 +321,18 @@ export default {
         .on('meta[name="twitter:description"]', { element: el => el.setAttribute('content', m.metaDesc || m.desc) })
         .on('link[rel="canonical"]',            { element: el => el.setAttribute('href', langUrl) })
         .on('noscript',                         { element: el => el.setInnerContent(getNoscriptHTML(lang), { html: true }) })
+        .on('a.skip',                           { element: el => { if (m.skipToContent) el.setInnerContent(m.skipToContent); } })
         .on('h1#tagline',                       { element: el => el.setInnerContent(m.taglineHTML, { html: true }) })
         .on('p#hero-sub',                       { element: el => el.setInnerContent(m.heroSub, { html: true }) })
         .on('span#lblCopyBtn',                  { element: el => el.setInnerContent(m.copyBtn) })
         .on('span#lblSaveBtn',                  { element: el => el.setInnerContent(m.saveBtn) })
         .on('span#lblClearBtn',                 { element: el => el.setInnerContent(m.clearBtn) })
+        .on('#copyBtn',                         { element: el => { if (m.titleCopy) el.setAttribute('title', m.titleCopy); } })
+        .on('#saveBtn',                         { element: el => { if (m.titleSave) el.setAttribute('title', m.titleSave); } })
+        .on('#clearBtn',                        { element: el => { if (m.titleClear) el.setAttribute('title', m.titleClear); } })
+        .on('#collapseSidebarBtn',              { element: el => { if (m.titleCollapseSidebar) el.setAttribute('title', m.titleCollapseSidebar); } })
+        .on('#openSidebarBtn',                  { element: el => { if (m.titleToggleSidebar) el.setAttribute('title', m.titleToggleSidebar); } })
+        .on('.btn-new-prompt',                  { element: el => { if (m.titleNewPrompt) el.setAttribute('title', m.titleNewPrompt); } })
         .on('span#lbl-providers',               { element: el => el.setInnerContent(m.lblProviders) })
         .on('span#lblTopbarLibraries',          { element: el => { if (m.topbarLibraries) el.setInnerContent(m.topbarLibraries); } })
         .on('span#charCount',                   { element: el => el.setInnerContent(`0 ${m.charPlural || 'characters'}`) })
@@ -335,9 +344,13 @@ export default {
         .on('span#lblNewPrompt',                { element: el => el.setInnerContent(m.newPrompt) })
         .on('div#quickList',                    { element: el => el.setInnerContent(getLocalizedQuickListHtml(lang), { html: true }) })
         .on('input#sidebarSearch',              { element: el => el.setAttribute('placeholder', m.search) })
-        .on('textarea#prompt',                  { element: el => el.setAttribute('placeholder', m.placeholder) })
+        .on('select#langSelect',                { element: el => { if (m.ariaLangSelector) el.setAttribute('aria-label', m.ariaLangSelector); } })
+        .on('label[for="prompt"]',              { element: el => { if (m.ariaPromptText) el.setInnerContent(m.ariaPromptText); } })
+        .on('textarea#prompt',                  { element: el => { el.setAttribute('placeholder', m.placeholder); if (m.ariaPromptText) el.setAttribute('aria-label', m.ariaPromptText); } })
         .on('span#lblFooterLibraries',          { element: el => { if (m.promptLibraries) el.setInnerContent(m.promptLibraries); } })
         .on('p#footer-desc',                    { element: el => el.setInnerContent(getFooterDescHTML(lang), { html: true }) })
+        .on('p.footer-copy',                    { element: el => { if (m.footerDisclaimer) el.setInnerContent(m.footerDisclaimer); } })
+        .on('p.footer-made',                    { element: el => { if (m.footerMade) el.setInnerContent(m.footerMade); } })
         .on('script[type="application/ld+json"]',{ element: el => el.remove() })
         .on('head',                             { element: el => el.append(`<script type="application/ld+json">${JSON.stringify(webAppSchema)}</script><script>window.__LANG__="${lang}";</script>`, { html: true }) })
         .on('a.brand-link',                     { element: el => el.setAttribute('href', `/${lang}`) })
@@ -362,7 +375,7 @@ export default {
             const meta = LIB_LOCALES[cleanLib] && LIB_LOCALES[cleanLib][lang];
             const icon = LIB_MATERIAL_ICONS[cleanLib] || 'auto_stories';
             if (meta && meta.name) {
-              el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
+              el.setInnerContent(`<span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
             }
           }
         }})
@@ -484,14 +497,22 @@ export default {
           .on('meta[property="og:description"]',  { element: el => { if (libMeta.desc) el.setAttribute('content', libMeta.desc); } })
           .on('meta[property="og:url"]',          { element: el => el.setAttribute('content', canonicalUrl) })
           .on('meta[property="og:locale"]',       { element: el => { if (m.ogLocale) el.setAttribute('content', m.ogLocale); } })
+          .on('meta[property="og:image:alt"]',    { element: el => { if (libMeta.title) el.setAttribute('content', libMeta.title); } })
           .on('meta[name="twitter:title"]',       { element: el => { if (libMeta.title) el.setAttribute('content', libMeta.title); } })
           .on('meta[name="twitter:description"]', { element: el => { if (libMeta.desc) el.setAttribute('content', libMeta.desc); } })
           .on('link[rel="canonical"]',            { element: el => el.setAttribute('href', canonicalUrl) })
+          .on('a.skip',                           { element: el => { if (m.skipToContent) el.setInnerContent(m.skipToContent); } })
           .on('h1.hero-tagline',                  { element: el => { if (libMeta.tagline) el.setInnerContent(libMeta.tagline); } })
           .on('p.hero-sub',                       { element: el => { if (libMeta.sub) el.setInnerContent(libMeta.sub, { html: true }); } })
           .on('span#lblCopyBtn',                  { element: el => { if (m.copyBtn) el.setInnerContent(m.copyBtn); } })
           .on('span#lblSaveBtn',                  { element: el => { if (m.saveBtn) el.setInnerContent(m.saveBtn); } })
           .on('span#lblClearBtn',                 { element: el => { if (m.clearBtn) el.setInnerContent(m.clearBtn); } })
+          .on('#copyBtn',                         { element: el => { if (m.titleCopy) el.setAttribute('title', m.titleCopy); } })
+          .on('#saveBtn',                         { element: el => { if (m.titleSave) el.setAttribute('title', m.titleSave); } })
+          .on('#clearBtn',                        { element: el => { if (m.titleClear) el.setAttribute('title', m.titleClear); } })
+          .on('#collapseSidebarBtn',              { element: el => { if (m.titleCollapseSidebar) el.setAttribute('title', m.titleCollapseSidebar); } })
+          .on('#openSidebarBtn',                  { element: el => { if (m.titleToggleSidebar) el.setAttribute('title', m.titleToggleSidebar); } })
+          .on('.btn-new-prompt',                  { element: el => { if (m.titleNewPrompt) el.setAttribute('title', m.titleNewPrompt); } })
           .on('span#lbl-providers',               { element: el => { if (m.lblProviders) el.setInnerContent(m.lblProviders); } })
           .on('span#lblTopbarLibraries',          { element: el => { if (m.topbarLibraries) el.setInnerContent(m.topbarLibraries); } })
           .on('span#charCount',                   { element: el => el.setInnerContent(`0 ${m.charPlural || 'characters'}`) })
@@ -503,11 +524,14 @@ export default {
           .on('span#lblNewPrompt',                { element: el => { if (m.newPrompt) el.setInnerContent(m.newPrompt); } })
           .on('div#quickList',                    { element: el => el.setInnerContent(getLocalizedQuickListHtml(langSub), { html: true }) })
           .on('input#sidebarSearch',              { element: el => { if (m.search) el.setAttribute('placeholder', m.search); } })
-          .on('textarea#prompt',                  { element: el => { if (m.placeholder) el.setAttribute('placeholder', m.placeholder); } })
+          .on('select#langSelect',                { element: el => { if (m.ariaLangSelector) el.setAttribute('aria-label', m.ariaLangSelector); } })
+          .on('textarea#prompt',                  { element: el => { if (m.placeholder) el.setAttribute('placeholder', m.placeholder); if (m.ariaPromptText) el.setAttribute('aria-label', m.ariaPromptText); } })
           .on('label#lbl-prompt',                 { element: el => { if (m.lblPrompt) el.setInnerContent(m.lblPrompt); } })
           .on('span#lbl-related',                 { element: el => { if (m.lblRelated) el.setInnerContent(m.lblRelated); } })
           .on('span#lblFooterLibraries',          { element: el => { if (m.promptLibraries) el.setInnerContent(m.promptLibraries); } })
           .on('p#footer-desc',                    { element: el => el.setInnerContent(getFooterDescHTML(langSub), { html: true }) })
+          .on('p.footer-copy',                    { element: el => { if (m.footerDisclaimer) el.setInnerContent(m.footerDisclaimer); } })
+          .on('p.footer-made',                    { element: el => { if (m.footerMade) el.setInnerContent(m.footerMade); } })
           .on('#cats',                            { element: el => { if (localizedCatsHtml) el.setInnerContent(localizedCatsHtml, { html: true }); } })
           .on('#prompt-cards',                    { element: el => { if (localizedCardsHtml) el.setInnerContent(localizedCardsHtml, { html: true }); } })
           .on('span#lbl-faq',                     { element: el => { if (FAQ_HEADINGS[langSub]) el.setInnerContent(FAQ_HEADINGS[langSub]); } })
@@ -537,7 +561,7 @@ export default {
               const meta = LIB_LOCALES[cleanLib] && LIB_LOCALES[cleanLib][langSub];
               const icon = LIB_MATERIAL_ICONS[cleanLib] || 'auto_stories';
               if (meta && meta.name) {
-                el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
+                el.setInnerContent(`<span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
               }
             }
           }})

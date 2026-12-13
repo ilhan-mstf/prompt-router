@@ -1,21 +1,35 @@
 'use strict';
 
 /* ── Providers (12 Models) ──────────────────────────────────── */
-const enc = s => encodeURIComponent(s);
+function safeEncode(s) {
+  const str = String(s || '');
+  const wellFormed = typeof str.toWellFormed === 'function'
+    ? str.toWellFormed()
+    : str.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, m =>
+        m.length === 2 ? m : '\uFFFD'
+      );
+  return encodeURIComponent(wellFormed);
+}
+const enc = safeEncode;
+
 const providers = [
-  { id: 'chatgpt',    label: 'ChatGPT',    cls: 'pc-chatgpt',    color: 'var(--chatgpt)',    url: q => `https://chatgpt.com/?q=${enc(q)}` },
-  { id: 'claude',     label: 'Claude',     cls: 'pc-claude',     color: 'var(--claude)',     url: q => `https://claude.ai/new?q=${enc(q)}` },
-  { id: 'gemini',     label: 'Gemini',     cls: 'pc-gemini',     color: 'var(--gemini)',     url: q => `https://gemini.google.com/app?q=${enc(q)}` },
-  { id: 'copilot',    label: 'Copilot',    cls: 'pc-copilot',    color: 'var(--copilot)',    url: q => `https://copilot.microsoft.com/?q=${enc(q)}` },
-  { id: 'perplexity', label: 'Perplexity', cls: 'pc-perplexity', color: 'var(--perplexity)', url: q => `https://www.perplexity.ai/search?q=${enc(q)}` },
-  { id: 'deepseek',   label: 'DeepSeek',   cls: 'pc-deepseek',   color: 'var(--deepseek)',   url: q => `https://chat.deepseek.com/?q=${enc(q)}` },
-  { id: 'grok',       label: 'Grok',       cls: 'pc-grok',       color: 'var(--grok)',       url: q => `https://x.com/i/grok?text=${enc(q)}` },
-  { id: 'lechat',     label: 'Le Chat',    cls: 'pc-lechat',     color: 'var(--lechat)',     url: q => `https://chat.mistral.ai/chat?q=${enc(q)}` },
-  { id: 'qwen',       label: 'Qwen',       cls: 'pc-qwen',       color: 'var(--qwen)',       url: q => `https://chat.qwen.ai/?q=${enc(q)}` },
-  { id: 'kimi',       label: 'Kimi',       cls: 'pc-kimi',       color: 'var(--kimi)',       url: q => `https://www.kimi.com/en?q=${enc(q)}` },
-  { id: 'zai',        label: 'Z.ai',       cls: 'pc-zai',        color: 'var(--zai)',        url: q => `https://z.ai/chat?q=${enc(q)}` },
-  { id: 'meta',       label: 'Meta AI',    cls: 'pc-meta',       color: 'var(--meta)',       url: q => `https://www.meta.ai/?q=${enc(q)}` },
+  { id: 'chatgpt',    label: 'ChatGPT',    cls: 'pc-chatgpt',    color: 'var(--chatgpt)',    prefill: true,  baseUrl: 'https://chatgpt.com/',             url: q => `https://chatgpt.com/?q=${enc(q)}` },
+  { id: 'claude',     label: 'Claude',     cls: 'pc-claude',     color: 'var(--claude)',     prefill: true,  baseUrl: 'https://claude.ai/new',            url: q => `https://claude.ai/new?q=${enc(q)}` },
+  { id: 'gemini',     label: 'Gemini',     cls: 'pc-gemini',     color: 'var(--gemini)',     prefill: false, baseUrl: 'https://gemini.google.com/app',    url: q => `https://gemini.google.com/app?q=${enc(q)}` },
+  { id: 'copilot',    label: 'Copilot',    cls: 'pc-copilot',    color: 'var(--copilot)',    prefill: false, baseUrl: 'https://copilot.microsoft.com/',   url: q => `https://copilot.microsoft.com/?q=${enc(q)}` },
+  { id: 'perplexity', label: 'Perplexity', cls: 'pc-perplexity', color: 'var(--perplexity)', prefill: true,  baseUrl: 'https://www.perplexity.ai/',       url: q => `https://www.perplexity.ai/search?q=${enc(q)}` },
+  { id: 'deepseek',   label: 'DeepSeek',   cls: 'pc-deepseek',   color: 'var(--deepseek)',   prefill: true,  baseUrl: 'https://chat.deepseek.com/',       url: q => `https://chat.deepseek.com/?q=${enc(q)}` },
+  { id: 'grok',       label: 'Grok',       cls: 'pc-grok',       color: 'var(--grok)',       prefill: true,  baseUrl: 'https://grok.com/',                url: q => `https://grok.com/?q=${enc(q)}` },
+  { id: 'lechat',     label: 'Le Chat',    cls: 'pc-lechat',     color: 'var(--lechat)',     prefill: true,  baseUrl: 'https://chat.mistral.ai/chat',     url: q => `https://chat.mistral.ai/chat?q=${enc(q)}` },
+  { id: 'qwen',       label: 'Qwen',       cls: 'pc-qwen',       color: 'var(--qwen)',       prefill: false, baseUrl: 'https://chat.qwen.ai/',            url: q => `https://chat.qwen.ai/?q=${enc(q)}` },
+  { id: 'kimi',       label: 'Kimi',       cls: 'pc-kimi',       color: 'var(--kimi)',       prefill: false, baseUrl: 'https://www.kimi.com/en',          url: q => `https://www.kimi.com/en?q=${enc(q)}` },
+  { id: 'zai',        label: 'Z.ai',       cls: 'pc-zai',        color: 'var(--zai)',        prefill: false, baseUrl: 'https://z.ai/chat',                url: q => `https://z.ai/chat?q=${enc(q)}` },
+  { id: 'meta',       label: 'Meta AI',    cls: 'pc-meta',       color: 'var(--meta)',       prefill: true,  baseUrl: 'https://www.meta.ai/',             url: q => `https://www.meta.ai/?prompt=${enc(q)}` },
 ];
+
+function isMacOS() {
+  return /Mac|iPhone|iPad|iPod/i.test(((navigator && navigator.platform) || '') + ' ' + ((navigator && navigator.userAgent) || ''));
+}
 
 /* ── Safe Storage Fallback ──────────────────────────────────── */
 const memStore = {};
@@ -37,7 +51,7 @@ function getSaved() {
     if (!Array.isArray(list)) return [];
     return list.filter(x => x && typeof x === 'object').map((item, idx) => ({
       id: item.id || `s_legacy_${idx}`,
-      title: item.title || item.name || (item.text || item.prompt || '').slice(0, 32) || 'Untitled Prompt',
+      title: item.title || item.name || (item.text || item.prompt || '').slice(0, 32) || (currentLocale && currentLocale.untitledPrompt) || 'Untitled Prompt',
       text: item.text || item.prompt || '',
       pinned: !!item.pinned,
       ts: item.ts || 0,
@@ -144,15 +158,16 @@ function copyPrompt() {
 
 function savePrompt() {
   const q = getPromptVal();
-  if (!q) { showToast(currentLocale.toastNoSave || 'Nothing to save'); return; }
+  if (!q) { showToast(currentLocale.toastNoSave || 'Nothing to save', 'warn'); return; }
   const saved = getSaved();
   if (saved.some(s => s.text.trim() === q.trim())) {
-    showToast(currentLocale.toastDuplicate || 'Already in your library');
+    showToast(currentLocale.toastDuplicate || 'Already in your library', 'warn');
     return;
   }
-  const title = q.split('\n')[0].slice(0, 38).trim() || 'Saved Prompt';
+  const fallbackTitle = (currentLocale && currentLocale.savedPromptFallback) || 'Saved Prompt';
+  const title = q.split('\n')[0].slice(0, 38).trim() || fallbackTitle;
   const newItem = {
-    id: 's_' + Date.now(),
+    id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     title: title + (q.length > 38 ? '...' : ''),
     text: q,
     pinned: false,
@@ -164,6 +179,7 @@ function savePrompt() {
   showToast(currentLocale.toastSaved || '✓ Saved');
   renderSidebar();
   updateActiveBadge(newItem.title);
+  clearCardSelections();
 }
 
 function clearCardSelections() {
@@ -182,7 +198,9 @@ function clearPrompt() {
   if (val.trim()) {
     window.__lastClearedPrompt = val;
     try { sessionStorage.setItem('pr_draft_backup', val); } catch {}
-    showToast(currentLocale.toastCleared || 'Prompt cleared. Press ⌘Z to undo');
+    let clearedMsg = currentLocale.toastCleared || 'Prompt cleared. Press ⌘Z to undo';
+    if (!isMacOS()) clearedMsg = clearedMsg.replace(/⌘\s*Z/g, 'Ctrl+Z');
+    showToast(clearedMsg);
   }
   if (el) el.value = '';
   activeItemId = null;
@@ -215,23 +233,34 @@ function openProvider(p) {
   if (!q) { showToast(currentLocale.toastNoPrompt || 'Write a prompt first', 'warn'); return; }
   logHistory(q, p.id);
 
-  let targetUrl;
-  if (q.length > 2000) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(q).catch(() => {});
-    }
-    const tpl = currentLocale.toastLargePrompt || 'Prompt is large ({count} chars). Copied to clipboard.';
-    showToast(tpl.replace('{count}', String(q.length)), 'warn');
-    targetUrl = p.url(q.slice(0, 1800));
-  } else {
-    targetUrl = p.url(q);
-  }
+  const encoded = enc(q);
+  const isTooLong = q.length > 2000 || encoded.length > 3200;
+  const needsClipboard = p.prefill === false || isTooLong;
+  const targetUrl = needsClipboard ? (p.baseUrl || p.url('')) : p.url(q);
 
   const w = window.open(targetUrl, '_blank');
-  if (w) {
-    try { w.opener = null; } catch {}
-  } else {
+  if (!w) {
     showToast(currentLocale.toastPopup || 'Popup blocked — copy & paste instead', 'warn');
+    return;
+  }
+  try { w.opener = null; } catch {}
+
+  if (needsClipboard) {
+    const toastType = isTooLong ? 'warn' : 'success';
+    const msg = isTooLong
+      ? (currentLocale.toastLargePrompt || 'Prompt is large ({count} chars). Copied — paste into {name}.')
+          .replace('{count}', String(q.length))
+          .replace('{name}', p.label)
+      : (currentLocale.toastCopiedOpen || 'Copied! Paste into {name}')
+          .replace('{name}', p.label);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(q)
+        .then(() => showToast(msg, toastType))
+        .catch(() => showToast(currentLocale.toastCopyFail || 'Copy failed — try manually', 'warn'));
+    } else {
+      showToast(currentLocale.toastCopyFail || 'Copy failed — try manually', 'warn');
+    }
   }
 }
 
@@ -270,6 +299,11 @@ function updateActiveBadge(title) {
   }
 }
 
+function clearSidebarActive() {
+  activeItemId = null;
+  renderSidebar();
+}
+
 function clearActiveTemplate(e) {
   if (e) e.stopPropagation();
   activeItemId = null;
@@ -289,7 +323,9 @@ function getTemplates() {
 
 /* ── Load Prompt Item ───────────────────────────────────────── */
 function loadPromptById(id) {
-  const tpl = getTemplates().find(t => t.id === id || t.label === id);
+  const legacyMatch = typeof id === 'string' ? id.match(/^t_(\d+)$/) : null;
+  const normalizedId = legacyMatch ? `t${Number(legacyMatch[1]) + 1}` : id;
+  const tpl = getTemplates().find(t => t.id === normalizedId || t.id === id || t.label === id);
   if (tpl) {
     loadPrompt(tpl.id, tpl.text, tpl.label);
     return;
@@ -656,6 +692,8 @@ function toggleSidebar() {
     if (openBtn) openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (isOpen) {
+      closeLibrariesDropdown();
+      closeLangDropdown(false);
       sb.removeAttribute('aria-hidden');
       sb.setAttribute('role', 'dialog');
       sb.setAttribute('aria-modal', 'true');
@@ -727,6 +765,10 @@ document.addEventListener('focusin', e => {
   if (dd && dd.classList.contains('open') && dd.contains && !dd.contains(e.target)) {
     closeLibrariesDropdown();
   }
+  const langWrap = document.querySelector ? document.querySelector('.lang-select-wrap') : null;
+  if (langWrap && langWrap.classList.contains('open') && langWrap.contains && !langWrap.contains(e.target)) {
+    closeLangDropdown(false);
+  }
 });
 
 /* ── Providers Grid Rendering ───────────────────────────────── */
@@ -760,7 +802,9 @@ function renderProvidersGrid(targetEl) {
 function renderFooterDesc(locale) {
   const descEl = document.getElementById('footer-desc');
   if (!descEl) return;
+  const activeLang = window.__LANG__ || (document.documentElement && document.documentElement.lang) || 'en';
   const conjAnd = escapeHTML((locale && locale.conjAnd) || 'and');
+  const conjSep = activeLang === 'en' ? ', ' : ' ';
   descEl.innerHTML =
     `<strong>Prompt Router</strong> ${locale.footerDescIntro || ''} ` +
     `<a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, ` +
@@ -769,11 +813,11 @@ function renderFooterDesc(locale) {
     `<a href="https://copilot.microsoft.com" rel="noopener noreferrer" target="_blank">Copilot</a>, ` +
     `<a href="https://www.perplexity.ai" rel="noopener noreferrer" target="_blank">Perplexity</a>, ` +
     `<a href="https://chat.deepseek.com" rel="noopener noreferrer" target="_blank">DeepSeek</a>, ` +
-    `<a href="https://x.com/i/grok" rel="noopener noreferrer" target="_blank">Grok</a>, ` +
+    `<a href="https://grok.com" rel="noopener noreferrer" target="_blank">Grok</a>, ` +
     `<a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, ` +
     `<a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, ` +
     `<a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, ` +
-    `<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, ${conjAnd} ` +
+    `<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>${conjSep}${conjAnd} ` +
     `<a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. ` +
     `${locale.footerDescOutro || ''}`;
 }
@@ -1016,6 +1060,105 @@ function applyLocaleStaticUI(locale) {
       if (locale.footerFaq) a.textContent = locale.footerFaq;
     }
   });
+
+  const footerCopyEl = document.querySelector ? document.querySelector('.footer-copy') : null;
+  if (footerCopyEl && locale.footerDisclaimer) footerCopyEl.textContent = locale.footerDisclaimer;
+
+  const footerMadeEl = document.querySelector ? document.querySelector('.footer-made') : null;
+  if (footerMadeEl && locale.footerMade) footerMadeEl.textContent = locale.footerMade;
+
+  const skipEl = document.querySelector ? document.querySelector('a.skip') : null;
+  if (skipEl && locale.skipToContent) skipEl.textContent = locale.skipToContent;
+
+  const promptEl = getPromptEl();
+  if (promptEl && locale.ariaPromptText) promptEl.setAttribute('aria-label', locale.ariaPromptText);
+
+  const promptSrLbl = document.querySelector ? document.querySelector('label[for="prompt"]:not(#lbl-prompt)') : null;
+  if (promptSrLbl && locale.ariaPromptText) promptSrLbl.textContent = locale.ariaPromptText;
+
+  const langSel = document.getElementById('langSelect');
+  if (langSel && locale.ariaLangSelector) langSel.setAttribute('aria-label', locale.ariaLangSelector);
+
+  const langMenu = document.getElementById('langDropdownMenu');
+  if (langMenu && locale.ariaLangSelector) langMenu.setAttribute('aria-label', locale.ariaLangSelector);
+
+  const langSr = document.querySelector ? document.querySelector('#langDropdownBtn .sr-only') : null;
+  if (langSr && locale.ariaLangSelector) langSr.textContent = `${locale.ariaLangSelector}: `;
+
+  const mac = isMacOS();
+  const normTitle = t => (mac ? t : t.replace(/⌘\s*/g, 'Ctrl+'));
+  const titleMap = [
+    ['#copyBtn', locale.titleCopy],
+    ['#saveBtn', locale.titleSave],
+    ['#clearBtn', locale.titleClear],
+    ['#collapseSidebarBtn', locale.titleCollapseSidebar],
+    ['#openSidebarBtn', locale.titleToggleSidebar],
+    ['.btn-new-prompt', locale.titleNewPrompt],
+  ];
+  titleMap.forEach(([sel, val]) => {
+    if (!val) return;
+    const el = document.querySelector ? document.querySelector(sel) : null;
+    if (el) el.setAttribute('title', normTitle(val));
+  });
+}
+
+function applyLocaleDOM(locale) {
+  if (!locale) return;
+  const tagline = document.getElementById('tagline');
+  if (tagline && locale.taglineHTML) tagline.innerHTML = locale.taglineHTML;
+
+  const heroSub = document.getElementById('hero-sub');
+  if (heroSub && locale.heroSub) heroSub.innerHTML = locale.heroSub;
+
+  const promptEl = getPromptEl();
+  if (promptEl && locale.placeholder) promptEl.placeholder = locale.placeholder;
+
+  const copyLbl = document.getElementById('lblCopyBtn');
+  if (copyLbl && locale.copyBtn) copyLbl.textContent = locale.copyBtn;
+
+  const saveLbl = document.getElementById('lblSaveBtn');
+  if (saveLbl && locale.saveBtn) saveLbl.textContent = locale.saveBtn;
+
+  const clearLbl = document.getElementById('lblClearBtn');
+  if (clearLbl && locale.clearBtn) clearLbl.textContent = locale.clearBtn;
+
+  const qLbl = document.getElementById('lblQuickPrompts');
+  if (qLbl && locale.quickPrompts) qLbl.textContent = locale.quickPrompts;
+
+  const libLbl = document.getElementById('lblPromptLibraries');
+  if (libLbl && locale.promptLibraries) libLbl.textContent = locale.promptLibraries;
+
+  const sLbl = document.getElementById('lblSavedPrompts');
+  if (sLbl && locale.savedPrompts) sLbl.textContent = locale.savedPrompts;
+
+  const hLbl = document.getElementById('lblHistory');
+  if (hLbl && locale.history) hLbl.textContent = locale.history;
+
+  const sbLbl = document.getElementById('lblToggleSidebar');
+  if (sbLbl && locale.sidebar) sbLbl.textContent = locale.sidebar;
+
+  const newLbl = document.getElementById('lblNewPrompt');
+  if (newLbl && locale.newPrompt) newLbl.textContent = locale.newPrompt;
+
+  const searchInput = document.getElementById('sidebarSearch');
+  if (searchInput && locale.search) searchInput.placeholder = locale.search;
+
+  const provHeading = document.getElementById('lbl-providers');
+  if (provHeading && locale.lblProviders) provHeading.textContent = locale.lblProviders;
+
+  const promptLabel = document.getElementById('lbl-prompt');
+  if (promptLabel && locale.lblPrompt) promptLabel.textContent = locale.lblPrompt;
+
+  const relatedHeading = document.getElementById('lbl-related');
+  if (relatedHeading && locale.lblRelated) relatedHeading.textContent = locale.lblRelated;
+
+  const footerLibHeading = document.getElementById('lblFooterLibraries');
+  if (footerLibHeading && locale.promptLibraries) footerLibHeading.textContent = locale.promptLibraries;
+
+  const allCatBtn = document.querySelector('#cats button.cat:first-child, .cat-btn[data-cat="all"]');
+  if (allCatBtn && locale.lblAll) allCatBtn.textContent = locale.lblAll;
+
+  applyLocaleStaticUI(locale);
 }
 
 function setLanguage(lang) {
@@ -1029,61 +1172,7 @@ function setLanguage(lang) {
   if (langSel && langSel.value !== lang) langSel.value = lang;
   syncLangDropdown(lang);
 
-  const tagline = document.getElementById('tagline');
-  if (tagline && currentLocale.taglineHTML) tagline.innerHTML = currentLocale.taglineHTML;
-
-  const heroSub = document.getElementById('hero-sub');
-  if (heroSub && currentLocale.heroSub) heroSub.innerHTML = currentLocale.heroSub;
-
-  const promptEl = getPromptEl();
-  if (promptEl && currentLocale.placeholder) promptEl.placeholder = currentLocale.placeholder;
-
-  const copyLbl = document.getElementById('lblCopyBtn');
-  if (copyLbl && currentLocale.copyBtn) copyLbl.textContent = currentLocale.copyBtn;
-
-  const saveLbl = document.getElementById('lblSaveBtn');
-  if (saveLbl && currentLocale.saveBtn) saveLbl.textContent = currentLocale.saveBtn;
-
-  const clearLbl = document.getElementById('lblClearBtn');
-  if (clearLbl && currentLocale.clearBtn) clearLbl.textContent = currentLocale.clearBtn;
-
-  const qLbl = document.getElementById('lblQuickPrompts');
-  if (qLbl && currentLocale.quickPrompts) qLbl.textContent = currentLocale.quickPrompts;
-
-  const libLbl = document.getElementById('lblPromptLibraries');
-  if (libLbl && currentLocale.promptLibraries) libLbl.textContent = currentLocale.promptLibraries;
-
-  const sLbl = document.getElementById('lblSavedPrompts');
-  if (sLbl && currentLocale.savedPrompts) sLbl.textContent = currentLocale.savedPrompts;
-
-  const hLbl = document.getElementById('lblHistory');
-  if (hLbl && currentLocale.history) hLbl.textContent = currentLocale.history;
-
-  const sbLbl = document.getElementById('lblToggleSidebar');
-  if (sbLbl && currentLocale.sidebar) sbLbl.textContent = currentLocale.sidebar;
-
-  const newLbl = document.getElementById('lblNewPrompt');
-  if (newLbl && currentLocale.newPrompt) newLbl.textContent = currentLocale.newPrompt;
-
-  const searchInput = document.getElementById('sidebarSearch');
-  if (searchInput && currentLocale.search) searchInput.placeholder = currentLocale.search;
-
-  const provHeading = document.getElementById('lbl-providers');
-  if (provHeading && currentLocale.lblProviders) provHeading.textContent = currentLocale.lblProviders;
-
-  const promptLabel = document.getElementById('lbl-prompt');
-  if (promptLabel && currentLocale.lblPrompt) promptLabel.textContent = currentLocale.lblPrompt;
-
-  const relatedHeading = document.getElementById('lbl-related');
-  if (relatedHeading && currentLocale.lblRelated) relatedHeading.textContent = currentLocale.lblRelated;
-
-  const footerLibHeading = document.getElementById('lblFooterLibraries');
-  if (footerLibHeading && currentLocale.promptLibraries) footerLibHeading.textContent = currentLocale.promptLibraries;
-
-  const allCatBtn = document.querySelector('#cats button.cat:first-child, .cat-btn[data-cat="all"]');
-  if (allCatBtn && currentLocale.lblAll) allCatBtn.textContent = currentLocale.lblAll;
-
-  applyLocaleStaticUI(currentLocale);
+  applyLocaleDOM(currentLocale);
   renderProvidersGrid();
   renderSidebar();
   renderFooterDesc(currentLocale);
@@ -1151,7 +1240,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Non-Mac OS shortcut badges & titles
-  const isMac = /Mac|iPhone|iPad|iPod/i.test(((navigator && navigator.platform) || '') + ' ' + ((navigator && navigator.userAgent) || ''));
+  const isMac = isMacOS();
   if (!isMac && document.querySelectorAll) {
     document.querySelectorAll('.kbd-cmd').forEach(el => {
       if (el.textContent.includes('⌘')) el.textContent = el.textContent.replace(/⌘/g, 'Ctrl');
@@ -1200,8 +1289,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const isCollapsed = safeGet('pr_sidebar_state') === 'collapsed';
         sbEl.classList.toggle('collapsed', isCollapsed);
         syncLayoutCollapsed(isCollapsed);
-        if (isCollapsed) sbEl.setAttribute('aria-hidden', 'true');
-        else sbEl.removeAttribute('aria-hidden');
+        if (isCollapsed) {
+          if (sbEl.contains && sbEl.contains(document.activeElement)) {
+            if (openBtnEl && openBtnEl.focus) openBtnEl.focus();
+            else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+          }
+          sbEl.setAttribute('aria-hidden', 'true');
+        } else {
+          sbEl.removeAttribute('aria-hidden');
+        }
         if (openBtnEl) openBtnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
         if (collapseBtnEl) collapseBtnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
       } else {
@@ -1242,13 +1338,21 @@ document.addEventListener('DOMContentLoaded', () => {
   if (promptEl) {
     promptEl.addEventListener('input', () => {
       updateCharCount();
-      if (!promptEl.value) updateActiveBadge(null);
+      if (!promptEl.value) {
+        activeItemId = null;
+        updateActiveBadge(null);
+        renderSidebar();
+      }
       clearCardSelections();
     });
   }
 
   // Render components
-  applyLocaleStaticUI(currentLocale);
+  if (detectedLang !== 'en') {
+    applyLocaleDOM(currentLocale);
+  } else {
+    applyLocaleStaticUI(currentLocale);
+  }
   renderProvidersGrid();
   renderSidebar();
   renderFooterDesc(currentLocale);
@@ -1312,9 +1416,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      // Clear sidebar search if focused without clearing prompt or closing drawer
+      // Clear sidebar search if focused and non-empty without clearing prompt or closing drawer
       const searchInputEl = document.getElementById('sidebarSearch');
-      if (searchInputEl && document.activeElement === searchInputEl) {
+      if (searchInputEl && document.activeElement === searchInputEl && searchInputEl.value) {
         searchInputEl.value = '';
         filterSidebar('');
         return;
@@ -1340,7 +1444,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       return;
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z' && inTextarea && !promptEl.value) {
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && inTextarea && !promptEl.value) {
       const backup = window.__lastClearedPrompt || (function(){ try { return sessionStorage.getItem('pr_draft_backup'); } catch { return null; } })();
       if (backup) {
         e.preventDefault();
@@ -1383,6 +1487,7 @@ window.savePrompt = savePrompt;
 window.clearPrompt = clearPrompt;
 window.undoClearPrompt = undoClearPrompt;
 window.clearActiveTemplate = clearActiveTemplate;
+window.clearSidebarActive = clearSidebarActive;
 window.updateActiveBadge = updateActiveBadge;
 window.clearCardSelections = clearCardSelections;
 window.newPrompt = newPrompt;

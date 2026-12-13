@@ -1,13 +1,13 @@
 'use strict';
 
-const CACHE_NAME = 'pr-v11';
+const CACHE_NAME = 'pr-v12';
 
 const CORE_ASSETS = [
   '/',
   '/css/core.3f36ea68.css',
   '/css/prompt.7f803e33.css',
-  '/js/locales.cad403d5.js',
-  '/js/prompt.01885eea.js',
+  '/js/locales.713606bc.js',
+  '/js/prompt.c9ba835b.js',
   '/site.webmanifest',
   '/clumsy.svg',
   '/favicon.ico',
@@ -66,9 +66,8 @@ self.addEventListener('install', e => {
           });
         })
       );
-    })
+    }).then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 // Activate: Clean up old caches
@@ -78,9 +77,8 @@ self.addEventListener('activate', e => {
       keys.map(key => {
         if (key !== CACHE_NAME) return caches.delete(key);
       })
-    ))
+    )).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // Fetch: Stale-While-Revalidate strategy
@@ -114,6 +112,8 @@ self.addEventListener('fetch', e => {
     return;
   }
 
+  if (url.origin !== self.location.origin) return;
+
   // Default: Stale-While-Revalidate with status validation and offline fallback
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(cached => {
@@ -132,7 +132,7 @@ self.addEventListener('fetch', e => {
 
       if (cached) {
         // Trigger background revalidation without uncaught promise rejection
-        networked.catch(() => {});
+        e.waitUntil(networked.catch(() => {}));
         return cached;
       }
 

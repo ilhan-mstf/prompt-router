@@ -26,7 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { VALID_LIBS, SUPPORTED_LANGS } from '../js/lib-locales.js';
+import { VALID_LIBS, SUPPORTED_LANGS, LIB_LOCALES } from '../js/lib-locales.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -65,6 +65,28 @@ function buildHreflangBlock(lib) {
     }
   }
   return lines.join('\n');
+}
+
+function escapeHtmlText(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlAttr(str) {
+  return escapeHtmlText(str).replace(/"/g, '&quot;');
+}
+
+function ensureMaterialSymbolIcon(html, iconName) {
+  return html.replace(/icon_names=([^&"']+)/g, (_, list) => {
+    const icons = list.split(',').filter(Boolean);
+    if (!icons.includes(iconName)) {
+      icons.push(iconName);
+      icons.sort();
+    }
+    return `icon_names=${icons.join(',')}`;
+  });
 }
 
 function addAriaHiddenToMaterialIcons(html) {
@@ -119,6 +141,7 @@ function syncAppOrLibPage(filePath, isLib, lib) {
   );
   html = html.replace(/1,9\.\.144,300\.\.600/g, '1,9..144,300');
   html = ensureLightThemeColor(html);
+  html = ensureMaterialSymbolIcon(html, 'info');
 
   // 3. Eliminate HTML5 <div>-inside-<button> violations
   // 3a. Convert <div class="item-label-wrap">...</div> -> <span class="item-label-wrap">...</span>
@@ -139,24 +162,28 @@ function syncAppOrLibPage(filePath, isLib, lib) {
     '<span class="prompt-card-title">$1</span><span class="prompt-card-preview">$2</span>'
   );
 
+  // Update #quickList across all 14 pages: clean stray arrow_outward, ensure m3-state-layer, and use data-action="load" data-id="t1..t12"
+  html = html.replace(
+    /(<div class="item-list" id="quickList">)([\s\S]*?)(<\/div>\s*<\/div>\s*<!-- Section: Prompt Libraries -->)/,
+    (_, open, inner, close) => {
+      let cleaned = inner.replace(
+        /(<button[^>]*class="item-btn"[^>]*>[\s\S]*?<\/span>)\s*(?:<span class="material-symbols-outlined p-arrow"[^>]*>arrow_outward<\/span>)?\s*(?:<span class="m3-state-layer"><\/span>)?\s*<\/button>/g,
+        '$1<span class="m3-state-layer"></span></button>'
+      );
+      cleaned = cleaned.replace(
+        /data-tid="t_(\d+)"/g,
+        (__, num) => `data-action="load" data-id="t${Number(num) + 1}"`
+      );
+      return open + cleaned + close;
+    }
+  );
+
   // 4. Eliminate library SSR flash & CLS (library pages)
   if (isLib) {
     // 4a. Pre-render all 12 providers inside <ul class="providers" id="providers" aria-labelledby="lbl-providers">
     html = html.replace(
       /<ul class="providers" id="providers" aria-labelledby="lbl-providers">[\s\S]*?<\/ul>/,
       `<ul class="providers" id="providers" aria-labelledby="lbl-providers">${PROVIDERS_LIST_HTML}</ul>`
-    );
-
-    // 4b. In #quickList, remove stray arrow_outward and ensure <span class="m3-state-layer"></span>
-    html = html.replace(
-      /(<div class="item-list" id="quickList">)([\s\S]*?)(<\/div>\s*<\/div>\s*<!-- Section: Prompt Libraries -->)/,
-      (_, open, inner, close) => {
-        let cleaned = inner.replace(
-          /(<button[^>]*class="item-btn"[^>]*>[\s\S]*?<\/span>)\s*(?:<span class="material-symbols-outlined p-arrow"[^>]*>arrow_outward<\/span>)?\s*(?:<span class="m3-state-layer"><\/span>)?\s*<\/button>/g,
-          '$1<span class="m3-state-layer"></span></button>'
-        );
-        return open + cleaned + close;
-      }
     );
 
     // 4c. In #librariesList, ensure <span class="m3-state-layer"></span> inside each <a class="item-btn">
@@ -194,7 +221,11 @@ function syncAppOrLibPage(filePath, isLib, lib) {
     html = html.replace(re, '$1');
   }
 
-  // Visually hide #lbl-prompt on library pages (consistent with index.html while keeping accessible name)
+  // Ensure <label for="prompt" class="sr-only" id="lbl-prompt"> on index.html and library pages
+  html = html.replace(
+    '<label for="prompt" class="sr-only">',
+    '<label for="prompt" class="sr-only" id="lbl-prompt">'
+  );
   if (isLib) {
     html = html.replace(
       '<label for="prompt" class="lbl-heading" id="lbl-prompt">',
@@ -213,8 +244,12 @@ function syncAppOrLibPage(filePath, isLib, lib) {
   // Ensure zero .material-symbols-outlined lack aria-hidden="true"
   html = addAriaHiddenToMaterialIcons(html);
 
-  // 6. Footer /faq link parity & clumsy.svg dimensions
+  // 6. Footer /faq link parity, Grok URL & clumsy.svg dimensions
   html = ensureFaqFooterLink(html);
+  html = html.replace(
+    /(<p class="footer-desc" id="footer-desc">[\s\S]*?)https:\/\/x\.com\/i\/grok([\s\S]*?<\/p>)/,
+    '$1https://grok.com$2'
+  );
   html = html.replace(
     /(<img src="\/clumsy\.svg"[^>]*?)width="\d+" height="\d+"/,
     '$1width="140" height="105"'
@@ -243,26 +278,47 @@ function syncAppOrLibPage(filePath, isLib, lib) {
     }
 
     // 7c. Update year 2026 -> 2027 in <title>, og:title, twitter:title, and WebPage.name
-    //     and replace "and 5 other AIs" -> "and 12 leading AIs" in meta/JSON-LD descriptions
+    //     and replace "and 5 other AIs" -> "and 12 leading AIs" in meta/JSON-LD descriptions,
+    //     then sync canonical EN title & description from LIB_LOCALES[lib].en
+    const enMeta = LIB_LOCALES[lib]?.en;
+    const enTitle = enMeta?.title;
+    const enDesc = enMeta?.desc;
+
     html = html
-      .replace(/<title>([\s\S]*?)<\/title>/, (_, t) => `<title>${t.replace(/\b2026\b/g, '2027')}</title>`)
-      .replace(/(<meta property="og:title" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/\b2026\b/g, '2027')}${c}`)
-      .replace(/(<meta name="twitter:title" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/\b2026\b/g, '2027')}${c}`)
+      .replace(/<title>([\s\S]*?)<\/title>/, (_, t) => `<title>${t.replace(/\b2026\b/g, '2027').replace(/\bfor Student\b/g, 'for Students').replace(/\bfor Startup\b/g, 'for Startups')}</title>`)
+      .replace(/(<meta property="og:title" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/\b2026\b/g, '2027').replace(/\bfor Student\b/g, 'for Students').replace(/\bfor Startup\b/g, 'for Startups')}${c}`)
+      .replace(/(<meta name="twitter:title" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/\b2026\b/g, '2027').replace(/\bfor Student\b/g, 'for Students').replace(/\bfor Startup\b/g, 'for Startups')}${c}`)
       .replace(/(<meta name="description" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/and 5 other AIs/g, 'and 12 leading AIs')}${c}`)
       .replace(/(<meta property="og:description" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/and 5 other AIs/g, 'and 12 leading AIs')}${c}`)
       .replace(/(<meta name="twitter:description" content=")([^"]*)(")/g, (_, a, b, c) => `${a}${b.replace(/and 5 other AIs/g, 'and 12 leading AIs')}${c}`);
 
+    if (enTitle && enDesc) {
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escapeHtmlText(enTitle)}</title>`)
+        .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${escapeHtmlAttr(enDesc)}">`)
+        .replace(/<meta property="og:title" content="[^"]*">/, () => `<meta property="og:title" content="${escapeHtmlAttr(enTitle)}">`)
+        .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${escapeHtmlAttr(enDesc)}">`)
+        .replace(/<meta property="og:image:alt" content="[^"]*">/, () => `<meta property="og:image:alt" content="${escapeHtmlAttr(enTitle)}">`)
+        .replace(/<meta name="twitter:title" content="[^"]*">/, () => `<meta name="twitter:title" content="${escapeHtmlAttr(enTitle)}">`)
+        .replace(/<meta name="twitter:description" content="[^"]*">/, () => `<meta name="twitter:description" content="${escapeHtmlAttr(enDesc)}">`);
+    }
+
     html = updateJsonLdScripts(html, data => {
       if (data['@type'] === 'WebPage') {
-        if (typeof data.name === 'string') data.name = data.name.replace(/\b2026\b/g, '2027');
-        if (typeof data.description === 'string') data.description = data.description.replace(/and 5 other AIs/g, 'and 12 leading AIs');
+        if (enTitle && enDesc) {
+          data.name = enTitle;
+          data.description = enDesc;
+        } else {
+          if (typeof data.name === 'string') data.name = data.name.replace(/\b2026\b/g, '2027').replace(/\bfor Student\b/g, 'for Students').replace(/\bfor Startup\b/g, 'for Startups');
+          if (typeof data.description === 'string') data.description = data.description.replace(/and 5 other AIs/g, 'and 12 leading AIs');
+        }
       }
       return data;
     });
 
     // 7d. Inject og:locale & og:image:alt if missing
     const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/);
-    const altText = titleMatch ? titleMatch[1].replace(/"/g, '&quot;') : 'Prompt Router';
+    const altText = enTitle ? escapeHtmlAttr(enTitle) : (titleMatch ? titleMatch[1].replace(/"/g, '&quot;') : 'Prompt Router');
     if (!html.includes('property="og:locale"')) {
       html = html.replace(
         /(<meta property="og:image:height" content="\d+">)/,
@@ -275,7 +331,25 @@ function syncAppOrLibPage(filePath, isLib, lib) {
       );
     }
 
-    // 7e. Inline renderCards() template string: <span>, escHtml(p.title), updateCharCount(), smooth scroll
+    // 7e. Inline renderCats() focus preservation, renderCards() UX, and static #prompt-cards sync
+    if (!html.includes('const shouldRefocus = catsEl.contains(document.activeElement);')) {
+      html = html.replace(
+        /(function renderCats\(\) \{\s*\n\s*if \(!catsEl\) return;\s*\n[\s\S]*?)(catsEl\.innerHTML = '';)/,
+        '$1const shouldRefocus = catsEl.contains(document.activeElement);\n  $2'
+      );
+      html = html.replace(
+        /(catsEl\.appendChild\(btn\);\s*\n\s*\}\);)(\s*\n\})/,
+        '$1\n  if (shouldRefocus) {\n    const activeBtn = catsEl.querySelector(\'button.cat.active\');\n    if (activeBtn) activeBtn.focus();\n  }$2'
+      );
+    }
+
+    if (!html.includes('clearSidebarActive')) {
+      html = html.replace(
+        /(\s*)(selectedCard = p;)/,
+        '$1if (typeof clearSidebarActive === \'function\') clearSidebarActive();$1$2'
+      );
+    }
+
     html = html.replace(
       /card\.innerHTML = `<div class=\\"prompt-card-title\\">\$\{(?:escHtml\()?p\.title(?:\))?\}<\/div><div class=\\"prompt-card-preview\\">\$\{escHtml\(p\.text\)\}<\/div>`;/,
       'card.innerHTML = `<span class=\\"prompt-card-title\\">${escHtml(p.title)}</span><span class=\\"prompt-card-preview\\">${escHtml(p.text)}</span>`;'
@@ -291,11 +365,17 @@ function syncAppOrLibPage(filePath, isLib, lib) {
       "if (typeof updateCharCount === 'function') updateCharCount(); else { const charCounter = document.getElementById('charCount'); if (charCounter) charCounter.textContent = `${p.text.length} characters`; }"
     );
 
-    // Add smooth scrollIntoView before promptEl.focus() if not already present
+    // Add smooth scrollIntoView before promptEl.focus() if not already present, and preventScroll on focus
     if (!html.includes('editorCard.scrollIntoView')) {
       html = html.replace(
         /(\s*)(promptEl\.focus\(\);)/,
         `$1const editorCard = document.getElementById('editorCard');$1if (editorCard && editorCard.scrollIntoView) editorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });$1$2`
+      );
+    }
+    if (!html.includes('promptEl.focus({ preventScroll: true })')) {
+      html = html.replace(
+        /(\s*)promptEl\.focus\(\);/,
+        '$1try { promptEl.focus({ preventScroll: true }); } catch { promptEl.focus(); }'
       );
     }
 
@@ -309,9 +389,25 @@ function syncAppOrLibPage(filePath, isLib, lib) {
       `\nif (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { renderCats(); renderCards(); }); else { renderCats(); renderCards(); }\n`
     );
 
-    // 7f. Guard inline ItemList IIFE with data-server="true" check and window.__PROMPTS__ fallback
-    const promptsVarMatch = html.match(/const\s+([A-Z_]+PROMPTS)\s*=/);
-    const promptsVar = promptsVarMatch ? promptsVarMatch[1] : 'DEV_PROMPTS';
+    // 7f. Sync static #prompt-cards HTML from inline *_PROMPTS array and guard ItemList IIFE
+    const promptsMatch = html.match(/const\s+([A-Z_]+PROMPTS)\s*=\s*(\[\s*\{[\s\S]*?\n\]);/);
+    const promptsVar = promptsMatch ? promptsMatch[1] : 'DEV_PROMPTS';
+    if (promptsMatch) {
+      const promptGroups = new Function('return ' + promptsMatch[2])();
+      const cardLines = [];
+      promptGroups.forEach((group, idx) => {
+        const marginTop = idx === 0 ? '0' : '16px';
+        cardLines.push(`<span class="lbl-heading" style="margin-top: ${marginTop}; display: block;">${escapeHtmlAttr(group.cat)}</span>`);
+        for (const p of group.prompts) {
+          cardLines.push(`<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">${escapeHtmlAttr(p.title)}</span><span class="prompt-card-preview">${escapeHtmlAttr(p.text)}</span></button>`);
+        }
+      });
+      html = html.replace(
+        /<div class="prompt-cards" id="prompt-cards">[\s\S]*?<\/div>(\s*<\/section>)/,
+        (_, closeSection) => `<div class="prompt-cards" id="prompt-cards">\n${cardLines.join('\n')}\n</div>${closeSection}`
+      );
+    }
+
     html = html.replace(
       /\(function\(\)\{(?:if\(document\.querySelector\('script\[type="application\/ld\+json"\]\[data-server="true"\]'\)\)return;)?var n=1,items=\[\][^\n]*?"@type":"ItemList"[^\n]*?document\.head\.appendChild\(s\);\}\)\(\);/,
       `(function(){if(document.querySelector('script[type="application/ld+json"][data-server="true"]'))return;var n=1,items=[],src=(typeof window!=='undefined'&&window.__PROMPTS__)||${promptsVar};src.forEach(function(c){c.prompts.forEach(function(p){items.push({"@type":"ListItem","position":n++,"name":p.title});});});var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":document.title.split('|')[0].split('—')[0].trim(),"numberOfItems":items.length,"itemListElement":items});document.head.appendChild(s);})();`
@@ -385,6 +481,7 @@ function syncBlogOrFaqPage(filePath, fileName) {
 
   // 5. Light theme-color, og:locale, og:image:alt, Organization author, BreadcrumbList JSON-LD
   html = ensureLightThemeColor(html);
+  html = ensureMaterialSymbolIcon(html, 'info');
   html = html.replace(/1,9\.\.144,300\.\.600/g, '1,9..144,300');
 
   if (!html.includes('property="og:locale"')) {

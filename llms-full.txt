@@ -6,20 +6,20 @@ Website: https://prompt-router.pages.dev
 Repository: https://github.com/ilhan-mstf/prompt-router
 
 ## AI Provider Routing URLs
-Use these URL patterns to send pre-filled prompts to AI providers:
+Use these URL patterns to send pre-filled prompts to AI providers (providers without query-param prefill use automatic clipboard copy + tab open):
 
 - **ChatGPT (OpenAI)**: `https://chatgpt.com/?q={encoded_prompt}`
 - **Claude (Anthropic)**: `https://claude.ai/new?q={encoded_prompt}`
-- **Gemini (Google)**: `https://gemini.google.com/app?q={encoded_prompt}`
-- **Microsoft Copilot**: `https://copilot.microsoft.com/?q={encoded_prompt}`
+- **Gemini (Google)**: `https://gemini.google.com/app` *(clipboard-assisted paste)*
+- **Microsoft Copilot**: `https://copilot.microsoft.com/` *(clipboard-assisted paste)*
 - **Perplexity AI**: `https://www.perplexity.ai/search?q={encoded_prompt}`
 - **DeepSeek**: `https://chat.deepseek.com/?q={encoded_prompt}`
-- **Grok (xAI)**: `https://x.com/i/grok?text={encoded_prompt}`
+- **Grok (xAI)**: `https://grok.com/?q={encoded_prompt}`
 - **Mistral Le Chat**: `https://chat.mistral.ai/chat?q={encoded_prompt}`
-- **Qwen (Alibaba)**: `https://chat.qwen.ai/?q={encoded_prompt}`
-- **Kimi (Moonshot)**: `https://www.kimi.com/en?q={encoded_prompt}`
-- **Z.ai (Zhipu)**: `https://z.ai/chat?q={encoded_prompt}`
-- **Meta AI**: `https://www.meta.ai/?q={encoded_prompt}`
+- **Qwen (Alibaba)**: `https://chat.qwen.ai/` *(clipboard-assisted paste)*
+- **Kimi (Moonshot)**: `https://www.kimi.com/en` *(clipboard-assisted paste)*
+- **Z.ai (Zhipu)**: `https://z.ai/chat` *(clipboard-assisted paste)*
+- **Meta AI**: `https://www.meta.ai/?prompt={encoded_prompt}`
 
 ## Multi-Language Subdirectories
 Prompt Router supports server-side edge rendering (SSR) for 7 languages across the homepage and all 13 prompt libraries:
@@ -940,7 +940,9 @@ URL: https://prompt-router.pages.dev/job
 #### Category: Resume
 ##### Rewrite resume bullet points
 ```
-Rewrite these resume bullet points to be stronger, more impactful, and results-oriented. Use active verbs and quantify outcomes where possible:
+Rewrite these resume bullet points to be stronger, more impactful, and results-oriented. Use active verbs, align phrasing with ATS keywords, and avoid clichés (e.g. 'synergized', 'results-driven').
+
+Strict rule: Never invent metrics, tools, or achievements — use [X%] placeholders where data is missing.
 
 [paste your bullet points here]
 
@@ -950,7 +952,9 @@ Industry: [industry]
 
 ##### Tailor resume to job description
 ```
-Here is my current resume and a job description I want to apply for. Identify the gaps, suggest which skills and keywords to add or emphasize, and rewrite the most relevant sections to match the role.
+Here is my current resume and a job description I want to apply for. Identify the gaps, align relevant experience with ATS keywords from the job description without keyword-stuffing or clichés, and rewrite the most relevant sections to match the role.
+
+Strict rule: Never invent metrics, tools, or achievements — use [X%] placeholders where data is missing.
 
 My resume:
 [paste resume here]
@@ -969,7 +973,9 @@ Role I'm targeting: [job title and industry]
 
 ##### Quantify achievements
 ```
-Help me quantify and strengthen these resume achievements. If I haven't provided numbers, suggest what metrics I could research or estimate to make each bullet more impactful:
+Help me quantify and strengthen these resume achievements. Avoid generic buzzwords or clichés.
+
+Strict rule: Never invent metrics, tools, or achievements — use [X%] placeholders where data is missing, and suggest what metrics I could look up to fill them in.
 
 [paste achievements here]
 
@@ -1025,6 +1031,7 @@ Hiring manager name (if known): [name or 'Hiring Manager']
 ```
 Help me prepare STAR-format answers for behavioral interview questions for this role. For each question, prompt me with a structure: Situation, Task, Action, Result.
 
+Mode: [Outline mode / Interactive mock mode — wait for my answers one question at a time if I ask for mock mode, then give concise feedback]
 Role I'm interviewing for: [job title]
 Industry: [industry]
 My background: [brief summary]
@@ -1058,10 +1065,10 @@ What I already know about the company: [brief notes]
 
 ##### Salary negotiation script
 ```
-Write a salary negotiation script I can use after receiving a job offer. It should be confident but collaborative, justify my ask with market data and my experience, and keep the conversation positive.
+Write a total compensation negotiation script I can use after receiving a job offer. It should be confident but collaborative, justify my ask with market data and my experience, and cover total compensation levers (base salary, performance bonus, equity/RSUs, sign-on bonus, PTO, and remote/hybrid flexibility).
 
-Offer received: [salary amount]
-My target salary: [target amount]
+Offer received: [base salary, bonus, equity/RSUs, sign-on, benefits]
+My target total compensation: [target base + total comp]
 My experience: [years and key qualifications]
 Role: [job title]
 Location / remote: [location]
@@ -1091,7 +1098,7 @@ What I'm looking for: [roles, opportunities, or collaborations]
 
 ##### Connection request message
 ```
-Write a short, personalized LinkedIn connection request message (under 300 characters). It should be warm, specific about why I'm reaching out, and not immediately ask for anything.
+Write a short, personalized LinkedIn connection request message (200 characters max for free accounts, 300 for Premium). It should be warm, specific about why I'm reaching out, and not immediately ask for anything.
 
 Who I'm reaching out to: [their name and title]
 Why I want to connect: [shared interest, mutual connection, admire their work, etc.]
@@ -1496,7 +1503,7 @@ Write:
 Help me set OKRs (Objectives and Key Results) for my startup.
 
 Company stage: [e.g. seed, Series A]
-Time period: [Q1 2026 or annual]
+Time period: [Q1 2027 or annual]
 Top company priorities: [list 2-3 strategic priorities]
 Current metrics baseline: [key numbers if available]
 
@@ -1860,7 +1867,7 @@ The script should print a summary of violations, not just raise on the first err
 ```
 Write an executive summary based on the following data findings.
 
-Context: [e.g. Q1 2026 performance review for a SaaS product]
+Context: [e.g. Q1 2027 performance review for a SaaS product]
 Key metrics:
 - [metric 1]: [value and change vs prior period]
 - [metric 2]: [value and change]
@@ -1875,7 +1882,7 @@ Write a 150-200 word executive summary. Lead with the most important insight, be
 Write a concise weekly metrics report for the following numbers.
 
 Team / product: [e.g. Growth team, mobile app]
-Week: [e.g. week of March 17, 2026]
+Week: [e.g. week of March 15, 2027]
 Metrics this week:
 - [metric]: [value] vs [last week value]
 - [metric]: [value] vs [last week value]
@@ -1930,7 +1937,7 @@ Evaluate: visual hierarchy, spacing, typography, color usage, and consistency. B
 
 ##### Accessibility audit checklist
 ```
-Audit this UI for accessibility issues based on WCAG 2.1 AA:
+Audit this UI for accessibility issues based on WCAG 2.2 AA:
 
 [describe the UI or list its components]
 
@@ -2271,12 +2278,16 @@ Is it too broad, too narrow, or well-scoped? Suggest three refined versions and 
 Summarize the key themes and debates in the literature on [topic].
 
 Context: I'm writing a [type of paper] for [course/level].
+Sources / notes (if provided):
+[paste abstracts or source summaries]
 
 Cover:
 - Major schools of thought or theoretical frameworks
 - Key agreements and disagreements in the field
 - Gaps in the existing research
 - Suggested search terms for finding more sources
+
+Never invent citations, DOIs, or quotes — work strictly from the sources provided or clearly mark gaps to verify.
 ```
 
 ##### Find gaps in research
@@ -2716,11 +2727,17 @@ URL: https://prompt-router.pages.dev/legal
 #### Category: Contracts
 ##### Review contract for red flags
 ```
-Review this contract and identify any red flags, unusual clauses, or terms that are heavily one-sided. Flag anything that could create significant risk or liability:
+Review this contract and identify any red flags, unusual clauses, or terms that are heavily one-sided. Flag anything that could create significant risk or liability.
 
+Party I represent: [e.g. Vendor / Client / Employee]
+Governing Jurisdiction: [State / Country]
+
+Contract text:
 [paste contract text here]
 
 For each issue found, explain the risk and suggest how it could be improved.
+
+For educational preparation only — not legal advice.
 ```
 
 ##### Summarize contract key terms
@@ -2877,7 +2894,7 @@ What clauses should be in the contract? What do we need to verify? What common m
 ```
 
 #### Category: Business
-##### Terms of service outline
+##### Website Terms of Service template
 ```
 Draft an outline for terms of service for:
 
@@ -2983,7 +3000,7 @@ Write a 3-step LinkedIn outreach sequence for a cold prospect.
 Prospect profile: [role, company, industry]
 Our offer: [product/service and key benefit]
 
-Step 1: Connection request note (under 300 characters)
+Step 1: Connection request note (under 200 characters for free accounts, 300 for Premium)
 Step 2: First message after connecting (value-focused, no pitch, under 100 words)
 Step 3: Follow-up message if no reply after 5 days (gentle nudge, under 80 words)
 
@@ -3162,7 +3179,7 @@ Use round numbers and flag assumptions clearly so the prospect can adjust them.
 ```
 Summarize a customer case study to share with a prospect.
 
-Customer: [company name or 'a [industry] company']
+Customer: [company name, or anonymous label like 'a mid-market SaaS company']
 Their problem before us: [describe]
 How they used our product: [describe]
 Results achieved: [metrics if available]
@@ -3397,7 +3414,7 @@ Identify:
 ```
 Write a sales forecast narrative for a leadership or board update.
 
-Forecast period: [e.g. Q2 2026]
+Forecast period: [e.g. Q2 2027]
 Quota: [total target]
 Current pipeline: [total value]
 Committed forecast: [what I'm confident will close]
@@ -3425,7 +3442,7 @@ URL: https://prompt-router.pages.dev/stocks
 Conduct a deep-dive analysis of this company's latest 10-K or 10-Q filing.
 
 Company: [Ticker / Company Name]
-Filing Period: [e.g. FY 2026 10-K or Q1 2027 10-Q]
+Filing Period: [e.g. FY 2027 10-K or Q1 2027 10-Q]
 Key financial metrics: [Revenue, Gross Margin, Net Income, Free Cash Flow if known]
 
 Analyze and summarize:
@@ -3434,6 +3451,8 @@ Analyze and summarize:
 3. Balance Sheet Quality: Cash vs. total debt, debt maturity profile, and net working capital trends
 4. Cash Flow Realism: Free Cash Flow vs. Net Income (flag high SBC or working capital distortions)
 5. Risk Factors: Top 3 operational or regulatory risks disclosed in Item 1A
+
+Use only provided figures or verified filing dates; clearly flag missing metrics rather than inventing numbers.
 
 Conclude with 3 critical questions management needs to answer on the next call.
 ```
@@ -3474,6 +3493,8 @@ Evaluate:
 3. M&A Discipline: Have past acquisitions created shareholder value or resulted in goodwill impairments?
 4. Shareholder Returns: Are buybacks executed opportunistically below intrinsic value, or merely offsetting dilution from stock-based compensation?
 5. Final Score: Grade capital allocation (A to F) with key supporting evidence.
+
+Use only provided figures or verified filing dates; clearly flag missing metrics rather than inventing numbers.
 ```
 
 ##### Working capital & cash conversion
@@ -3504,6 +3525,9 @@ Company: [Company Name / Ticker]
 Current Stock Price: $[Price]
 Current Revenue: $[Revenue]
 Trailing Free Cash Flow: $[FCF]
+Cash & Equivalents: $[Cash]
+Total Debt: $[Debt]
+Diluted Shares Outstanding: [Shares]
 Industry: [Industry]
 
 Draft a 3-scenario assumption matrix (Bear / Base / Bull):
@@ -3534,6 +3558,8 @@ Deliver:
 2. Premium / Discount Justification: Is the target trading at a premium or discount? Is it justified by growth, margins, or ROIC?
 3. Normalized Multiple: What multiple should this business trade at under steady-state conditions?
 4. Target Price Range: Implied share price based on peer median multiples.
+
+Use only provided figures or verified filing dates; clearly flag missing metrics rather than inventing numbers.
 ```
 
 ##### Reverse DCF expectations investing
@@ -3541,10 +3567,11 @@ Deliver:
 Perform a reverse DCF to uncover what growth and profitability assumptions are currently priced into this stock.
 
 Company: [Ticker]
-Current Market Cap / Enterprise Value: $[Value]
+Valuation Basis (keep consistent): [Enterprise Value + Unlevered FCF, OR Market Cap + Levered FCF]
+Current Enterprise Value / Market Cap: $[Value]
 Current Share Price: $[Price]
-Current Free Cash Flow: $[FCF]
-Assumed Discount Rate (WACC): [e.g. 9% or 10%]
+Current Free Cash Flow (Unlevered or Levered to match above): $[FCF]
+Assumed Discount Rate (WACC for EV / Cost of Equity for Market Cap): [e.g. 9% or 10%]
 Terminal Growth Rate: [e.g. 2.5%]
 
 Determine:
@@ -3559,16 +3586,17 @@ Determine:
 Assess the safety, growth runway, and sustainability of this company's dividend payout.
 
 Company: [Company / Ticker]
+Sector / Structure: [Standard Corporate / REIT / Bank / Utility]
 Current Dividend Yield: [%]
 Annual Payout per Share: $[Amount]
-Free Cash Flow per Share: $[Amount]
+Free Cash Flow per Share (or AFFO for REITs): $[Amount]
 EPS: $[Amount]
-Net Debt / EBITDA: [Ratio]
+Net Debt / EBITDA (or CET1 ratio for banks): [Ratio]
 
 Evaluate:
-1. FCF Payout Ratio: Dividends paid as a % of FCF (is it below 60-70% comfort threshold?)
+1. Cash Payout Ratio: Dividends paid as a % of FCF (or AFFO payout for REITs, CET1/payout buffer for banks — flag if above sector comfort threshold)
 2. Accounting EPS vs. Cash Payout: Are dividends covered by true cash generation or debt?
-3. Balance Sheet Leverage: Will debt maturities or refinancing threaten the dividend in a downturn?
+3. Balance Sheet Leverage: Will debt maturities, refinancing, or regulatory capital rules threaten the dividend in a downturn?
 4. Dividend Growth History: 3, 5, and 10-year dividend growth CAGR
 5. Stress Test: If revenue drops 15% and margins contract 300 bps, can management maintain the dividend?
 
@@ -3581,7 +3609,7 @@ Rating: Safe / Vulnerable / At-Risk of Cut with specific triggers to monitor.
 Analyze this earnings call transcript or summary to extract the signal from the noise.
 
 Company: [Company Name / Ticker]
-Quarter: [e.g. Q4 2026 / Q1 2027]
+Quarter: [e.g. Q1 2027 / Q2 2027]
 Transcript text or key highlights:
 [paste key remarks from CEO/CFO and analyst Q&A]
 
@@ -3657,6 +3685,7 @@ Map out the technical structure, trend alignment, and key price levels for this 
 
 Stock Ticker: [Ticker]
 Current Price: $[Price]
+Chart Data: [paste recent OHLC/price-volume table or attach chart screenshot]
 Weekly Chart Context: [e.g. 52-week high/low, 200-week SMA, macro trend]
 Daily Chart Context: [e.g. 50-day and 200-day SMA, current pattern like cup-and-handle, flag, or breakdown]
 Key indicators: [RSI, MACD, Volume Profile if observed]
@@ -3712,6 +3741,7 @@ Analyze:
 Analyze volume behavior to detect whether institutional 'smart money' is accumulating or distributing shares.
 
 Stock: [Ticker]
+Price / Volume Data: [paste daily/weekly price & volume table or attach chart screenshot]
 Recent Price Action: [e.g. consolidating between $140 and $150 after an earnings gap]
 Volume Characteristics:
 - Up-day volume vs. Down-day volume: [e.g. heavy volume on green days, dry volume on pullbacks]
@@ -3796,6 +3826,8 @@ Compare across 6 dimensions:
 4. R&D & Innovation: R&D spending as a % of revenue and patent/product velocity
 5. Balance Sheet Strength: Net cash position, debt-to-equity, and credit rating
 6. Valuation Multiples: P/E, EV/Sales, EV/EBITDA
+
+Use only provided figures or verified filing dates; clearly flag missing metrics rather than inventing numbers.
 
 Conclude with: Which company possesses the highest quality-to-valuation score, and why?
 ```
@@ -4009,7 +4041,7 @@ Proposed Extra Monthly Payment: $[Amount, e.g. $200/mo or $5,000 lump sum/year]
 Calculate:
 1. Time Saved: How many years and months earlier will the loan be paid in full?
 2. Total Interest Saved: Lifetime interest savings in dollars
-3. Guaranteed Return vs. Opportunity Cost: Compare the guaranteed after-tax return (interest rate %) against expected broad market investing returns (7-8%)
+3. Guaranteed Return vs. Opportunity Cost: Compare the guaranteed after-tax mortgage/loan rate (accounting for any tax deductibility) against the after-tax expected broad market investing return
 4. Hybrid Strategy: A balanced approach dividing extra cash between principal reduction and retirement investing.
 ```
 
@@ -4107,23 +4139,26 @@ Provide:
 ```
 Help me prioritize where to deploy each dollar across retirement and tax-advantaged accounts.
 
+Country / Tax Jurisdiction: [e.g. US / UK / Canada / Germany]
 Annual Gross Income: $[Amount]
-Employer 401(k) Match: [e.g. 50% match up to 6% of salary]
+Employer 401(k) / Pension Match: [e.g. 50% match up to 6% of salary]
 Account Access:
-- Traditional vs. Roth 401(k) / 403(b): [Yes / No]
-- Roth IRA vs. Traditional IRA: [eligible based on income?]
+- Traditional vs. Roth 401(k) / 403(b) (or local equivalent): [Yes / No]
+- Roth IRA vs. Traditional IRA (or local tax-sheltered account): [eligible based on income?]
 - Health Savings Account (HSA): [High-Deductible Health Plan?]
 - Taxable Brokerage: [available]
 Total Annual Investment Budget: $[Amount]
 
 Build the step-by-step contribution waterfall:
-1. Step 1: Employer 401(k) match (free money)
-2. Step 2: HSA (triple-tax advantage)
-3. Step 3: Roth IRA / Backdoor Roth IRA
-4. Step 4: Max remaining 401(k) limit
+1. Step 1: Employer match (free money)
+2. Step 2: HSA / top tax-sheltered allowance
+3. Step 3: Roth IRA / Backdoor Roth IRA (or local equivalent)
+4. Step 4: Max remaining workplace retirement limit
 5. Step 5: Taxable brokerage account
 
-State clearly how much money to put in each bucket and whether Traditional or Roth makes more sense given my current tax bracket.
+State clearly how much money to put in each bucket and whether pre-tax or post-tax (Roth) makes more sense given my current tax bracket.
+
+For educational planning only — not personalized financial or tax advice.
 ```
 
 ##### DCA vs. lump sum deployment strategy
@@ -4139,7 +4174,7 @@ Provide:
 1. Historical Probability Analysis: Lump Sum vs. DCA over 6-12 months (Vanguard / academic research findings)
 2. Structured DCA Schedule: Weekly or monthly tranches over 3, 6, or 12 months with exact execution dates
 3. The 'Accelerated Dip-Buying' Rule: How to deploy an extra tranche if the market drops 5% or 10% during the DCA window
-4. Cash Parking in the Interim: Where to hold remaining uninvested tranches to earn 4-5% risk-free yield
+4. Cash Parking in the Interim: Where to hold remaining uninvested tranches to earn [current HYSA APY %] low-risk yield
 5. Decision Commitment Contract: A written set of rules to prevent pausing DCA during market declines.
 ```
 
@@ -4167,6 +4202,7 @@ Deliver:
 ```
 Create an end-of-year tax optimization checklist for my personal finances.
 
+Country / Tax Jurisdiction: [e.g. US / UK / Canada / EU]
 Tax Profile: [Single / Married Filing Jointly]
 Estimated Annual Income: $[Amount]
 Unrealized Losses in Taxable Brokerage: $[Amount]
@@ -4174,11 +4210,13 @@ Unrealized Capital Gains: $[Amount]
 Charitable Intentions: [if any]
 
 Outline key year-end actions:
-1. Tax-Loss Harvesting Strategy: How to harvest unrealized losses to offset capital gains plus up to $3,000 of ordinary income
-2. Wash-Sale Rule Guardrails: Avoid identical replacement assets for 30 days (recommend substitute ETFs)
-3. Account Contribution Deadlines: 401(k) deadline (Dec 31) vs. IRA/HSA deadlines (Tax Day)
+1. Tax-Loss Harvesting Strategy: How to harvest unrealized losses to offset capital gains (and any ordinary income offset rules in my jurisdiction)
+2. Wash-Sale / Bed-and-Breakfast Guardrails: Avoid identical replacement assets during the restricted window (recommend substitute ETFs)
+3. Account Contribution Deadlines: Workplace retirement plan deadline vs. individual retirement/HSA deadlines
 4. Charitable Gifting Tactics: Donating appreciated shares vs. cash to eliminate capital gains tax
 5. Flexible Spending Account (FSA) Check: 'Use-it-or-lose-it' balance cleanup.
+
+For educational planning only — not personalized financial or tax advice.
 ```
 
 ##### Insurance coverage & gap assessment
@@ -4259,16 +4297,19 @@ Deliver:
 ```
 Evaluate the financial viability, time commitment, and tax implications of a side business idea.
 
+Country / Tax Jurisdiction: [e.g. US / UK / Germany]
 Side Hustle Concept: [describe service, freelance skill, or product]
 Estimated Hours Available per Week: [e.g. 10 hours]
 Expected Price / Hourly Rate: $[Price]
 Estimated Startup & Ongoing Costs: $[Software, tools, inventory, marketing]
 
 Analyze:
-1. Effective Hourly Rate: Gross revenue minus direct expenses and self-employment taxes (15.3% FICA) divided by actual hours
+1. Effective Hourly Rate: Gross revenue minus direct expenses and self-employment taxes (e.g. in the US, 15.3% on 92.35% of net self-employment earnings up to the Social Security wage base, plus the half-SE-tax deduction) divided by actual hours
 2. Break-Even Analysis: How many clients, projects, or units to cover monthly software and tools
-3. Tax Structure & Deductions: Sole proprietorship vs. LLC, business expense deductions (home office, equipment)
+3. Tax Structure & Deductions: Sole proprietorship / single-member LLC vs. S-Corp election (or local equivalents), business expense deductions (home office, equipment)
 4. Risk vs. Reward Check: Does this income accelerate financial goals, or is it distracting from high-ROI primary career advancement?
+
+For educational planning only — not personalized financial or tax advice.
 ```
 
 ##### Employee benefits & perk optimization
@@ -4291,10 +4332,11 @@ Provide:
 ```
 Calculate my Financial Independence / Retire Early (FI/RE) number, Coast FI milestone, and timeline.
 
+Country / Tax Jurisdiction: [e.g. US / UK / Canada / EU]
 Current Age: [Age]
 Current Invested Net Worth: $[Amount]
 Annual Household Spending Today: $[Amount]
-Expected Annual Spending in Retirement: $[Amount]
+Expected Annual Spending in Retirement (including taxes & healthcare): $[Amount]
 Annual Savings / Investment Rate: $[Amount/year]
 Assumed Safe Withdrawal Rate (SWR): [typically 3.5% - 4.0%]
 Assumed Real Investment Return (after inflation): [typically 5% - 7%]
@@ -4304,6 +4346,8 @@ Calculate:
 2. Estimated Years to Financial Independence at current savings pace
 3. Coast FI Benchmark: Has current invested portfolio already reached the point where it will grow to the target number by traditional retirement age (60-65) with ZERO additional contributions?
 4. Savings Rate Sensitivity: How saving an extra 5% or 10% accelerates the retirement horizon.
+
+For educational planning only — not personalized financial or tax advice.
 ```
 
 ---

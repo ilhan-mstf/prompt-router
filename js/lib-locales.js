@@ -15,26 +15,26 @@ export const LIB_LOCALES = {
     en: {
       name: 'Dev & Coding',
       title: 'Best AI Prompts for Developers — Prompt Router',
-      desc: 'Curated AI prompts for developers. Debugging, code review, refactoring, testing, architecture, and DevOps. Send to ChatGPT, Claude, Gemini, DeepSeek, and more in one click.',
+      desc: 'Curated AI prompts for developers: debugging, code review, refactoring, testing, and architecture. Send to ChatGPT, Claude, Gemini, or DeepSeek in one click.',
       tagline: 'Best AI Prompts for Developers',
       sub: 'Curated prompts for debugging, code review, refactoring, testing, and architecture.<br>Click any prompt below to load it into the router.'
     },
     es: {
       name: 'Desarrollo y Código',
       title: 'Los Mejores Prompts de IA para Desarrolladores — Prompt Router',
-      desc: 'Prompts de IA seleccionados para programadores: depuración, revisión de código, refactorización, pruebas y arquitectura. Envíalos a ChatGPT, Claude, Gemini y más en un clic.',
+      desc: 'Prompts de IA para programadores: depuración, revisión de código, refactorización, pruebas y arquitectura. Envíalos a ChatGPT, Claude y Gemini en un clic.',
       tagline: 'Mejores Prompts de IA para Desarrolladores',
       sub: 'Prompts seleccionados para depuración, revisión de código, refactorización y arquitectura.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Yazılım ve Kodlama',
       title: 'Yazılımcılar için En İyi Yapay Zeka Promptları — Prompt Router',
-      desc: 'Geliştiriciler için özenle seçilmiş yapay zeka promptları. Hata ayıklama, kod inceleme, refaktör, test ve sistem mimarisi. Tek tıkla ChatGPT, Claude, Gemini ve DeepSeek\'e gönderin.',
+      desc: 'Geliştiriciler için seçilmiş yapay zeka promptları: hata ayıklama, kod inceleme, refaktör, test ve mimari. Tek tıkla ChatGPT, Claude ve Gemini\'ye gönderin.',
       tagline: 'Yazılımcılar için En İyi Yapay Zeka Promptları',
       sub: 'Hata ayıklama, kod inceleme, refaktör, test ve sistem mimarisi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
-      name: 'Dév & Programmation',
+      name: 'Développement & Code',
       title: 'Meilleurs Prompts IA pour Développeurs — Prompt Router',
       desc: 'Prompts IA pour développeurs : débogage, revue de code, refactorisation, tests et architecture. Envoyez vers ChatGPT, Claude, Gemini et DeepSeek en un clic.',
       tagline: 'Meilleurs Prompts IA pour Développeurs',
@@ -43,7 +43,7 @@ export const LIB_LOCALES = {
     de: {
       name: 'Entwicklung & Code',
       title: 'Beste KI-Prompts für Entwickler — Prompt Router',
-      desc: 'Kuratierte KI-Prompts für Entwickler: Debugging, Code-Reviews, Refactoring, Testing und Architektur. Mit einem Klick an ChatGPT, Claude, Gemini und DeepSeek senden.',
+      desc: 'Kuratierte KI-Prompts für Entwickler: Debugging, Code-Reviews, Refactoring, Testing und Architektur. Mit einem Klick an ChatGPT, Claude und Gemini senden.',
       tagline: 'Beste KI-Prompts für Entwickler',
       sub: 'Kuratierte Prompts für Debugging, Code-Reviews, Refactoring und Architektur.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
     },
@@ -57,7 +57,7 @@ export const LIB_LOCALES = {
     pt: {
       name: 'Desenvolvimento e Código',
       title: 'Melhores Prompts de IA para Desenvolvedores — Prompt Router',
-      desc: 'Prompts de IA selecionados para desenvolvedores: depuração, revisão de código, refatoração, testes e arquitetura. Envie para ChatGPT, Claude, Gemini e DeepSeek em um clique.',
+      desc: 'Prompts de IA para desenvolvedores: depuração, revisão de código, refatoração, testes e arquitetura. Envie para ChatGPT, Claude e Gemini em um clique.',
       tagline: 'Melhores Prompts de IA para Desenvolvedores',
       sub: 'Prompts selecionados para depuração, revisão de código, refatoração e arquitetura.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -72,28 +72,28 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Redacción y Contenido',
-      title: 'Los Mejores Prompts de IA para Redacción y Escritura — Prompt Router',
+      title: 'Mejores Prompts de IA para Redacción y Escritura — Prompt Router',
       desc: 'Prompts de IA para redactores: borradores, reescritura, ajuste de tono, storytelling y corrección. Envíalos a ChatGPT, Claude, Gemini en un clic.',
       tagline: 'Mejores Prompts de IA para Redacción y Contenido',
       sub: 'Prompts para redacción, reescritura, tono y corrección de estilo.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Yazarlık ve İçerik',
-      title: 'Yazarlık ve İçerik Üretimi için En İyi Yapay Zeka Promptları — Prompt Router',
-      desc: 'Yazarlar ve içerik üreticileri için seçilmiş promptlar. Taslak oluşturma, metin geliştirme, ton ayarlama ve hikaye anlatımı. Tek tıkla tüm yapay zekalara gönderin.',
+      title: 'Yazarlık ve İçerik için En İyi AI Promptları — Prompt Router',
+      desc: 'Yazarlar ve içerik üreticileri için seçilmiş promptlar: taslak, metin geliştirme, ton ayarı ve hikaye anlatımı. Tek tıkla tüm yapay zekalara gönderin.',
       tagline: 'Yazarlık ve İçerik için En İyi Yapay Zeka Promptları',
       sub: 'Taslak çıkarma, metin geliştirme, ton ayarlama ve düzenleme için promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
       name: 'Rédaction & Contenu',
-      title: 'Meilleurs Prompts IA pour la Rédaction et le Contenu — Prompt Router',
+      title: 'Meilleurs Prompts IA pour la Rédaction — Prompt Router',
       desc: 'Prompts IA pour rédacteurs : brouillons, réécriture, ajustement de ton, storytelling et correction. Comparez sur ChatGPT, Claude, Gemini en un clic.',
       tagline: 'Meilleurs Prompts IA pour la Rédaction',
       sub: 'Prompts pour la rédaction, la réécriture, le ton et le storytelling.<br>Cliquez sur un prompt pour le charger dans le routeur.'
     },
     de: {
       name: 'Schreiben & Content',
-      title: 'Beste KI-Prompts für Texter und Content-Erstellung — Prompt Router',
+      title: 'Beste KI-Prompts für Schreiben & Content — Prompt Router',
       desc: 'Kuratierte Prompts für Texter: Entwürfe, Umschreiben, Tonalität, Storytelling und Lektorat. Mit einem Klick an ChatGPT, Claude, Gemini senden.',
       tagline: 'Beste KI-Prompts für Schreiben & Content',
       sub: 'Kuratierte Prompts für Entwürfe, Umschreiben, Tonalität und Storytelling.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
@@ -108,7 +108,7 @@ export const LIB_LOCALES = {
     pt: {
       name: 'Escrita e Conteúdo',
       title: 'Melhores Prompts de IA para Redação e Escrita — Prompt Router',
-      desc: 'Prompts de IA para escritores e redatores: rascunhos, reescrita, ajuste de tom e contação de histórias. Envie para ChatGPT, Claude, Gemini em um clique.',
+      desc: 'Prompts de IA para escritores e redatores: rascunhos, reescrita, ajuste de tom e storytelling. Envie para ChatGPT, Claude, Gemini em um clique.',
       tagline: 'Melhores Prompts de IA para Escrita e Conteúdo',
       sub: 'Prompts selecionados para rascunhos, reescrita, ajuste de tom e revisão.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -123,14 +123,14 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Marketing y Crecimiento',
-      title: 'Los Mejores Prompts de IA para Marketing y Crecimiento — Prompt Router',
+      title: 'Mejores Prompts de IA para Marketing y Growth — Prompt Router',
       desc: 'Prompts de IA para especialistas en marketing: SEO, textos publicitarios, campañas de email y redes sociales. Envíalos a ChatGPT, Claude, Gemini en un clic.',
       tagline: 'Mejores Prompts de IA para Marketing',
       sub: 'Prompts seleccionados para SEO, copy publicitario, email y redes sociales.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Pazarlama ve Büyüme',
-      title: 'Pazarlama ve Büyüme için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Pazarlama için En İyi Yapay Zeka Promptları — Prompt Router',
       desc: 'Pazarlamacılar için yapay zeka promptları: SEO, reklam metni, e-posta kampanyaları ve sosyal medya stratejisi. Tek tıkla ChatGPT, Claude, Gemini\'ye gönderin.',
       tagline: 'Pazarlama ve Büyüme için En İyi Yapay Zeka Promptları',
       sub: 'SEO, reklam metinleri, e-posta kampanyaları ve sosyal medya için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
@@ -145,21 +145,21 @@ export const LIB_LOCALES = {
     de: {
       name: 'Marketing & Growth',
       title: 'Beste KI-Prompts für Marketing und Growth — Prompt Router',
-      desc: 'Kuratierte Prompts für Marketing: SEO, Werbetexte, E-Mail-Kampagnen und Social-Media-Strategien.',
+      desc: 'Kuratierte KI-Prompts für Marketing: SEO, Werbetexte, E-Mail-Kampagnen und Social Media. Mit einem Klick an ChatGPT & Claude senden.',
       tagline: 'Beste KI-Prompts für Marketing & Growth',
       sub: 'Prompts für SEO, Werbetexte, E-Mail-Marketing und Social Media.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
     },
     it: {
       name: 'Marketing & Crescita',
       title: 'Migliori Prompt AI per Marketing & Growth — Prompt Router',
-      desc: 'Prompt AI per marketer: SEO, annunci pubblicitari, email marketing e strategie di social media.',
+      desc: 'Prompt AI per marketer: SEO, copy pubblicitario, email marketing e social media. Inviali a ChatGPT, Claude e Gemini in un clic.',
       tagline: 'Migliori Prompt AI per Marketing & Crescita',
       sub: 'Prompt per SEO, copywriting pubblicitario, email e social media.<br>Fai clic su un prompt per caricarlo nel router.'
     },
     pt: {
       name: 'Marketing e Crescimento',
       title: 'Melhores Prompts de IA para Marketing e Growth — Prompt Router',
-      desc: 'Prompts de IA para marketing: SEO, anúncios, campanhas de e-mail e estratégias para mídias sociais.',
+      desc: 'Prompts de IA para marketing: SEO, anúncios, campanhas de e-mail e redes sociais. Envie para ChatGPT, Claude e Gemini em um clique.',
       tagline: 'Melhores Prompts de IA para Marketing',
       sub: 'Prompts para SEO, redação de anúncios, e-mails e redes sociais.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -174,43 +174,43 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Búsqueda de Empleo',
-      title: 'Los Mejores Prompts de IA para Búsqueda de Empleo y CV — Prompt Router',
+      title: 'Mejores Prompts de IA para Empleo y CV — Prompt Router',
       desc: 'Prompts de IA para buscar trabajo: optimización de currículum, cartas de presentación y entrevistas.',
       tagline: 'Mejores Prompts de IA para Búsqueda de Empleo',
       sub: 'Prompts para optimizar currículum, cartas de presentación y entrevistas.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'İş Arama ve Kariyer',
-      title: 'İş Arama, CV ve Mülakatlar için En İyi Yapay Zeka Promptları — Prompt Router',
-      desc: 'İş arayanlar için seçilmiş promptlar: CV hazırlama, ön yazı, mülakat simülasyonu ve maaş pazarlığı.',
+      title: 'İş Arama, CV ve Mülakat AI Promptları — Prompt Router',
+      desc: 'İş arayanlar için seçilmiş promptlar: CV hazırlama, ön yazı, mülakat simülasyonu ve maaş pazarlığı. Tek tıkla ChatGPT ve Claude\'a gönderin.',
       tagline: 'İş Arama ve Kariyer için En İyi Yapay Zeka Promptları',
       sub: 'CV iyileştirme, ön yazı, mülakat hazırlığı ve maaş pazarlığı için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
       name: 'Recherche d\'Emploi',
-      title: 'Meilleurs Prompts IA pour la Recherche d\'Emploi & CV — Prompt Router',
+      title: 'Meilleurs Prompts IA pour Emploi & CV — Prompt Router',
       desc: 'Prompts IA pour trouver un emploi : optimisation de CV, lettres de motivation et simulations d\'entretiens.',
       tagline: 'Meilleurs Prompts IA pour l\'Emploi',
       sub: 'Prompts pour l\'optimisation de CV, lettres de motivation et entretiens.<br>Cliquez sur un prompt pour le charger dans le routeur.'
     },
     de: {
       name: 'Jobsuche & Karriere',
-      title: 'Beste KI-Prompts für Jobsuche & Vorstellungsgespräche — Prompt Router',
-      desc: 'Kuratierte Prompts für Bewerber: Lebenslauf-Optimierung, Anschreiben und Interview-Vorbereitung.',
+      title: 'Beste KI-Prompts für Jobsuche & Bewerbung — Prompt Router',
+      desc: 'Kuratierte KI-Prompts für Bewerber: Lebenslauf-Optimierung, Anschreiben und Interview-Training. Mit einem Klick in ChatGPT & Claude öffnen.',
       tagline: 'Beste KI-Prompts für Jobsuche & Karriere',
       sub: 'Prompts für Lebenslauf-Optimierung, Anschreiben und Vorstellungsgespräche.<br>Klicke auf einen Prompt, um ihn in den Router zu laden.'
     },
     it: {
       name: 'Lavoro & Carriera',
       title: 'Migliori Prompt AI per la Ricerca di Lavoro e CV — Prompt Router',
-      desc: 'Prompt AI per cercare lavoro: ottimizzazione curriculum, lettere di presentazione e colloqui.',
+      desc: 'Prompt AI per cercare lavoro: ottimizzazione CV, lettere di presentazione e colloqui. Inviali a ChatGPT, Claude e Gemini in un solo clic.',
       tagline: 'Migliori Prompt AI per Lavoro e Carriera',
       sub: 'Prompt per curriculum, lettere motivazionali e preparazione ai colloqui.<br>Fai clic su un prompt per caricarlo nel router.'
     },
     pt: {
       name: 'Busca de Emprego',
-      title: 'Melhores Prompts de IA para Busca de Emprego e Currículo — Prompt Router',
-      desc: 'Prompts de IA para buscar emprego: otimização de currículo, cartas de apresentação e entrevistas.',
+      title: 'Melhores Prompts de IA para Emprego e Currículo — Prompt Router',
+      desc: 'Prompts de IA para buscar emprego: otimização de currículo, cartas de apresentação e entrevistas. Envie para ChatGPT e Claude em um clique.',
       tagline: 'Melhores Prompts de IA para Carreira',
       sub: 'Prompts para otimização de currículo, cartas de apresentação e entrevistas.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -225,14 +225,14 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Startups y Fundadores',
-      title: 'Los Mejores Prompts de IA para Startups y Emprendedores — Prompt Router',
+      title: 'Mejores Prompts de IA para Startups y Fundadores — Prompt Router',
       desc: 'Prompts de IA para fundadores: pitch decks, análisis de competencia, modelos de negocio y estrategia.',
       tagline: 'Mejores Prompts de IA para Startups',
       sub: 'Prompts para pitch decks, análisis de competencia y validación de negocio.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Girişim ve Kurucular',
-      title: 'Girişimciler ve Kurucular için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Girişimciler ve Kurucular için AI Promptları — Prompt Router',
       desc: 'Girişimciler için yapay zeka promptları: Yatırımcı sunumu (pitch deck), rakip analizi, iş modeli doğrulama ve pazara giriş stratejisi.',
       tagline: 'Girişimciler için En İyi Yapay Zeka Promptları',
       sub: 'Pitch deck hazırlığı, rakip analizi, iş modeli doğrulama ve büyüme stratejisi için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
@@ -260,7 +260,7 @@ export const LIB_LOCALES = {
     },
     pt: {
       name: 'Startups e Fundadores',
-      title: 'Melhores Prompts de IA para Startups e Empreendedores — Prompt Router',
+      title: 'Melhores Prompts IA para Startups e Fundadores — Prompt Router',
       desc: 'Prompts de IA para fundadores: pitch decks, análise competitiva, validação de modelos de negócio e GTM.',
       tagline: 'Melhores Prompts de IA para Startups',
       sub: 'Prompts para pitch decks, análise competitiva e modelos de negócio.<br>Clique em qualquer prompt para carregá-lo no router.'
@@ -283,7 +283,7 @@ export const LIB_LOCALES = {
     },
     tr: {
       name: 'Veri Analizi',
-      title: 'Veri Analizi ve Veri Bilimi için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Veri Analizi ve Bilimi için AI Promptları — Prompt Router',
       desc: 'Veri analistleri için seçilmiş promptlar: Karmaşık SQL sorguları, Python Pandas analizi, veri görselleştirme ve istatistiksel modelleme.',
       tagline: 'Veri Analizi ve Bilimi için En İyi Yapay Zeka Promptları',
       sub: 'SQL sorguları, Pandas analizi, veri görselleştirme ve istatistik için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
@@ -334,7 +334,7 @@ export const LIB_LOCALES = {
     },
     tr: {
       name: 'Tasarım ve UX',
-      title: 'Tasarımcılar ve UX için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Tasarım ve UX için En İyi AI Promptları — Prompt Router',
       desc: 'UX/UI tasarımcıları için seçilmiş promptlar: Kullanıcı araştırması, kullanıcı personaları, arayüz eleştirisi ve erişilebilirlik.',
       tagline: 'Tasarımcılar ve UX için En İyi Yapay Zeka Promptları',
       sub: 'UX araştırması, kullanıcı personaları, arayüz incelemesi ve erişilebilirlik için promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
@@ -356,7 +356,7 @@ export const LIB_LOCALES = {
     it: {
       name: 'Design & UX',
       title: 'Migliori Prompt AI per Designer e UX — Prompt Router',
-      desc: 'Prompt AI per designer UX/UI: ricerca utenti, personas, critiche di interfaccia e accessibilità.',
+      desc: 'Prompt AI per designer UX/UI: ricerca utenti, personas, critiche di interfaccia e accessibilità. Inviali a ChatGPT e Claude in un solo clic.',
       tagline: 'Migliori Prompt AI per Design e UX',
       sub: 'Prompt per ricerca UX, personas e design system.<br>Fai clic su un prompt per caricarlo nel router.'
     },
@@ -385,7 +385,7 @@ export const LIB_LOCALES = {
     },
     tr: {
       name: 'Öğrenci ve Ders',
-      title: 'Öğrenciler ve Ders Çalışma için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Öğrenciler için En İyi Yapay Zeka Promptları — Prompt Router',
       desc: 'Öğrenciler için seçilmiş promptlar: Aktif hatırlama (active recall), sınav hazırlığı, karmaşık konuları basitleştirme ve ders programları.',
       tagline: 'Öğrenciler ve Çalışma için En İyi Yapay Zeka Promptları',
       sub: 'Sınav hazırlığı, karmaşık kavramları açıklama ve özet çıkarma için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
@@ -414,7 +414,7 @@ export const LIB_LOCALES = {
     pt: {
       name: 'Estudantes e Estudos',
       title: 'Melhores Prompts de IA para Estudantes — Prompt Router',
-      desc: 'Prompts de IA para estudantes: repetição espaçada, preparação para exames, explicações e resumos.',
+      desc: 'Prompts de IA para estudantes: repetição espaçada, preparação para exames, explicações e resumos. Envie para ChatGPT e Gemini em um clique.',
       tagline: 'Melhores Prompts de IA para Estudantes',
       sub: 'Prompts para preparação de exames, resumos e explicações passo a passo.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -429,21 +429,21 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Productividad',
-      title: 'Los Mejores Prompts de IA para Productividad Personal — Prompt Router',
+      title: 'Mejores Prompts de IA para Productividad — Prompt Router',
       desc: 'Prompts de IA para productividad: bloqueo de tiempo, priorización diaria, resúmenes de reuniones y foco.',
       tagline: 'Mejores Prompts de IA para Productividad',
       sub: 'Prompts para gestión del tiempo, priorización y toma de decisiones.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Verimlilik',
-      title: 'Kişisel Verimlilik ve Zaman Yönetimi için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Verimlilik ve Zaman Yönetimi AI Promptları — Prompt Router',
       desc: 'Verimlilik için seçilmiş promptlar: Zaman bloklama, günlük önceliklendirme, toplantı özetleri ve karar alma matrisleri.',
       tagline: 'Kişisel Verimlilik için En İyi Yapay Zeka Promptları',
       sub: 'Zaman bloklama, günlük öncelikler, toplantı özetleri ve karar verme için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
       name: 'Productivité',
-      title: 'Meilleurs Prompts IA pour la Productivité Personnelle — Prompt Router',
+      title: 'Meilleurs Prompts IA pour la Productivité — Prompt Router',
       desc: 'Prompts IA pour la productivité : gestion du temps, priorisation quotidienne, synthèses de réunions et organisation.',
       tagline: 'Meilleurs Prompts IA pour la Productivité',
       sub: 'Prompts pour la gestion du temps, les réunions et la prise de décision.<br>Cliquez sur un prompt pour le charger dans le routeur.'
@@ -465,7 +465,7 @@ export const LIB_LOCALES = {
     pt: {
       name: 'Produtividade',
       title: 'Melhores Prompts de IA para Produtividade Pessoal — Prompt Router',
-      desc: 'Prompts de IA para produtividade: blocos de tempo, priorização diária, resumos de reuniões e foco.',
+      desc: 'Prompts de IA para produtividade: blocos de tempo, priorização diária, resumos de reuniões e foco. Envie para ChatGPT e Claude em um clique.',
       tagline: 'Melhores Prompts de IA para Produtividade',
       sub: 'Prompts para gestão de tempo, priorização diária e tomadas de decisão.<br>Clique em qualquer prompt para carregá-lo no router.'
     }
@@ -480,21 +480,21 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Legal y Contratos',
-      title: 'Los Mejores Prompts de IA para Asuntos Legales y Contratos — Prompt Router',
+      title: 'Mejores Prompts de IA Legal y Contratos — Prompt Router',
       desc: 'Prompts de IA para el ámbito legal: análisis de contratos, simplificación de cláusulas, NDAs y cumplimiento.',
       tagline: 'Mejores Prompts de IA para Temas Legales',
       sub: 'Prompts para análisis de contratos, simplificación de cláusulas y NDAs.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Hukuk ve Sözleşmeler',
-      title: 'Hukuk ve Sözleşmeler için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Hukuk ve Sözleşmeler için AI Promptları — Prompt Router',
       desc: 'Hukuki belgeler ve sözleşmeler için seçilmiş promptlar: Sözleşme analizi ve özeti, karmaşık maddeleri sadeleştirme, NDA ve mevzuat uyumu.',
       tagline: 'Hukuk ve Sözleşmeler için En İyi Yapay Zeka Promptları',
       sub: 'Sözleşme özeti, madde sadeleştirme, gizlilik anlaşmaları (NDA) ve mevzuat uyumu için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
       name: 'Juridique & Contrats',
-      title: 'Meilleurs Prompts IA pour le Juridique et les Contrats — Prompt Router',
+      title: 'Meilleurs Prompts IA Juridique & Contrats — Prompt Router',
       desc: 'Prompts IA pour le domaine juridique : analyse de contrats, simplification de clauses, accords de confidentialité et conformité.',
       tagline: 'Meilleurs Prompts IA pour le Juridique',
       sub: 'Prompts pour l\'analyse de contrats, clauses juridiques et accords NDA.<br>Cliquez sur un prompt pour le charger dans le routeur.'
@@ -531,21 +531,21 @@ export const LIB_LOCALES = {
     },
     es: {
       name: 'Ventas y Negocios',
-      title: 'Los Mejores Prompts de IA para Ventas y Negociación — Prompt Router',
+      title: 'Mejores Prompts de IA para Ventas y Negocios — Prompt Router',
       desc: 'Prompts de IA para equipos de ventas: prospección en frío, manejo de objeciones y propuestas comerciales.',
       tagline: 'Mejores Prompts de IA para Ventas',
       sub: 'Prompts para prospección, manejo de objeciones y propuestas comerciales.<br>Haz clic en cualquier prompt para cargarlo en el router.'
     },
     tr: {
       name: 'Satış ve Anlaşmalar',
-      title: 'Satış ve Müşteri İletişimi için En İyi Yapay Zeka Promptları — Prompt Router',
+      title: 'Satış ve Müşteri İletişimi AI Promptları — Prompt Router',
       desc: 'Satış profesyonelleri için seçilmiş promptlar: Soğuk e-posta (cold outreach), itiraz karşılama, keşif aramaları ve teklif hazırlama.',
       tagline: 'Satış ve Müşteri İlişkileri için En İyi Yapay Zeka Promptları',
       sub: 'Soğuk e-posta, itiraz karşılama, keşif görüşmeleri ve satış teklifleri için seçilmiş promptlar.<br>Aşağıdaki herhangi bir prompta tıklayarak router\'a yükleyin.'
     },
     fr: {
       name: 'Vente & Négociation',
-      title: 'Meilleurs Prompts IA pour la Vente et les Négociations — Prompt Router',
+      title: 'Meilleurs Prompts IA Vente & Négociation — Prompt Router',
       desc: 'Prompts IA pour les commerciaux : prospection à froid, traitement des objections et propositions commerciales.',
       tagline: 'Meilleurs Prompts IA pour la Vente',
       sub: 'Prompts pour la prospection, le traitement des objections et les offres commerciales.<br>Cliquez sur un prompt pour le charger dans le routeur.'
@@ -559,7 +559,7 @@ export const LIB_LOCALES = {
     },
     it: {
       name: 'Vendite & Trattative',
-      title: 'Migliori Prompt AI per Vendite e Trattative Commerciali — Prompt Router',
+      title: 'Migliori Prompt AI per Vendite e Trattative — Prompt Router',
       desc: 'Prompt AI per team di vendita: prospezione a freddo, gestione delle obiezioni e stesura di proposte commerciali.',
       tagline: 'Migliori Prompt AI per le Vendite',
       sub: 'Prompt per prospezione commerciale, gestione obiezioni e proposte d\'acquisto.<br>Fai clic su un prompt per caricarlo nel router.'
@@ -686,15 +686,15 @@ export const LIB_LOCALES = {
         },
         {
           q: 'Welche KI ist für Aktien besser: ChatGPT, Claude oder Perplexity?',
-          a: 'Nutzen Sie Live-Search-KIs wie Perplexity oder Gemini für aktuelle Zahlen und Quartalsberichte und vergleichen Sie die Analyse direkt mit Claude, ChatGPT oder DeepSeek.'
+          a: 'Nutze Live-Search-KIs wie Perplexity oder Gemini für aktuelle Zahlen und Quartalsberichte und vergleiche die Analyse direkt mit Claude, ChatGPT oder DeepSeek.'
         },
         {
           q: 'Kann ich denselben Aktienanalyse-Prompt gleichzeitig an mehrere KIs senden?',
-          a: 'Ja. Prompt Router ist zu 100 % kostenlos, funktioniert ohne Login und öffnet Ihren Prompt vorausgefüllt in 12 führenden KI-Modellen – darunter ChatGPT, Claude, Perplexity, Gemini, DeepSeek und Grok.'
+          a: 'Ja. Prompt Router ist zu 100 % kostenlos, funktioniert ohne Login und öffnet deinen Prompt vorausgefüllt in 12 führenden KI-Modellen – darunter ChatGPT, Claude, Perplexity, Gemini, DeepSeek und Grok.'
         },
         {
           q: 'Ist Prompt Router kostenlos und werden meine Depotdaten gespeichert?',
-          a: 'Ja, Prompt Router ist komplett kostenlos und funktioniert ohne Login. Alle Prompts bleiben lokal in Ihrem Browser und werden nicht auf unseren Servern gespeichert.'
+          a: 'Ja, Prompt Router ist komplett kostenlos und funktioniert ohne Login. Alle Prompts bleiben lokal in deinem Browser und werden nicht auf unseren Servern gespeichert.'
         }
       ]
     },
@@ -863,11 +863,11 @@ export const LIB_LOCALES = {
         },
         {
           q: 'Wie nutze ich ChatGPT oder Claude für Schuldenabbau und Sparziele?',
-          a: 'Wählen Sie eine Vorlage für Schneeball- vs. Lawinenmethode oder Sparziele, tragen Sie Restschulden, Zinssätze und monatliche Sparrate ein und senden Sie den Prompt mit einem Klick an ChatGPT, Claude oder Perplexity.'
+          a: 'Wähle eine Vorlage für Schneeball- vs. Lawinenmethode oder Sparziele, trage Restschulden, Zinssätze und monatliche Sparrate ein und sende den Prompt mit einem Klick an ChatGPT, Claude oder Perplexity.'
         },
         {
           q: 'Ist die Nutzung von Prompt Router für persönliche Finanzdaten sicher?',
-          a: 'Ja. Prompt Router speichert keine Eingaben auf eigenen Servern, sondern arbeitet lokal im Browser. Geben Sie aus Datenschutzgründen dennoch nur gerundete Beträge und keine Kontonummern ein.'
+          a: 'Ja. Prompt Router speichert keine Eingaben auf eigenen Servern, sondern arbeitet lokal im Browser. Gib aus Datenschutzgründen dennoch nur gerundete Beträge und keine Kontonummern ein.'
         },
         {
           q: 'Ist Prompt Router kostenlos und ohne Registrierung nutzbar?',
@@ -930,13 +930,13 @@ export const LIB_LOCALES = {
 
 export const APP_LOCALES = {
   es: {
-    title: 'Prompt Router \u2014 Escribe un Prompt y \u00c1brelo en ChatGPT, Claude, Gemini y m\u00e1s',
-    desc: 'Prompt Router te permite escribir un prompt y abrirlo al instante en ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai y Meta AI. Compara respuestas de IA en segundos \u2014 gratis, sin registro.',
-    metaDesc: 'Prompt Router te permite escribir un prompt y abrirlo al instante en ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai y Meta AI. Compara respuestas de IA en segundos \u2014 gratis, sin registro.',
+    title: 'Prompt Router \u2014 Env\u00eda un Prompt a ChatGPT, Claude y Gemini',
+    desc: 'Escribe un prompt y \u00e1brelo en ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok y Meta AI. Compara respuestas de IA al instante \u2014 gratis y sin registro.',
+    metaDesc: 'Escribe un prompt y \u00e1brelo en ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok y Meta AI. Compara respuestas de IA al instante \u2014 gratis y sin registro.',
     ogLocale: 'es_ES',
     ogImageAlt: 'Prompt Router \u2014 un prompt, toda la IA',
     taglineHTML: 'Escribe una vez, <em>env\u00eda a todas partes</em>',
-    heroSub: 'Compara respuestas de ChatGPT, Claude, Gemini<br>y muchas m\u00e1s en un solo clic.',
+    heroSub: 'Compara respuestas de ChatGPT, Claude, Gemini y muchas m\u00e1s en un solo clic.',
     quickPrompts: 'Prompts r\u00e1pidos',
     lblQuickPrompts: 'Prompts r\u00e1pidos',
     savedPrompts: 'Guardados',
@@ -958,7 +958,7 @@ export const APP_LOCALES = {
     lblRelated: 'Explorar m\u00e1s bibliotecas de prompts',
     lblAll: 'Todos',
     promptLibraries: 'Bibliotecas de prompts',
-    footerDescIntro: 'es una herramienta gratuita para ingenieros de prompt, desarrolladores y usuarios avanzados de IA. Escribe tu prompt una vez y env\u00edalo instant\u00e1neamente a',
+    footerDescIntro: 'es una herramienta gratuita para ingenieros de prompts, desarrolladores y usuarios avanzados de IA. Escribe tu prompt una vez y env\u00edalo instant\u00e1neamente a',
     footerDescOutro: 'Sin cuenta. Sin datos almacenados.',
     topbarLibraries: 'Bibliotecas',
     charSingular: 'car\u00e1cter',
@@ -966,7 +966,8 @@ export const APP_LOCALES = {
     noMatches: 'No hay prompts que coincidan.',
     toastHistoryCleared: 'Historial borrado',
     toastEscAgain: 'Pulsa Esc otra vez para borrar el prompt',
-    toastLargePrompt: 'Prompt largo ({count} caracteres). Copiado al portapapeles.',
+    toastLargePrompt: 'Prompt largo ({count} caracteres). Copiado \u2014 p\u00e9galo en {name}.',
+    toastCopiedOpen: '\u00a1Copiado! P\u00e9galo en {name}',
     conjAnd: 'y',
     dismissTemplate: 'Quitar plantilla',
     openInProvider: 'Abrir prompt en {name}',
@@ -976,15 +977,28 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'Preguntas frecuentes',
     homeBreadcrumb: 'Inicio',
+    footerDisclaimer: 'Enrutador multi-LLM gratuito y de acceso abierto. Sin afiliaci\u00f3n con OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu ni Meta.',
+    footerMade: 'Hecho con \u2764\ufe0f en M\u00fanich',
+    skipToContent: 'Ir al contenido principal',
+    titleCopy: 'Copiar al portapapeles (\u2318 C)',
+    titleSave: 'Guardar prompt (\u2318 S)',
+    titleClear: 'Borrar prompt (Esc)',
+    titleCollapseSidebar: 'Contraer barra lateral (\u2318 B)',
+    titleToggleSidebar: 'Mostrar/ocultar barra lateral (\u2318 B)',
+    titleNewPrompt: 'Nuevo prompt (Esc)',
+    ariaPromptText: 'Texto del prompt',
+    ariaLangSelector: 'Selector de idioma',
+    untitledPrompt: 'Prompt sin t\u00edtulo',
+    savedPromptFallback: 'Prompt guardado',
   },
   it: {
-    title: 'Prompt Router \u2014 Scrivi un Prompt e Aprilo su ChatGPT, Claude, Gemini e altri',
-    desc: 'Prompt Router ti permette di scrivere un prompt e aprirlo istantaneamente su ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai e Meta AI. Confronta le risposte AI in secondi \u2014 gratis, senza registrazione.',
-    metaDesc: 'Prompt Router ti permette di scrivere un prompt e aprirlo istantaneamente su ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai e Meta AI. Confronta le risposte AI in secondi \u2014 gratis, senza registrazione.',
+    title: 'Prompt Router \u2014 Invia un Prompt a ChatGPT, Claude e Gemini',
+    desc: 'Scrivi un prompt e aprilo su ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok e Meta AI. Confronta le risposte AI in pochi secondi \u2014 gratis, senza login.',
+    metaDesc: 'Scrivi un prompt e aprilo su ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok e Meta AI. Confronta le risposte AI in pochi secondi \u2014 gratis, senza login.',
     ogLocale: 'it_IT',
     ogImageAlt: 'Prompt Router \u2014 un prompt, ogni AI',
     taglineHTML: 'Scrivi una volta, <em>invia ovunque</em>',
-    heroSub: 'Confronta le risposte di ChatGPT, Claude, Gemini<br>e molti altri in un solo clic.',
+    heroSub: 'Confronta le risposte di ChatGPT, Claude, Gemini e molti altri in un solo clic.',
     quickPrompts: 'Prompt rapidi',
     lblQuickPrompts: 'Prompt rapidi',
     savedPrompts: 'Salvati',
@@ -1014,7 +1028,8 @@ export const APP_LOCALES = {
     noMatches: 'Nessun prompt corrispondente.',
     toastHistoryCleared: 'Cronologia cancellata',
     toastEscAgain: 'Premi di nuovo Esc per cancellare',
-    toastLargePrompt: 'Prompt lungo ({count} caratteri). Copiato negli appunti.',
+    toastLargePrompt: 'Prompt lungo ({count} caratteri). Copiato \u2014 incolla in {name}.',
+    toastCopiedOpen: 'Copiato! Incolla in {name}',
     conjAnd: 'e',
     dismissTemplate: 'Rimuovi modello',
     openInProvider: 'Apri prompt in {name}',
@@ -1024,15 +1039,28 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'FAQ',
     homeBreadcrumb: 'Home',
+    footerDisclaimer: 'Router multi-LLM gratuito e ad accesso aperto. Non affiliato a OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu o Meta.',
+    footerMade: 'Fatto con \u2764\ufe0f a Monaco di Baviera',
+    skipToContent: 'Vai al contenuto principale',
+    titleCopy: 'Copia negli appunti (\u2318 C)',
+    titleSave: 'Salva prompt (\u2318 S)',
+    titleClear: 'Cancella prompt (Esc)',
+    titleCollapseSidebar: 'Comprimi barra laterale (\u2318 B)',
+    titleToggleSidebar: 'Mostra/nascondi barra laterale (\u2318 B)',
+    titleNewPrompt: 'Nuovo prompt (Esc)',
+    ariaPromptText: 'Testo del prompt',
+    ariaLangSelector: 'Selettore lingua',
+    untitledPrompt: 'Prompt senza titolo',
+    savedPromptFallback: 'Prompt salvato',
   },
   pt: {
-    title: 'Prompt Router \u2014 Escreva um Prompt e Abra no ChatGPT, Claude, Gemini e mais',
-    desc: 'Prompt Router permite escrever um prompt e abri-lo instantaneamente no ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai e Meta AI. Compare respostas de IA em segundos \u2014 gratuito, sem cadastro.',
-    metaDesc: 'Prompt Router permite escrever um prompt e abri-lo instantaneamente no ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai e Meta AI. Compare respostas de IA em segundos \u2014 gratuito, sem cadastro.',
+    title: 'Prompt Router \u2014 Envie um Prompt ao ChatGPT, Claude e Gemini',
+    desc: 'Escreva um prompt e abra no ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok e Meta AI. Compare respostas de IA lado a lado \u2014 gratuito e sem cadastro.',
+    metaDesc: 'Escreva um prompt e abra no ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok e Meta AI. Compare respostas de IA lado a lado \u2014 gratuito e sem cadastro.',
     ogLocale: 'pt_BR',
     ogImageAlt: 'Prompt Router \u2014 um prompt, toda IA',
     taglineHTML: 'Escreva uma vez, <em>envie para qualquer lugar</em>',
-    heroSub: 'Compare respostas do ChatGPT, Claude, Gemini<br>e muitos outros em um clique.',
+    heroSub: 'Compare respostas do ChatGPT, Claude, Gemini e muitos outros em um clique.',
     quickPrompts: 'Prompts r\u00e1pidos',
     lblQuickPrompts: 'Prompts r\u00e1pidos',
     savedPrompts: 'Salvos',
@@ -1062,7 +1090,8 @@ export const APP_LOCALES = {
     noMatches: 'Nenhum prompt encontrado.',
     toastHistoryCleared: 'Hist\u00f3rico limpo',
     toastEscAgain: 'Pressione Esc novamente para limpar',
-    toastLargePrompt: 'Prompt grande ({count} caracteres). Copiado para a \u00e1rea de transfer\u00eancia.',
+    toastLargePrompt: 'Prompt grande ({count} caracteres). Copiado \u2014 cole no {name}.',
+    toastCopiedOpen: 'Copiado! Cole no {name}',
     conjAnd: 'e',
     dismissTemplate: 'Remover modelo',
     openInProvider: 'Abrir prompt no {name}',
@@ -1072,15 +1101,28 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'Perguntas frequentes',
     homeBreadcrumb: 'In\u00edcio',
+    footerDisclaimer: 'Roteador multi-LLM gratuito e de acesso aberto. Sem afilia\u00e7\u00e3o com OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu ou Meta.',
+    footerMade: 'Feito com \u2764\ufe0f em Munique',
+    skipToContent: 'Ir para o conte\u00fado principal',
+    titleCopy: 'Copiar para a \u00e1rea de transfer\u00eancia (\u2318 C)',
+    titleSave: 'Salvar prompt (\u2318 S)',
+    titleClear: 'Limpar prompt (Esc)',
+    titleCollapseSidebar: 'Recolher barra lateral (\u2318 B)',
+    titleToggleSidebar: 'Alternar barra lateral (\u2318 B)',
+    titleNewPrompt: 'Novo prompt (Esc)',
+    ariaPromptText: 'Texto do prompt',
+    ariaLangSelector: 'Seletor de idioma',
+    untitledPrompt: 'Prompt sem t\u00edtulo',
+    savedPromptFallback: 'Prompt salvo',
   },
   fr: {
-    title: 'Prompt Router \u2014 \u00c9crivez un Prompt et Ouvrez-le dans ChatGPT, Claude, Gemini et plus',
-    desc: "Prompt Router vous permet d'\u00e9crire un prompt et de l'ouvrir instantan\u00e9ment dans ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai et Meta AI. Comparez les r\u00e9ponses IA en secondes \u2014 gratuit, sans inscription.",
-    metaDesc: "Prompt Router vous permet d'\u00e9crire un prompt et de l'ouvrir instantan\u00e9ment dans ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai et Meta AI. Comparez les r\u00e9ponses IA en secondes \u2014 gratuit, sans inscription.",
+    title: 'Prompt Router \u2014 Envoyez un Prompt \u00e0 ChatGPT, Claude & Gemini',
+    desc: "\u00c9crivez un prompt pour ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok et Meta AI. Comparez les r\u00e9ponses IA en quelques secondes \u2014 gratuit, sans compte.",
+    metaDesc: "\u00c9crivez un prompt pour ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok et Meta AI. Comparez les r\u00e9ponses IA en quelques secondes \u2014 gratuit, sans compte.",
     ogLocale: 'fr_FR',
     ogImageAlt: "Prompt Router \u2014 un prompt, toute l'IA",
     taglineHTML: '\u00c9crivez une fois, <em>envoyez partout</em>',
-    heroSub: 'Comparez les r\u00e9ponses de ChatGPT, Claude, Gemini<br>et bien d\'autres en un clic.',
+    heroSub: 'Comparez les r\u00e9ponses de ChatGPT, Claude, Gemini et bien d\'autres en un clic.',
     quickPrompts: 'Mod\u00e8les rapides',
     lblQuickPrompts: 'Mod\u00e8les rapides',
     savedPrompts: 'Enregistr\u00e9s',
@@ -1110,7 +1152,8 @@ export const APP_LOCALES = {
     noMatches: 'Aucun prompt correspondant.',
     toastHistoryCleared: 'Historique effac\u00e9',
     toastEscAgain: 'Appuyez encore sur \u00c9chap pour effacer',
-    toastLargePrompt: 'Prompt long ({count} car.). Copi\u00e9 dans le presse-papiers.',
+    toastLargePrompt: 'Prompt long ({count} car.). Copi\u00e9 \u2014 collez dans {name}.',
+    toastCopiedOpen: 'Copi\u00e9 ! Collez dans {name}',
     conjAnd: 'et',
     dismissTemplate: 'Retirer le mod\u00e8le',
     openInProvider: 'Ouvrir dans {name}',
@@ -1120,15 +1163,28 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'FAQ',
     homeBreadcrumb: 'Accueil',
+    footerDisclaimer: 'Routeur multi-LLM gratuit et en acc\u00e8s libre. Non affili\u00e9 \u00e0 OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu ou Meta.',
+    footerMade: 'Fait avec \u2764\ufe0f \u00e0 Munich',
+    skipToContent: 'Aller au contenu principal',
+    titleCopy: 'Copier dans le presse-papiers (\u2318 C)',
+    titleSave: 'Enregistrer le prompt (\u2318 S)',
+    titleClear: 'Effacer le prompt (Esc)',
+    titleCollapseSidebar: 'R\u00e9duire la barre lat\u00e9rale (\u2318 B)',
+    titleToggleSidebar: 'Afficher/masquer la barre lat\u00e9rale (\u2318 B)',
+    titleNewPrompt: 'Nouveau prompt (Esc)',
+    ariaPromptText: 'Texte du prompt',
+    ariaLangSelector: 'S\u00e9lecteur de langue',
+    untitledPrompt: 'Prompt sans titre',
+    savedPromptFallback: 'Prompt enregistr\u00e9',
   },
   de: {
-    title: 'Prompt Router \u2014 Schreib einen Prompt und \u00f6ffne ihn in ChatGPT, Claude, Gemini und mehr',
-    desc: 'Prompt Router erm\u00f6glicht es dir, einen Prompt zu schreiben und ihn sofort in ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai und Meta AI zu \u00f6ffnen. Vergleiche KI-Antworten in Sekunden \u2014 kostenlos, ohne Anmeldung.',
-    metaDesc: 'Prompt Router erm\u00f6glicht es dir, einen Prompt zu schreiben und ihn sofort in ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai und Meta AI zu \u00f6ffnen. Vergleiche KI-Antworten in Sekunden \u2014 kostenlos, ohne Anmeldung.',
+    title: 'Prompt Router \u2014 Ein Prompt f\u00fcr ChatGPT, Claude, Gemini & mehr',
+    desc: 'Prompt Router: Schreib einen Prompt f\u00fcr ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok & Meta AI. KI-Antworten vergleichen \u2014 kostenlos, ohne Login.',
+    metaDesc: 'Prompt Router: Schreib einen Prompt f\u00fcr ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok & Meta AI. KI-Antworten vergleichen \u2014 kostenlos, ohne Login.',
     ogLocale: 'de_DE',
     ogImageAlt: 'Prompt Router \u2014 ein Prompt, jede KI',
     taglineHTML: 'Einmal schreiben, <em>\u00fcberall senden</em>',
-    heroSub: 'Vergleiche Antworten von ChatGPT, Claude, Gemini<br>und vielen weiteren mit einem Klick.',
+    heroSub: 'Vergleiche Antworten von ChatGPT, Claude, Gemini und vielen weiteren mit einem Klick.',
     quickPrompts: 'Schnellvorlagen',
     lblQuickPrompts: 'Schnellvorlagen',
     savedPrompts: 'Gespeichert',
@@ -1158,7 +1214,8 @@ export const APP_LOCALES = {
     noMatches: 'Keine passenden Prompts.',
     toastHistoryCleared: 'Verlauf gel\u00f6scht',
     toastEscAgain: 'Esc erneut dr\u00fccken zum Leeren',
-    toastLargePrompt: 'Langer Prompt ({count} Zeichen). In Zwischenablage kopiert.',
+    toastLargePrompt: 'Langer Prompt ({count} Zeichen). Kopiert \u2014 in {name} einf\u00fcgen.',
+    toastCopiedOpen: 'Kopiert! In {name} einf\u00fcgen',
     conjAnd: 'und',
     dismissTemplate: 'Vorlage entfernen',
     openInProvider: 'Prompt in {name} \u00f6ffnen',
@@ -1168,17 +1225,30 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'FAQ',
     homeBreadcrumb: 'Startseite',
+    footerDisclaimer: 'Kostenloser, frei zug\u00e4nglicher Multi-LLM-Router. Nicht verbunden mit OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu oder Meta.',
+    footerMade: 'Mit \u2764\ufe0f in M\u00fcnchen gemacht',
+    skipToContent: 'Zum Hauptinhalt springen',
+    titleCopy: 'In die Zwischenablage kopieren (\u2318 C)',
+    titleSave: 'Prompt speichern (\u2318 S)',
+    titleClear: 'Prompt l\u00f6schen (Esc)',
+    titleCollapseSidebar: 'Seitenleiste einklappen (\u2318 B)',
+    titleToggleSidebar: 'Seitenleiste umschalten (\u2318 B)',
+    titleNewPrompt: 'Neuer Prompt (Esc)',
+    ariaPromptText: 'Prompt-Text',
+    ariaLangSelector: 'Sprachauswahl',
+    untitledPrompt: 'Unbenannter Prompt',
+    savedPromptFallback: 'Gespeicherter Prompt',
   },
   tr: {
-    title: 'Prompt Router \u2014 Bir Prompt Yaz ve ChatGPT, Claude, Gemini ve Daha Fazlas\u0131nda A\u00e7',
-    desc: 'Prompt Router, bir prompt yazman\u0131za ve onu ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai ve Meta AI\u2019de an\u0131nda a\u00e7man\u0131za olanak tan\u0131r. Yapay zeka yan\u0131tlar\u0131n\u0131 saniyeler i\u00e7inde kar\u015f\u0131la\u015ft\u0131r\u0131n \u2014 \u00fccretsiz, kay\u0131t gerekmez.',
-    metaDesc: 'Prompt Router, bir prompt yazman\u0131za ve onu ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai ve Meta AI\u2019de an\u0131nda a\u00e7man\u0131za olanak tan\u0131r. Yapay zeka yan\u0131tlar\u0131n\u0131 saniyeler i\u00e7inde kar\u015f\u0131la\u015ft\u0131r\u0131n \u2014 \u00fccretsiz, kay\u0131t gerekmez.',
+    title: 'Prompt Router \u2014 Tek Promptu ChatGPT, Claude ve Gemini\u2019de A\u00e7',
+    desc: 'Tek prompt yaz\u0131n; ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok ve Meta AI\u2019da an\u0131nda a\u00e7\u0131n. Yapay zeka yan\u0131tlar\u0131n\u0131 kar\u015f\u0131la\u015ft\u0131r\u0131n \u2014 \u00fccretsiz, kay\u0131ts\u0131z.',
+    metaDesc: 'Tek prompt yaz\u0131n; ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok ve Meta AI\u2019da an\u0131nda a\u00e7\u0131n. Yapay zeka yan\u0131tlar\u0131n\u0131 kar\u015f\u0131la\u015ft\u0131r\u0131n \u2014 \u00fccretsiz, kay\u0131ts\u0131z.',
     ogLocale: 'tr_TR',
     ogImageAlt: 'Prompt Router \u2014 bir prompt, t\u00fcm yapay zeka',
     taglineHTML: 'Bir kez yaz, <em>her yere g\u00f6nder</em>',
-    heroSub: 'ChatGPT, Claude, Gemini ve \u00e7ok daha fazlas\u0131n\u0131n<br>yan\u0131tlar\u0131n\u0131 tek t\u0131kla kar\u015f\u0131la\u015ft\u0131r\u0131n.',
-    quickPrompts: 'H\u0131zl\u0131 \u015fablonlar',
-    lblQuickPrompts: 'H\u0131zl\u0131 \u015fablonlar',
+    heroSub: 'ChatGPT, Claude, Gemini ve \u00e7ok daha fazlas\u0131n\u0131n yan\u0131tlar\u0131n\u0131 tek t\u0131kla kar\u015f\u0131la\u015ft\u0131r\u0131n.',
+    quickPrompts: 'H\u0131zl\u0131 Promptlar',
+    lblQuickPrompts: 'H\u0131zl\u0131 Promptlar',
     savedPrompts: 'Kaydedilenler',
     lblSavedPrompts: 'Kaydedilenler',
     history: 'Ge\u00e7mi\u015f',
@@ -1187,13 +1257,13 @@ export const APP_LOCALES = {
     lblToggleSidebar: 'Men\u00fc',
     newPrompt: 'Yeni prompt',
     search: 'Promptlarda ara...',
-    lblProviders: 'A\u00e7',
+    lblProviders: '\u015eurada a\u00e7',
     placeholder: 'Prompt\u2019unuzu buraya yaz\u0131n veya yap\u0131\u015ft\u0131r\u0131n\u2026',
     copyBtn: 'Kopyala',
     saveBtn: 'Kaydet',
     clearBtn: 'Temizle',
     lblCats: 'Kategoriler',
-    lblPrompts: '\u015eablonlar',
+    lblPrompts: 'Promptlar',
     lblPrompt: 'Prompt\u2019unuz',
     lblRelated: 'Daha fazla prompt k\u00fct\u00fcphanesi ke\u015ffedin',
     lblAll: 'T\u00fcm\u00fc',
@@ -1203,10 +1273,11 @@ export const APP_LOCALES = {
     topbarLibraries: 'K\u00fct\u00fcphaneler',
     charSingular: 'karakter',
     charPlural: 'karakter',
-    noMatches: 'E\u015fle\u015fen \u015fablon yok.',
+    noMatches: 'E\u015fle\u015fen prompt yok.',
     toastHistoryCleared: 'Ge\u00e7mi\u015f temizlendi',
     toastEscAgain: 'Temizlemek i\u00e7in tekrar Esc tu\u015funa bas\u0131n',
-    toastLargePrompt: 'Uzun \u015fablon ({count} karakter). Panoya kopyaland\u0131.',
+    toastLargePrompt: 'Prompt \u00e7ok uzun ({count} karakter). Panoya kopyaland\u0131 \u2014 {name} i\u00e7ine yap\u0131\u015ft\u0131r\u0131n.',
+    toastCopiedOpen: 'Kopyaland\u0131! {name} i\u00e7ine yap\u0131\u015ft\u0131r\u0131n',
     conjAnd: 've',
     dismissTemplate: '\u015eablonu kald\u0131r',
     openInProvider: '{name} ile a\u00e7',
@@ -1216,15 +1287,28 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'SSS',
     homeBreadcrumb: 'Ana Sayfa',
+    footerDisclaimer: '\u00dccretsiz, a\u00e7\u0131k eri\u015fimli \u00e7oklu LLM y\u00f6nlendirici. OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu veya Meta ile ba\u011flant\u0131l\u0131 de\u011fildir.',
+    footerMade: 'M\u00fcnih\u2019te \u2764\ufe0f ile yap\u0131ld\u0131',
+    skipToContent: 'Ana i\u00e7eri\u011fe atla',
+    titleCopy: 'Panoya kopyala (\u2318 C)',
+    titleSave: 'Promptu kaydet (\u2318 S)',
+    titleClear: 'Promptu temizle (Esc)',
+    titleCollapseSidebar: 'Kenar \u00e7ubu\u011funu daralt (\u2318 B)',
+    titleToggleSidebar: 'Kenar \u00e7ubu\u011funu a\u00e7/kapat (\u2318 B)',
+    titleNewPrompt: 'Yeni prompt (Esc)',
+    ariaPromptText: 'Prompt metni',
+    ariaLangSelector: 'Dil se\u00e7ici',
+    untitledPrompt: 'Ba\u015fl\u0131ks\u0131z Prompt',
+    savedPromptFallback: 'Kay\u0131tl\u0131 Prompt',
   },
   en: {
     title: 'Prompt Router \u2014 Send One Prompt to ChatGPT, Claude, Gemini & More',
-    desc: 'Prompt Router lets you write one prompt and instantly open it in ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai, and Meta AI. Compare AI responses side-by-side in seconds \u2014 free, no login required.',
-    metaDesc: 'Prompt Router lets you write one prompt and instantly open it in ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Le Chat, Qwen, Kimi, Z.ai, and Meta AI. Compare AI responses side-by-side in seconds \u2014 free, no login required.',
+    desc: 'Write one prompt and open it in ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Meta AI & more. Compare AI responses side-by-side \u2014 free, no login.',
+    metaDesc: 'Write one prompt and open it in ChatGPT, Claude, Gemini, Perplexity, DeepSeek, Grok, Meta AI & more. Compare AI responses side-by-side \u2014 free, no login.',
     ogLocale: 'en_US',
     ogImageAlt: 'Prompt Router \u2014 one prompt, every AI',
     taglineHTML: 'Write once, <em>send everywhere</em>',
-    heroSub: 'Compare responses from ChatGPT, Claude, Gemini,<br>and many more in one click.',
+    heroSub: 'Compare responses from ChatGPT, Claude, Gemini, and many more in one click.',
     quickPrompts: 'Quick Prompts',
     lblQuickPrompts: 'Quick Prompts',
     savedPrompts: 'Saved',
@@ -1254,7 +1338,8 @@ export const APP_LOCALES = {
     noMatches: 'No matching prompts.',
     toastHistoryCleared: 'History cleared',
     toastEscAgain: 'Press Esc again to clear prompt',
-    toastLargePrompt: 'Prompt is large ({count} chars). Copied to clipboard.',
+    toastLargePrompt: 'Prompt is large ({count} chars). Copied \u2014 paste into {name}.',
+    toastCopiedOpen: 'Copied! Paste into {name}',
     conjAnd: 'and',
     dismissTemplate: 'Dismiss template',
     openInProvider: 'Open prompt in {name}',
@@ -1264,6 +1349,19 @@ export const APP_LOCALES = {
     footerBlog: 'Blog',
     footerFaq: 'FAQ',
     homeBreadcrumb: 'Home',
+    footerDisclaimer: 'Free, open-access multi-LLM router. Not affiliated with OpenAI, Anthropic, Google, Microsoft, Perplexity, DeepSeek, xAI, Mistral, Alibaba, Moonshot, Zhipu, or Meta.',
+    footerMade: 'Made with \u2764\ufe0f in Munich',
+    skipToContent: 'Skip to main content',
+    titleCopy: 'Copy to clipboard (\u2318 C)',
+    titleSave: 'Save prompt (\u2318 S)',
+    titleClear: 'Clear prompt (Esc)',
+    titleCollapseSidebar: 'Collapse sidebar (\u2318 B)',
+    titleToggleSidebar: 'Toggle sidebar (\u2318 B)',
+    titleNewPrompt: 'New prompt (Esc)',
+    ariaPromptText: 'Prompt text',
+    ariaLangSelector: 'Language selector',
+    untitledPrompt: 'Untitled Prompt',
+    savedPromptFallback: 'Saved Prompt',
   }
 };
 

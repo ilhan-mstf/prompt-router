@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert';
-import { LIB_LOCALES, VALID_LIBS, SUPPORTED_LANGS } from '../js/lib-locales.js';
+import { LIB_LOCALES, VALID_LIBS, SUPPORTED_LANGS, APP_LOCALES } from '../js/lib-locales.js';
 import worker from '../_worker.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -761,7 +762,7 @@ it('locales.js provides libNames across all supported languages for seamless cli
   });
 });
 
-it('LIB_LOCALES and PROMPTS_I18N maintain 100% translation coverage across all 13 libraries', async () => {
+await itAsync('LIB_LOCALES and PROMPTS_I18N maintain 100% translation coverage across all 13 libraries', async () => {
   const { default: PROMPTS_I18N } = await import('../data/prompts/index.js');
   const NON_EN = ['es', 'de', 'fr', 'tr', 'it', 'pt'];
   
@@ -810,9 +811,9 @@ it('All application pages, library pages, blog index and blog posts include cent
 // ─────────────────────────────────────────────────────────────
 console.log('\n⚡ 11. Service Worker & Offline Resiliency:');
 
-it('sw.js precaches all blog posts and version bumped to pr-v11', () => {
+it('sw.js precaches all blog posts and version bumped to pr-v12', () => {
   const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
-  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v11';"), true, 'sw.js cache name is not pr-v11');
+  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v12';"), true, 'sw.js cache name is not pr-v12');
   const blogFiles = fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html'));
   blogFiles.forEach(file => {
     const cleanRoute = `/${file.replace('.html', '')}`;
@@ -1238,7 +1239,7 @@ it('Navigation menus prioritize /stocks (#1) and /finance (#2) across app, libra
   });
 });
 
-it('Quick Prompts include 12 templates (t_0..t_11) across all 7 languages and static HTML', () => {
+it('Quick Prompts include 12 templates (t1..t12) across all 7 languages and static HTML', () => {
   const localesRaw = fs.readFileSync(path.join(ROOT, 'js/locales.js'), 'utf-8');
   const LOCALES_OBJ = new Function(`${localesRaw}; return LOCALES;`)();
   SUPPORTED_LANGS.forEach(lang => {
@@ -1247,8 +1248,8 @@ it('Quick Prompts include 12 templates (t_0..t_11) across all 7 languages and st
   APP_PAGES.forEach(page => {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
     assert.strictEqual(html.includes('<span class="section-badge" id="quickCount">12</span>'), true, `${page} #quickCount must be 12`);
-    assert.strictEqual(html.includes('data-tid="t_10"'), true, `${page} missing t_10 Quick Prompt`);
-    assert.strictEqual(html.includes('data-tid="t_11"'), true, `${page} missing t_11 Quick Prompt`);
+    assert.strictEqual(html.includes('data-action="load" data-id="t11"'), true, `${page} missing t11 Quick Prompt`);
+    assert.strictEqual(html.includes('data-action="load" data-id="t12"'), true, `${page} missing t12 Quick Prompt`);
   });
 });
 
@@ -1484,7 +1485,7 @@ it('Accessibility guards: aria-hidden icons, unnested main landmark, and monoton
   });
 });
 
-it('index.html omits hidden FAQPage schema and _worker.js serves localized WebApplication schema on /de', async () => {
+await itAsync('index.html omits hidden FAQPage schema and _worker.js serves localized WebApplication schema on /de', async () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
   const indexLd = [...indexHtml.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   assert.strictEqual(indexLd.some(s => s['@type'] === 'FAQPage'), false, 'index.html must not embed hidden FAQPage JSON-LD');
@@ -1527,7 +1528,7 @@ it('index.html omits hidden FAQPage schema and _worker.js serves localized WebAp
   }
 });
 
-it('BreadcrumbList position 1 is Startseite on /de/stocks and _worker.js icons have aria-hidden and zero div-in-button', async () => {
+await itAsync('BreadcrumbList position 1 is Startseite on /de/stocks and _worker.js icons have aria-hidden and zero div-in-button', async () => {
   const workerJS = fs.readFileSync(path.join(ROOT, '_worker.js'), 'utf-8');
   assert.strictEqual(/<span\s+class="material-symbols-outlined(?![^>]*aria-hidden="true")[^>]*>/.test(workerJS), false, '_worker.js has icon missing aria-hidden="true"');
   assert.strictEqual(/<button\b[^>]*>(?:(?!<\/button>)[\s\S])*?<div\b(?:(?!<\/button>)[\s\S])*?<\/button>/i.test(workerJS), false, '_worker.js must not put <div> inside <button>');
@@ -1674,6 +1675,710 @@ it('Fixes duplicate hreflang in _worker.js, adds 404.html, polishes lang dropdow
     assert.strictEqual(/<script src="\/js\/prompt\.[a-f0-9]{8}\.js" defer><\/script>/.test(html), true, `${lib}.html must defer prompt.js`);
     assert.strictEqual(html.includes('1,9..144,300'), true, `${lib}.html must use trimmed Fraunces italic axis`);
   });
+});
+
+// ─────────────────────────────────────────────────────────────
+// 17. Behavioral Unit Tests (js/prompt.js, _worker.js & sw.js via vm)
+// ─────────────────────────────────────────────────────────────
+console.log('\n🔬 17. Behavioral Unit Tests (Runtime Sandboxes):');
+
+function createPromptSandbox(opts = {}) {
+  const {
+    lang = 'en',
+    pathname = lang === 'en' ? '/' : `/${lang}`,
+    innerWidth = 1440,
+    clipboardMode = 'resolve',
+    popupBlocked = false,
+    platform = 'MacIntel',
+    initialSaved = null,
+    fixedNow = null
+  } = opts;
+
+  const lsData = {};
+  if (initialSaved) lsData.pr_library = JSON.stringify(initialSaved);
+  const ssData = {};
+
+  const localStorage = {
+    getItem: k => (k in lsData ? lsData[k] : null),
+    setItem: (k, v) => { lsData[k] = String(v); },
+    removeItem: k => { delete lsData[k]; }
+  };
+  const sessionStorage = {
+    getItem: k => (k in ssData ? ssData[k] : null),
+    setItem: (k, v) => { ssData[k] = String(v); },
+    removeItem: k => { delete ssData[k]; }
+  };
+
+  const docListeners = {};
+  const winListeners = {};
+  const openCalls = [];
+  const clipboardCalls = [];
+  let activeElement = null;
+
+  function makeEl(id, tagName = 'div', initDisplay = '') {
+    const listeners = {};
+    const children = [];
+    const el = {
+      id,
+      tagName: tagName.toUpperCase(),
+      innerHTML: '',
+      textContent: '',
+      value: '',
+      title: '',
+      placeholder: '',
+      hidden: false,
+      tabIndex: 0,
+      selectionStart: 0,
+      selectionEnd: 0,
+      dataset: {},
+      style: { display: initDisplay, transform: '' },
+      attrs: {},
+      children,
+      childNodes: [],
+      options: [],
+      parentElement: null,
+      classList: {
+        _set: new Set(),
+        add(...cs) { cs.forEach(c => this._set.add(c)); },
+        remove(...cs) { cs.forEach(c => this._set.delete(c)); },
+        toggle(c, force) {
+          if (force === undefined) {
+            if (this._set.has(c)) { this._set.delete(c); return false; }
+            this._set.add(c); return true;
+          }
+          if (force) this._set.add(c); else this._set.delete(c);
+          return !!force;
+        },
+        contains(c) { return this._set.has(c); }
+      },
+      setAttribute(k, v) {
+        this.attrs[k] = String(v);
+        if (k === 'title') this.title = String(v);
+      },
+      getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+      removeAttribute(k) { delete this.attrs[k]; },
+      hasAttribute(k) { return k in this.attrs; },
+      addEventListener(type, fn) { (listeners[type] ||= []).push(fn); },
+      dispatchEvent(evt) {
+        (listeners[evt.type] || []).forEach(fn => fn(evt));
+      },
+      appendChild(child) {
+        child.parentElement = this;
+        children.push(child);
+        return child;
+      },
+      focus() { activeElement = this; },
+      blur() { if (activeElement === this) activeElement = null; },
+      closest() { return null; },
+      matches() { return false; },
+      contains(target) {
+        if (!target) return false;
+        if (target === this) return true;
+        return children.some(c => c.contains(target));
+      },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      remove() {}
+    };
+    return el;
+  }
+
+  const els = {
+    sidebar: makeEl('sidebar', 'aside'),
+    backdrop: makeEl('backdrop'),
+    openSidebarBtn: makeEl('openSidebarBtn', 'button'),
+    collapseSidebarBtn: makeEl('collapseSidebarBtn', 'button'),
+    sidebarSearch: makeEl('sidebarSearch', 'input'),
+    quickList: makeEl('quickList'),
+    librariesList: makeEl('librariesList', 'div', 'none'),
+    savedList: makeEl('savedList'),
+    historyList: makeEl('historyList'),
+    quickCount: makeEl('quickCount', 'span'),
+    librariesCount: makeEl('librariesCount', 'span'),
+    savedCount: makeEl('savedCount', 'span'),
+    historyCount: makeEl('historyCount', 'span'),
+    btnQuickSection: makeEl('btnQuickSection', 'button'),
+    btnLibrariesSection: makeEl('btnLibrariesSection', 'button'),
+    btnSavedSection: makeEl('btnSavedSection', 'button'),
+    btnHistorySection: makeEl('btnHistorySection', 'button'),
+    quickChevron: makeEl('quickChevron', 'span'),
+    librariesChevron: makeEl('librariesChevron', 'span'),
+    savedChevron: makeEl('savedChevron', 'span'),
+    historyChevron: makeEl('historyChevron', 'span'),
+    prompt: makeEl('prompt', 'textarea'),
+    charCount: makeEl('charCount', 'span'),
+    activeBadge: makeEl('activeBadge'),
+    activeBadgeText: makeEl('activeBadgeText', 'span'),
+    toast: makeEl('toast'),
+    providers: makeEl('providers', 'ul'),
+    tagline: makeEl('tagline', 'h1'),
+    'hero-sub': makeEl('hero-sub', 'p'),
+    lblCopyBtn: makeEl('lblCopyBtn', 'span'),
+    lblSaveBtn: makeEl('lblSaveBtn', 'span'),
+    lblClearBtn: makeEl('lblClearBtn', 'span'),
+    copyBtn: makeEl('copyBtn', 'button'),
+    saveBtn: makeEl('saveBtn', 'button'),
+    clearBtn: makeEl('clearBtn', 'button'),
+    lblQuickPrompts: makeEl('lblQuickPrompts', 'span'),
+    lblPromptLibraries: makeEl('lblPromptLibraries', 'span'),
+    lblSavedPrompts: makeEl('lblSavedPrompts', 'span'),
+    lblHistory: makeEl('lblHistory', 'span'),
+    lblToggleSidebar: makeEl('lblToggleSidebar', 'span'),
+    lblNewPrompt: makeEl('lblNewPrompt', 'span'),
+    'lbl-providers': makeEl('lbl-providers', 'span'),
+    'lbl-prompt': makeEl('lbl-prompt', 'label'),
+    'lbl-related': makeEl('lbl-related', 'span'),
+    lblFooterLibraries: makeEl('lblFooterLibraries', 'span'),
+    lblTopbarLibraries: makeEl('lblTopbarLibraries', 'span'),
+    'footer-desc': makeEl('footer-desc', 'p'),
+    themeToggleIcon: makeEl('themeToggleIcon', 'span'),
+    themeToggleBtn: makeEl('themeToggleBtn', 'button'),
+    langSelect: makeEl('langSelect', 'select'),
+    langDropdownBtn: makeEl('langDropdownBtn', 'button'),
+    langDropdownLabel: makeEl('langDropdownLabel', 'span'),
+    langDropdownMenu: makeEl('langDropdownMenu', 'ul'),
+    topbarNavDropdown: makeEl('topbarNavDropdown'),
+    topbarNavDropdownBtn: makeEl('topbarNavDropdownBtn', 'button'),
+    topbarLibMenu: makeEl('topbarLibMenu'),
+  };
+
+  els.sidebar.appendChild(els.collapseSidebarBtn);
+  els.sidebar.appendChild(els.sidebarSearch);
+  els.copyBtn.setAttribute('title', 'Copy to clipboard (⌘ C)');
+
+  const footerCopyEl = makeEl('', 'p');
+  const footerMadeEl = makeEl('', 'p');
+  const skipEl = makeEl('', 'a');
+  const newPromptBtnEl = makeEl('', 'button');
+  const docEl = makeEl('html', 'html');
+  docEl.lang = lang;
+
+  const langWrap = makeEl('', 'div');
+  els.langSelect.options = [
+    { value: 'en', textContent: 'English' },
+    { value: 'de', textContent: 'Deutsch' }
+  ];
+  els.langSelect.value = lang;
+  els.langSelect.closest = sel => (sel === '.lang-select-wrap' ? langWrap : null);
+  langWrap.appendChild(els.langSelect);
+
+  const mockLocation = {
+    pathname,
+    search: '',
+    protocol: 'https:',
+    href: `https://prompt-router.pages.dev${pathname}`
+  };
+
+  const mockWindow = {
+    __LANG__: lang,
+    location: mockLocation,
+    innerWidth,
+    matchMedia: q => ({
+      matches: q.includes('dark') || q.includes('min-width: 901px'),
+      addEventListener() {}
+    }),
+    open(url, target) {
+      openCalls.push({ url, target });
+      if (popupBlocked) return null;
+      return { opener: mockWindow };
+    },
+    addEventListener(type, fn) { (winListeners[type] ||= []).push(fn); }
+  };
+
+  const mockNavigator = {
+    language: lang,
+    languages: [lang],
+    platform,
+    userAgent: platform
+  };
+  if (clipboardMode !== 'missing') {
+    mockNavigator.clipboard = {
+      writeText(text) {
+        clipboardCalls.push(text);
+        if (clipboardMode === 'reject') return Promise.reject(new Error('Permission denied'));
+        return Promise.resolve();
+      }
+    };
+  }
+
+  const selectorMap = {
+    '.footer-copy': footerCopyEl,
+    '.footer-made': footerMadeEl,
+    'a.skip': skipEl,
+    '.btn-new-prompt': newPromptBtnEl,
+    '#copyBtn': els.copyBtn,
+    '#saveBtn': els.saveBtn,
+    '#clearBtn': els.clearBtn,
+    '#collapseSidebarBtn': els.collapseSidebarBtn,
+    '#openSidebarBtn': els.openSidebarBtn,
+    '.lang-select-wrap': langWrap
+  };
+
+  const mockDocument = {
+    readyState: 'complete',
+    documentElement: docEl,
+    get activeElement() { return activeElement; },
+    set activeElement(v) { activeElement = v; },
+    getElementById: id => els[id] || null,
+    querySelector: sel => selectorMap[sel] || null,
+    querySelectorAll: () => [],
+    createElement: tag => makeEl('', tag),
+    createTextNode: text => ({ nodeType: 3, textContent: text, remove() {} }),
+    addEventListener(type, fn) { (docListeners[type] ||= []).push(fn); }
+  };
+
+  class MockDate extends Date {
+    static now() { return fixedNow !== null ? fixedNow : Date.now(); }
+  }
+
+  const sandbox = {
+    window: mockWindow,
+    document: mockDocument,
+    navigator: mockNavigator,
+    location: mockLocation,
+    localStorage,
+    sessionStorage,
+    URLSearchParams,
+    Node: { TEXT_NODE: 3 },
+    Date: fixedNow !== null ? MockDate : Date,
+    setTimeout,
+    clearTimeout,
+    console
+  };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+
+  const localesSrc = fs.readFileSync(path.join(ROOT, 'js/locales.js'), 'utf-8');
+  const promptSrc = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  vm.runInContext(localesSrc, sandbox);
+  vm.runInContext(promptSrc, sandbox);
+
+  function fireDoc(type, evt = {}) {
+    (docListeners[type] || []).forEach(fn => fn({ type, preventDefault() {}, stopPropagation() {}, ...evt }));
+  }
+
+  return {
+    sandbox,
+    window: mockWindow,
+    document: mockDocument,
+    els,
+    footerCopyEl,
+    footerMadeEl,
+    openCalls,
+    clipboardCalls,
+    fireDoc,
+    setClipboardMode(mode) {
+      if (mode === 'missing') {
+        delete mockNavigator.clipboard;
+      } else {
+        mockNavigator.clipboard = {
+          writeText(text) {
+            clipboardCalls.push(text);
+            if (mode === 'reject') return Promise.reject(new Error('Permission denied'));
+            return Promise.resolve();
+          }
+        };
+      }
+    }
+  };
+}
+
+const flushMicrotasks = () => new Promise(r => setTimeout(r, 0));
+
+await itAsync('prompt.js openProvider() handles prefill providers (chatgpt, grok, meta)', async () => {
+  const rt = createPromptSandbox();
+  rt.fireDoc('DOMContentLoaded');
+  rt.els.prompt.value = 'Analyze NVDA moat';
+
+  const byId = id => rt.window.providers.find(p => p.id === id);
+  rt.window.openProvider(byId('chatgpt'));
+  rt.window.openProvider(byId('grok'));
+  rt.window.openProvider(byId('meta'));
+
+  assert.strictEqual(rt.openCalls.length, 3);
+  assert.strictEqual(rt.openCalls[0].url, `https://chatgpt.com/?q=${encodeURIComponent('Analyze NVDA moat')}`);
+  assert.strictEqual(rt.openCalls[1].url, `https://grok.com/?q=${encodeURIComponent('Analyze NVDA moat')}`);
+  assert.strictEqual(rt.openCalls[2].url, `https://www.meta.ai/?prompt=${encodeURIComponent('Analyze NVDA moat')}`);
+  assert.strictEqual(rt.clipboardCalls.length, 0);
+});
+
+await itAsync('prompt.js openProvider() copies & shows success toast for non-prefill providers (gemini, copilot, qwen, kimi, zai)', async () => {
+  const rt = createPromptSandbox();
+  rt.fireDoc('DOMContentLoaded');
+  rt.els.prompt.value = 'Summarize this Q1 report';
+
+  for (const id of ['gemini', 'copilot', 'qwen', 'kimi', 'zai']) {
+    const p = rt.window.providers.find(x => x.id === id);
+    const prevOpens = rt.openCalls.length;
+    const prevClips = rt.clipboardCalls.length;
+    rt.window.openProvider(p);
+    await flushMicrotasks();
+
+    assert.strictEqual(rt.openCalls.length, prevOpens + 1);
+    assert.strictEqual(rt.openCalls[prevOpens].url, p.baseUrl);
+    assert.strictEqual(rt.openCalls[prevOpens].url.includes('?q='), false, `${id} should open clean baseUrl`);
+    assert.strictEqual(rt.clipboardCalls.length, prevClips + 1);
+    assert.strictEqual(rt.clipboardCalls[prevClips], 'Summarize this Q1 report');
+    assert.strictEqual(rt.els.toast.classList.contains('show'), true);
+    assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), false);
+    assert.strictEqual(rt.els.toast.innerHTML.includes(p.label), true, `Toast should mention ${p.label}`);
+  }
+});
+
+await itAsync('prompt.js openProvider() handles long prompts (>2000 raw, >3200 encoded) and lone surrogates without URIError', async () => {
+  const rt = createPromptSandbox();
+  rt.fireDoc('DOMContentLoaded');
+  const chatgpt = rt.window.providers.find(p => p.id === 'chatgpt');
+
+  // 1. Lone surrogate never throws URIError
+  rt.els.prompt.value = 'hi \uD800 test';
+  assert.doesNotThrow(() => rt.window.openProvider(chatgpt));
+  assert.strictEqual(rt.openCalls[0].url, 'https://chatgpt.com/?q=hi%20%EF%BF%BD%20test');
+
+  // 2. Raw length > 2000 falls back to clean baseUrl + clipboard + warn toast
+  const longRaw = 'a'.repeat(2005);
+  rt.els.prompt.value = longRaw;
+  rt.window.openProvider(chatgpt);
+  await flushMicrotasks();
+  assert.strictEqual(rt.openCalls[1].url, 'https://chatgpt.com/');
+  assert.strictEqual(rt.clipboardCalls[0], longRaw);
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('>info<'), true);
+
+  // 3. Encoded length > 3200 (600 Turkish chars -> 600 raw, 3600 encoded) falls back cleanly
+  const turkishEncoded = 'ğ'.repeat(600);
+  rt.els.prompt.value = turkishEncoded;
+  rt.window.openProvider(chatgpt);
+  await flushMicrotasks();
+  assert.strictEqual(rt.openCalls[2].url, 'https://chatgpt.com/');
+  assert.strictEqual(rt.clipboardCalls[1], turkishEncoded);
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('>info<'), true);
+});
+
+await itAsync('prompt.js openProvider() shows honest copy-failed warn toast when clipboard rejects or is missing', async () => {
+  const rt = createPromptSandbox({ clipboardMode: 'reject' });
+  rt.fireDoc('DOMContentLoaded');
+  rt.els.prompt.value = 'Test clipboard failure';
+  const gemini = rt.window.providers.find(p => p.id === 'gemini');
+
+  rt.window.openProvider(gemini);
+  await flushMicrotasks();
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('Copy failed'), true);
+
+  rt.setClipboardMode('missing');
+  rt.els.toast.innerHTML = '';
+  rt.els.toast.classList.remove('toast-warn');
+  rt.window.openProvider(gemini);
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('Copy failed'), true);
+});
+
+await itAsync('prompt.js openProvider() shows toastPopup when popup is blocked and clipboard does not overwrite it', async () => {
+  const rt = createPromptSandbox({ popupBlocked: true });
+  rt.fireDoc('DOMContentLoaded');
+  rt.els.prompt.value = 'Popup blocked prompt';
+  const gemini = rt.window.providers.find(p => p.id === 'gemini');
+
+  rt.window.openProvider(gemini);
+  await flushMicrotasks();
+  assert.strictEqual(rt.clipboardCalls.length, 0);
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('Popup blocked'), true);
+});
+
+await itAsync('prompt.js copyPrompt(), savePrompt() (unique IDs, duplicate warn, __onPromptCleared), clearPrompt() & undoClearPrompt()', async () => {
+  const rt = createPromptSandbox({ fixedNow: 1700000000000 });
+  rt.fireDoc('DOMContentLoaded');
+
+  let clearedCallbackCount = 0;
+  rt.window.__onPromptCleared = () => { clearedCallbackCount++; };
+
+  // copyPrompt
+  rt.els.prompt.value = 'Copy me please';
+  rt.window.copyPrompt();
+  await flushMicrotasks();
+  assert.strictEqual(rt.clipboardCalls[0], 'Copy me please');
+  assert.strictEqual(rt.els.toast.innerHTML.includes('Copied!'), true);
+
+  // savePrompt unique IDs within same ms + duplicate warn + __onPromptCleared
+  rt.els.prompt.value = 'First unique prompt';
+  rt.window.savePrompt();
+  assert.strictEqual(clearedCallbackCount, 1);
+
+  rt.els.prompt.value = 'Second unique prompt';
+  rt.window.savePrompt();
+  assert.strictEqual(clearedCallbackCount, 2);
+
+  const saved = rt.window.getSaved();
+  assert.strictEqual(saved.length, 2);
+  assert.notStrictEqual(saved[0].id, saved[1].id, 'Saved prompts created within the same ms must have unique IDs');
+
+  // Duplicate warn
+  rt.window.savePrompt();
+  assert.strictEqual(rt.els.toast.classList.contains('toast-warn'), true);
+  assert.strictEqual(rt.els.toast.innerHTML.includes('Already in your library'), true);
+
+  // clearPrompt + Cmd+Shift+Z must NOT undo + Cmd+Z / undoClearPrompt restores
+  rt.window.clearPrompt();
+  assert.strictEqual(rt.els.prompt.value, '');
+
+  rt.document.activeElement = rt.els.prompt;
+  rt.fireDoc('keydown', { key: 'z', metaKey: true, shiftKey: true });
+  assert.strictEqual(rt.els.prompt.value, '', 'Cmd+Shift+Z must NOT restore cleared draft');
+
+  rt.window.undoClearPrompt();
+  assert.strictEqual(rt.els.prompt.value, 'Second unique prompt');
+});
+
+it('prompt.js loadPromptById("t1") and legacy loadPromptById("t_0") both load Summarize template', () => {
+  const rt = createPromptSandbox();
+  rt.fireDoc('DOMContentLoaded');
+
+  rt.window.loadPromptById('t1');
+  const t1Val = rt.els.prompt.value;
+  assert.strictEqual(t1Val.startsWith('Summarize the following'), true);
+  assert.strictEqual(rt.els.activeBadgeText.textContent, 'Summarize');
+
+  rt.els.prompt.value = '';
+  rt.window.loadPromptById('t_0');
+  assert.strictEqual(rt.els.prompt.value, t1Val);
+  assert.strictEqual(rt.els.activeBadgeText.textContent, 'Summarize');
+});
+
+it('prompt.js non-English DOMContentLoaded (de) updates #tagline, #lblCopyBtn, .footer-copy, .footer-made, #copyBtn title without navigation', () => {
+  const rt = createPromptSandbox({ lang: 'de', pathname: '/de' });
+  const initialHref = rt.window.location.href;
+  rt.fireDoc('DOMContentLoaded');
+
+  const LOCALES_DE = vm.runInContext('LOCALES.de', rt.sandbox);
+  assert.strictEqual(rt.els.tagline.innerHTML, LOCALES_DE.taglineHTML);
+  assert.strictEqual(rt.els.lblCopyBtn.textContent, 'Kopieren');
+  assert.strictEqual(rt.footerCopyEl.textContent, LOCALES_DE.footerDisclaimer);
+  assert.strictEqual(rt.footerMadeEl.textContent, 'Mit ❤️ in München gemacht');
+  assert.strictEqual(rt.els.copyBtn.getAttribute('title'), LOCALES_DE.titleCopy);
+  assert.strictEqual(rt.window.location.href, initialHref);
+});
+
+it('prompt.js Escape in #sidebarSearch clears non-empty search keeping drawer open, and closes mobile drawer when empty', () => {
+  const rt = createPromptSandbox({ innerWidth: 390 });
+  rt.fireDoc('DOMContentLoaded');
+
+  // Open mobile sidebar
+  rt.window.toggleSidebar();
+  assert.strictEqual(rt.els.sidebar.classList.contains('mobile-open'), true);
+
+  // Focus search with non-empty text -> Escape clears search & keeps drawer open
+  rt.document.activeElement = rt.els.sidebarSearch;
+  rt.els.sidebarSearch.value = 'stock';
+  rt.window.filterSidebar('stock');
+  rt.fireDoc('keydown', { key: 'Escape' });
+  assert.strictEqual(rt.els.sidebarSearch.value, '');
+  assert.strictEqual(rt.els.sidebar.classList.contains('mobile-open'), true, 'Escape on non-empty search must keep mobile drawer open');
+
+  // Focus search while empty -> Escape closes drawer & restores focus to #openSidebarBtn
+  rt.document.activeElement = rt.els.sidebarSearch;
+  rt.fireDoc('keydown', { key: 'Escape' });
+  assert.strictEqual(rt.els.sidebar.classList.contains('mobile-open'), false, 'Escape on empty search must close mobile drawer');
+  assert.strictEqual(rt.document.activeElement, rt.els.openSidebarBtn, 'Focus must return to #openSidebarBtn');
+});
+
+await itAsync('_worker.js redirects /blog?lang=de -> /blog and /faq?lang=es -> /faq, and localizes /de/stocks & /de content accurately', async () => {
+  const localEnv = {
+    ASSETS: {
+      fetch: async () => new Response('<html><head></head><body><h1>Asset</h1></body></html>', {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' }
+      })
+    }
+  };
+
+  // 1. /blog?lang=de & /faq?lang=es redirects
+  const blogRedir = await worker.fetch(new Request('https://prompt-router.pages.dev/blog?lang=de'), localEnv);
+  assert.strictEqual(blogRedir.status, 301);
+  assert.strictEqual(blogRedir.headers.get('location'), 'https://prompt-router.pages.dev/blog');
+
+  const faqRedir = await worker.fetch(new Request('https://prompt-router.pages.dev/faq?lang=es'), localEnv);
+  assert.strictEqual(faqRedir.status, 301);
+  assert.strictEqual(faqRedir.headers.get('location'), 'https://prompt-router.pages.dev/faq');
+
+  // 2. Capture rewritten attributes & innerHTML for /de/stocks and /de
+  const OriginalHTMLRewriter = globalThis.HTMLRewriter;
+  const captured = {};
+  globalThis.HTMLRewriter = class InspectHTMLRewriter {
+    constructor() { this.handlers = []; }
+    on(selector, handler) { this.handlers.push({ selector, handler }); return this; }
+    transform() {
+      for (const { selector, handler } of this.handlers) {
+        if (typeof handler.element === 'function') {
+          const rec = (captured[selector] ||= { attrs: {}, html: '', appended: '' });
+          handler.element({
+            setAttribute(k, v) { rec.attrs[k] = v; },
+            setInnerContent(v) { rec.html = v; },
+            getAttribute() { return null; },
+            remove() {},
+            append(v) { rec.appended += v; }
+          });
+        }
+      }
+      return new Response('<html></html>', { status: 200, headers: { 'content-type': 'text/html' } });
+    }
+  };
+
+  try {
+    await worker.fetch(new Request('https://prompt-router.pages.dev/de/stocks'), localEnv);
+    assert.strictEqual(captured['meta[property="og:image:alt"]']?.attrs.content, LIB_LOCALES.stocks.de.title);
+    const deFooterDesc = captured['p#footer-desc']?.html || '';
+    assert.strictEqual(deFooterDesc.includes('und <a href="https://www.meta.ai"'), true, 'German #footer-desc must omit Oxford comma before und');
+    assert.strictEqual(deFooterDesc.includes(', und <a href="https://www.meta.ai"'), false, 'German #footer-desc must not include Oxford comma');
+    assert.strictEqual(deFooterDesc.includes('https://grok.com'), true, '#footer-desc must use https://grok.com');
+
+    Object.keys(captured).forEach(k => delete captured[k]);
+    await worker.fetch(new Request('https://prompt-router.pages.dev/de'), localEnv);
+    assert.strictEqual(captured['p.footer-copy']?.html, APP_LOCALES.de.footerDisclaimer);
+    assert.strictEqual(captured['p.footer-made']?.html, 'Mit ❤️ in München gemacht');
+  } finally {
+    if (OriginalHTMLRewriter === undefined) delete globalThis.HTMLRewriter;
+    else globalThis.HTMLRewriter = OriginalHTMLRewriter;
+  }
+});
+
+await itAsync('sw.js behavioral mock: install/waitUntil ordering, activate cleanup + clients.claim, and fetch caching/offline fallback', async () => {
+  const swSrc = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
+  const listeners = {};
+  const cacheStore = new Map([
+    ['pr-v11', new Map([['/', { status: 200, body: 'old' }]])]
+  ]);
+  let skipWaitingCalled = false;
+  let claimCalled = false;
+  let resolveAddGate;
+  const addGate = new Promise(r => { resolveAddGate = r; });
+  let gateFirstAsset = true;
+
+  class MockResponse {
+    constructor(body = '', init = {}) {
+      this.body = body;
+      this.status = init.status ?? 200;
+      this.statusText = init.statusText || 'OK';
+      this.type = init.type || 'basic';
+      this.headers = init.headers || {};
+    }
+    clone() {
+      return new MockResponse(this.body, { status: this.status, statusText: this.statusText, type: this.type, headers: this.headers });
+    }
+  }
+
+  const mockCaches = {
+    async open(name) {
+      if (!cacheStore.has(name)) cacheStore.set(name, new Map());
+      const bucket = cacheStore.get(name);
+      return {
+        async add(assetUrl) {
+          if (gateFirstAsset) {
+            gateFirstAsset = false;
+            await addGate;
+          }
+          bucket.set(assetUrl, new MockResponse(`cached:${assetUrl}`, { status: 200 }));
+        },
+        async put(req, res) {
+          const key = typeof req === 'string' ? req : new URL(req.url).pathname + (new URL(req.url).search || '');
+          bucket.set(key, res);
+        }
+      };
+    },
+    async keys() { return Array.from(cacheStore.keys()); },
+    async delete(key) { return cacheStore.delete(key); },
+    async match(req, opts = {}) {
+      const rawUrl = typeof req === 'string' ? req : req.url;
+      const u = new URL(rawUrl, 'https://prompt-router.pages.dev');
+      const key = u.origin === 'https://prompt-router.pages.dev'
+        ? (opts.ignoreSearch ? u.pathname : u.pathname + u.search)
+        : rawUrl;
+      for (const bucket of cacheStore.values()) {
+        if (bucket.has(key)) return bucket.get(key);
+        if (opts.ignoreSearch && bucket.has(u.pathname)) return bucket.get(u.pathname);
+      }
+      return undefined;
+    }
+  };
+
+  let fetchHandler = async () => new MockResponse('live', { status: 200 });
+  const mockSelf = {
+    location: { origin: 'https://prompt-router.pages.dev' },
+    addEventListener(type, fn) { listeners[type] = fn; },
+    async skipWaiting() { skipWaitingCalled = true; },
+    clients: { async claim() { claimCalled = true; } }
+  };
+
+  const swSandbox = {
+    self: mockSelf,
+    caches: mockCaches,
+    fetch: req => fetchHandler(req),
+    Response: MockResponse,
+    URL,
+    Promise,
+    console
+  };
+  vm.createContext(swSandbox);
+  vm.runInContext(swSrc, swSandbox);
+
+  // 1. install: waitUntil resolves only after caching + skipWaiting()
+  let installPromise;
+  listeners.install({ waitUntil(p) { installPromise = p; } });
+  assert.ok(installPromise instanceof Promise, 'install must pass a Promise to waitUntil');
+  await flushMicrotasks();
+  assert.strictEqual(skipWaitingCalled, false, 'skipWaiting must not run before caching finishes');
+  resolveAddGate();
+  await installPromise;
+  assert.strictEqual(skipWaitingCalled, true, 'skipWaiting must run before install waitUntil resolves');
+
+  // 2. activate: deletes old pr-v11 and calls clients.claim()
+  let activatePromise;
+  listeners.activate({ waitUntil(p) { activatePromise = p; } });
+  await activatePromise;
+  assert.strictEqual(cacheStore.has('pr-v11'), false, 'activate must delete old pr-v11 cache');
+  assert.strictEqual(cacheStore.has('pr-v12'), true, 'activate must keep pr-v12 cache');
+  assert.strictEqual(claimCalled, true, 'activate must call clients.claim()');
+
+  // 3. fetch: ignores ?lang= and third-party analytics
+  const dispatchFetch = req => {
+    let responded = null;
+    const waitPromises = [];
+    listeners.fetch({
+      request: req,
+      respondWith(p) { responded = p; },
+      waitUntil(p) { waitPromises.push(p); }
+    });
+    return { responded, waitPromises };
+  };
+
+  assert.strictEqual(dispatchFetch({ method: 'GET', url: 'https://prompt-router.pages.dev/?lang=de' }).responded, null);
+  assert.strictEqual(dispatchFetch({ method: 'GET', url: 'https://static.cloudflareinsights.com/beacon.min.js' }).responded, null);
+
+  // 4. fetch: caches same-origin 200 response on miss, and uses e.waitUntil revalidation on hit
+  fetchHandler = async () => new MockResponse('fresh-stocks', { status: 200, type: 'basic' });
+  const miss = dispatchFetch({ method: 'GET', url: 'https://prompt-router.pages.dev/fresh-asset', mode: 'cors' });
+  const missRes = await miss.responded;
+  assert.strictEqual(missRes.body, 'fresh-stocks');
+  await flushMicrotasks();
+  assert.strictEqual(cacheStore.get('pr-v12').has('/fresh-asset'), true, '200 same-origin response must be cached');
+
+  let revalidated = false;
+  fetchHandler = async () => { revalidated = true; return new MockResponse('revalidated', { status: 200, type: 'basic' }); };
+  const hit = dispatchFetch({ method: 'GET', url: 'https://prompt-router.pages.dev/fresh-asset', mode: 'cors' });
+  const hitRes = await hit.responded;
+  assert.strictEqual(hitRes.body, 'fresh-stocks');
+  assert.strictEqual(hit.waitPromises.length, 1, 'Cache hit must register background revalidation via e.waitUntil');
+  await Promise.all(hit.waitPromises);
+  assert.strictEqual(revalidated, true);
+
+  // 5. Offline navigation fallback to cached '/'
+  fetchHandler = async () => { throw new Error('Network down'); };
+  const offlineNav = dispatchFetch({ method: 'GET', url: 'https://prompt-router.pages.dev/uncached-page', mode: 'navigate' });
+  const offlineRes = await offlineNav.responded;
+  assert.strictEqual(offlineRes.status, 200);
+  assert.strictEqual(offlineRes.body, 'cached:/');
 });
 
 // ─────────────────────────────────────────────────────────────

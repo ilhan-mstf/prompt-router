@@ -10,20 +10,20 @@ Prompt Router is a free, privacy-first web utility for prompt engineers, develop
 
 ## AI Provider URL Routing Syntax
 
-Prompt Router routes prefilled prompts to LLM chat interfaces using standard URL query parameters:
+Prompt Router routes prefilled prompts to LLM chat interfaces using direct URL query parameters (and uses automatic clipboard copy + tab open for providers without query-param prefill):
 
 - **ChatGPT (OpenAI)**: `https://chatgpt.com/?q={encoded_prompt}`
 - **Claude (Anthropic)**: `https://claude.ai/new?q={encoded_prompt}`
-- **Gemini (Google)**: `https://gemini.google.com/app?q={encoded_prompt}`
-- **Microsoft Copilot**: `https://copilot.microsoft.com/?q={encoded_prompt}`
+- **Gemini (Google)**: `https://gemini.google.com/app` *(clipboard-assisted paste)*
+- **Microsoft Copilot**: `https://copilot.microsoft.com/` *(clipboard-assisted paste)*
 - **Perplexity AI**: `https://www.perplexity.ai/search?q={encoded_prompt}`
 - **DeepSeek**: `https://chat.deepseek.com/?q={encoded_prompt}`
-- **Grok (xAI)**: `https://x.com/i/grok?text={encoded_prompt}`
+- **Grok (xAI)**: `https://grok.com/?q={encoded_prompt}`
 - **Mistral Le Chat**: `https://chat.mistral.ai/chat?q={encoded_prompt}`
-- **Qwen (Alibaba)**: `https://chat.qwen.ai/?q={encoded_prompt}`
-- **Kimi (Moonshot)**: `https://www.kimi.com/en?q={encoded_prompt}`
-- **Z.ai (Zhipu)**: `https://z.ai/chat?q={encoded_prompt}`
-- **Meta AI**: `https://www.meta.ai/?q={encoded_prompt}`
+- **Qwen (Alibaba)**: `https://chat.qwen.ai/` *(clipboard-assisted paste)*
+- **Kimi (Moonshot)**: `https://www.kimi.com/en` *(clipboard-assisted paste)*
+- **Z.ai (Zhipu)**: `https://z.ai/chat` *(clipboard-assisted paste)*
+- **Meta AI**: `https://www.meta.ai/?prompt={encoded_prompt}`
 
 ## Prompt Libraries
 
