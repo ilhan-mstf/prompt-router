@@ -19,6 +19,7 @@
     "test": "npm run build && npm run lint && npm run test:routes",
     "sync:pages": "node scripts/sync-pages.js",
     "audit": "node scripts/audit-site.js",
+    "queue:check": "node scripts/check-blog-queue.js",
     "publish:next": "node scripts/publish-next-post.js",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },

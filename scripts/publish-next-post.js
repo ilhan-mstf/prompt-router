@@ -23,7 +23,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const isDryRun = process.argv.includes('--dry-run');
+const isDryRun = process.argv.includes('--dry-run') || process.env.DRY_RUN === 'true';
 
 function run(cmd, opts = {}) {
   return execSync(cmd, { cwd: ROOT, encoding: 'utf-8', stdio: ['pipe', 'pipe', 'pipe'], ...opts });
@@ -201,11 +201,12 @@ export function publishNext() {
     // Check if there are any unlinked posts already on the branch
     const wired = wireUnlinkedBlogPosts();
     if (wired.length > 0) {
-      log('Unlinked posts found and wired on current branch. Running sync, build and test...');
+      log('Unlinked posts found and wired on current branch. Running sync, build, test, and audit...');
       run('npm run sync:pages', { stdio: 'inherit' });
       run('npm run build', { stdio: 'inherit' });
       run('npm test', { stdio: 'inherit' });
-      if (!isDryRun) {
+      run('npm run audit', { stdio: 'inherit' });
+      if (!isDryRun && run('git status --porcelain').trim()) {
         run('git add -A');
         run(`git commit -m "feat(blog): wire ${wired.join(', ')} and update sitemap"`);
         try { run('git push origin main'); } catch (e) { log(`Push note: ${e.message}`); }
@@ -250,11 +251,16 @@ export function publishNext() {
   run('npm run sync:pages', { stdio: 'inherit' });
   run('npm run build', { stdio: 'inherit' });
 
-  // 5. Run test suite to verify full integrity
-  log('Running automated test suite...');
+  // 5. Run test suite and production audit to verify full integrity
+  log('Running automated test suite and production audit...');
   run('npm test', { stdio: 'inherit' });
+  run('npm run audit', { stdio: 'inherit' });
 
   // 6. Commit publication
+  const pendingStatus = run('git status --porcelain').trim();
+  if (!pendingStatus) {
+    throw new Error(`No workspace changes after merging ${nextBranch}; aborting empty commit.`);
+  }
   const commitMsg = wired.length > 0
     ? `feat(blog): publish ${wired.join(', ')} and update sitemap [cron]`
     : `feat(blog): merge ${nextBranch} and update sitemap [cron]`;

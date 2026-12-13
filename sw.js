@@ -4,8 +4,8 @@ const CACHE_NAME = 'pr-v12';
 
 const CORE_ASSETS = [
   '/',
-  '/css/core.3f36ea68.css',
-  '/css/prompt.7f803e33.css',
+  '/css/core.56bf9fbc.css',
+  '/css/prompt.efac745d.css',
   '/js/locales.713606bc.js',
   '/js/prompt.c9ba835b.js',
   '/site.webmanifest',

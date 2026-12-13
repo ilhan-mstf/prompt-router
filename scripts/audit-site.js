@@ -40,8 +40,12 @@ function findDivInButton(text) {
   return matches;
 }
 
+const BLOG_POSTS = PROD_PAGES.filter(f => f.startsWith('blog-') && f.endsWith('.html'));
+const EXPECTED_PROD_PAGES = 1 + VALID_LIBS.length + 2 + BLOG_POSTS.length;
+
 console.log(`🔍 Auditing ${PROD_PAGES.length} production HTML pages & locale bundles...\n`);
-check(PROD_PAGES.length === 36, `Expected 36 production HTML pages, found ${PROD_PAGES.length}`);
+check(BLOG_POSTS.length >= 20, `Expected at least 20 blog posts, found ${BLOG_POSTS.length}`);
+check(PROD_PAGES.length === EXPECTED_PROD_PAGES, `Expected ${EXPECTED_PROD_PAGES} production HTML pages, found ${PROD_PAGES.length}`);
 
 // 1. Zero <div> inside <button> across all 36 pages, js/prompt.js, and _worker.js
 for (const page of PROD_PAGES) {
@@ -309,6 +313,11 @@ check(totalI18nPrompts === 1896, `Expected 1896 localized prompts, audited ${tot
 check(!STALE_YEAR_RE.test(JSON.stringify(LIB_LOCALES)), 'LIB_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
 check(!STALE_YEAR_RE.test(JSON.stringify(APP_LOCALES)), 'APP_LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
 check(!STALE_YEAR_RE.test(JSON.stringify(LOCALES)), 'LOCALES contains stale year (2025/2026/4T25/1T26/2T26)');
+
+// 14. Skip-to-content CSS lives in css/core.css (loaded by blog/FAQ/404 as well as app/library pages)
+const coreCss = fs.readFileSync(path.join(ROOT, 'css/core.css'), 'utf-8');
+check(/\.skip\s*\{[^}]*position:\s*absolute;[^}]*top:\s*-100px;/s.test(coreCss), '[css/core.css] .skip must position off-screen (top: -100px)');
+check(/\.skip:focus\s*\{[^}]*top:\s*0;/s.test(coreCss), '[css/core.css] .skip:focus must reveal at top: 0');
 
 if (errors.length > 0) {
   console.error(`❌ Site audit failed with ${errors.length} issue(s):`);

@@ -436,8 +436,24 @@ function buildRelatedGuidesHtml(currentSlug) {
   return `\n  <section class="related-libs" aria-labelledby="lbl-related">\n    <span class="lbl-heading" id="lbl-related">Related Guides</span>\n    <nav class="related-grid" aria-label="Related guides and prompt libraries">\n${links}\n    </nav>\n  </section>`;
 }
 
-function syncBlogOrFaqPage(filePath, fileName) {
-  let html = fs.readFileSync(filePath, 'utf-8');
+const BLOG_FOOTER_GRID_HTML = `<nav class="footer-grid" aria-label="Prompt libraries">
+        <a href="/stocks">Stock Analysis</a>
+        <a href="/finance">Personal Finance</a>
+        <a href="/dev">Dev &amp; Coding</a>
+        <a href="/writing">Writing &amp; Content</a>
+        <a href="/marketing">Marketing &amp; Growth</a>
+        <a href="/job">Job Search</a>
+        <a href="/startup">Startup &amp; Founders</a>
+        <a href="/data">Data Analysis</a>
+        <a href="/design">Design &amp; UX</a>
+        <a href="/student">Student &amp; Study</a>
+        <a href="/productivity">Productivity</a>
+        <a href="/legal">Legal &amp; Contracts</a>
+        <a href="/sales">Sales &amp; Deals</a>
+      </nav>`;
+
+export function transformBlogOrFaqHtml(inputHtml, fileName) {
+  let html = inputHtml;
   const slug = fileName.replace('.html', '');
   const isPost = fileName.startsWith('blog-');
 
@@ -470,7 +486,11 @@ function syncBlogOrFaqPage(filePath, fileName) {
     `function updIcon(t){var i=document.getElementById('themeToggleIcon'),b=document.getElementById('themeToggleBtn'),lbl=t==='dark'?'Switch to light mode':'Switch to dark mode';if(i)i.textContent=t==='dark'?'☀️':'🌙';if(b){b.title=lbl;b.setAttribute('aria-label',lbl);}}`
   );
 
-  // 4. Footer /faq link parity (especially on 20 blog-* posts)
+  // 4. Footer /faq link parity, library order, Grok URL & clumsy.svg dimensions
+  html = html.replace(
+    /<nav\s+class="footer-grid"[^>]*>[\s\S]*?<\/nav>/i,
+    BLOG_FOOTER_GRID_HTML
+  );
   html = html.replace(
     /(<nav\s+class="footer-links"[^>]*>[\s\S]*?<a\s+href="\/blog">Blog<\/a>)(\s*<\/nav>)/i,
     (match, prefix, suffix) => {
@@ -478,10 +498,19 @@ function syncBlogOrFaqPage(filePath, fileName) {
       return `${prefix}\n        <a href="/faq">FAQ</a>${suffix}`;
     }
   );
+  html = html.replace(/https:\/\/x\.com\/i\/grok/g, 'https://grok.com');
+  html = html.replace(
+    /(<img\s+src="\/clumsy\.svg"[^>]*?)width="\d+"\s+height="\d+"/i,
+    '$1width="140" height="105"'
+  );
 
-  // 5. Light theme-color, og:locale, og:image:alt, Organization author, BreadcrumbList JSON-LD
+  // 5. Light theme-color, M3 Google Fonts URL, og:locale, og:image:alt, Organization author, BreadcrumbList JSON-LD
   html = ensureLightThemeColor(html);
   html = ensureMaterialSymbolIcon(html, 'info');
+  html = html.replace(
+    /DM\+Mono:ital,wght@0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,wght@0,9\.\.144,200;0,9\.\.144,600;1,9\.\.144,200|DM\+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9\.\.144,200;0,9\.\.144,600;1,9\.\.144,200/g,
+    'DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300'
+  );
   html = html.replace(/1,9\.\.144,300\.\.600/g, '1,9..144,300');
 
   if (!html.includes('property="og:locale"')) {
@@ -581,11 +610,22 @@ function syncBlogOrFaqPage(filePath, fileName) {
     html = html.replace(/\s*<\/article>/, `${relatedHtml}\n</article>`);
   }
 
+  return html;
+}
+
+function syncBlogOrFaqPage(filePath, fileName) {
+  const inputHtml = fs.readFileSync(filePath, 'utf-8');
+  const html = transformBlogOrFaqHtml(inputHtml, fileName);
   fs.writeFileSync(filePath, html, 'utf-8');
 }
 
 export function syncPages() {
-  console.log('⚡ Syncing all 36 production HTML pages...');
+  const blogPosts = fs.readdirSync(ROOT)
+    .filter(f => f.startsWith('blog-') && f.endsWith('.html'))
+    .sort();
+  const contentPages = ['blog.html', 'faq.html', ...blogPosts];
+  const totalPages = 1 + VALID_LIBS.length + contentPages.length;
+  console.log(`⚡ Syncing all ${totalPages} production HTML pages...`);
 
   // Part A: index.html + 13 library pages
   syncAppOrLibPage(path.join(ROOT, 'index.html'), false, null);
@@ -595,15 +635,11 @@ export function syncPages() {
   console.log(`  ✓ Synced 14 app/library pages (index.html + ${VALID_LIBS.length} libraries)`);
 
   // Part B: blog.html, faq.html, and all blog-*.html posts
-  const blogPosts = fs.readdirSync(ROOT)
-    .filter(f => f.startsWith('blog-') && f.endsWith('.html'))
-    .sort();
-  const contentPages = ['blog.html', 'faq.html', ...blogPosts];
   for (const file of contentPages) {
     syncBlogOrFaqPage(path.join(ROOT, file), file);
   }
   console.log(`  ✓ Synced ${contentPages.length} blog/FAQ pages (blog.html, faq.html, ${blogPosts.length} posts)`);
-  console.log('🎉 All 36 production pages synced idempotently!\n');
+  console.log(`🎉 All ${totalPages} production pages synced idempotently!\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

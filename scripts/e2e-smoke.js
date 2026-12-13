@@ -542,15 +542,36 @@ async function run() {
         const res = await fetch(`${baseUrl}${route}`);
         assert.strictEqual(res.status, 200, `${route} must return HTTP 200`);
         await cdp.navigate(`${baseUrl}${route}`);
-        const check = await cdp.evalJS(`(() => {
+        const checkBefore = await cdp.evalJS(`(() => {
           const main = document.querySelector('main#main-content');
+          const skip = document.querySelector('a.skip');
+          return {
+            hasMain: Boolean(main),
+            hasSkip: Boolean(skip),
+            skipBefore: skip ? skip.getBoundingClientRect().bottom : 999
+          };
+        })()`);
+        assert.strictEqual(checkBefore.hasMain, true, `${route} must contain <main id="main-content">`);
+        assert.strictEqual(checkBefore.hasSkip, true, `${route} must contain a.skip link`);
+        assert.ok(checkBefore.skipBefore <= 0, `${route} a.skip must be hidden off-screen before focus (bottom=${checkBefore.skipBefore})`);
+
+        await cdp.send('Page.bringToFront');
+        await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+        await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+        await new Promise(r => setTimeout(r, 220));
+
+        const checkAfter = await cdp.evalJS(`(() => {
+          const skip = document.querySelector('a.skip');
+          const activeClass = document.activeElement ? document.activeElement.className : '';
+          const skipFocusedTop = skip ? skip.getBoundingClientRect().top : -999;
           const before = document.documentElement.dataset.theme;
           document.getElementById('themeToggleBtn').click();
           const after = document.documentElement.dataset.theme;
-          return { hasMain: Boolean(main), before, after };
+          return { activeClass, skipFocusedTop, before, after };
         })()`);
-        assert.strictEqual(check.hasMain, true, `${route} must contain <main id="main-content">`);
-        assert.notStrictEqual(check.before, check.after, `${route} #themeToggleBtn must toggle data-theme`);
+        assert.strictEqual(checkAfter.activeClass, 'skip', `${route} first Tab press must focus a.skip`);
+        assert.ok(checkAfter.skipFocusedTop >= 0, `${route} a.skip must transition into view when focused (top=${checkAfter.skipFocusedTop})`);
+        assert.notStrictEqual(checkAfter.before, checkAfter.after, `${route} #themeToggleBtn must toggle data-theme`);
       }
 
       const res404 = await fetch(`${baseUrl}/nonexistent-test-404`);

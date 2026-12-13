@@ -2,9 +2,15 @@ name: Publish Scheduled Blog Post
 
 on:
   schedule:
-    # Runs daily at 00:00 UTC to publish one queued blog post per day
-    - cron: '0 0 * * *'
+    # Off-peak daily schedule (06:17 UTC) to avoid GitHub Actions midnight queue drops
+    - cron: '17 6 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run queue discovery without merging or pushing'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -45,4 +51,6 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
       - name: Publish next blog post in queue
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
         run: node scripts/publish-next-post.js

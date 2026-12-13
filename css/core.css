@@ -352,6 +352,28 @@
   --red-soft:    rgba(224, 108, 108, 0.12);
 }
 
+/* ── Accessibility Skip Link ─────────────────────────────────── */
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 0 0 var(--r, 8px) var(--r, 8px);
+  text-decoration: none;
+  z-index: 9999;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: top 0.15s ease-out;
+}
+.skip:focus {
+  top: 0;
+  outline: 2px solid var(--focus, #d4a847);
+  outline-offset: 2px;
+}
+
 /* ── Reset ───────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

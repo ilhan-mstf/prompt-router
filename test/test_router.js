@@ -1582,9 +1582,12 @@ it('Zero <div> inside <button> across all 14 app/library pages and js/prompt.js'
   });
 });
 
-it('All 36 production pages include /faq footer link, <main id="main-content">, skip link, and valid JSON-LD', () => {
+it('All production pages include /faq footer link, <main id="main-content">, skip link, and valid JSON-LD', () => {
   const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && f !== '404.html' && !f.startsWith('google'));
-  assert.strictEqual(prodPages.length, 36, `Expected 36 production HTML pages, got ${prodPages.length}`);
+  const blogPosts = prodPages.filter(f => f.startsWith('blog-') && f.endsWith('.html'));
+  const expectedCount = 1 + VALID_LIBS.length + 2 + blogPosts.length;
+  assert.strictEqual(blogPosts.length >= 20, true, `Expected at least 20 blog posts, got ${blogPosts.length}`);
+  assert.strictEqual(prodPages.length, expectedCount, `Expected ${expectedCount} production HTML pages, got ${prodPages.length}`);
   prodPages.forEach(page => {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
     const footerNav = html.match(/<nav\s+class="footer-links"[^>]*>([\s\S]*?)<\/nav>/);
@@ -2379,6 +2382,15 @@ await itAsync('sw.js behavioral mock: install/waitUntil ordering, activate clean
   const offlineRes = await offlineNav.responded;
   assert.strictEqual(offlineRes.status, 200);
   assert.strictEqual(offlineRes.body, 'cached:/');
+});
+
+it('css/core.css defines off-screen .skip + .skip:focus and scripts/publish-next-post.js enforces npm run audit', () => {
+  const coreCss = fs.readFileSync(path.join(ROOT, 'css/core.css'), 'utf-8');
+  assert.strictEqual(/\.skip\s*\{[^}]*position:\s*absolute;[^}]*top:\s*-100px;/s.test(coreCss), true, 'css/core.css must hide .skip off-screen');
+  assert.strictEqual(/\.skip:focus\s*\{[^}]*top:\s*0;/s.test(coreCss), true, 'css/core.css must reveal .skip on focus');
+  const publisherSrc = fs.readFileSync(path.join(ROOT, 'scripts/publish-next-post.js'), 'utf-8');
+  assert.strictEqual(publisherSrc.includes("run('npm run audit'"), true, 'scripts/publish-next-post.js must run npm run audit before committing');
+  assert.strictEqual(publisherSrc.includes("run('npm run sync:pages'"), true, 'scripts/publish-next-post.js must run npm run sync:pages');
 });
 
 // ─────────────────────────────────────────────────────────────
