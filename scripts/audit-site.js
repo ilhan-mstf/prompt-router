@@ -18,7 +18,7 @@ const ROOT = path.resolve(__dirname, '..');
 
 const APP_PAGES = ['index.html', ...VALID_LIBS.map(l => `${l}.html`)];
 const PROD_PAGES = fs.readdirSync(ROOT)
-  .filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'))
+  .filter(f => f.endsWith('.html') && f !== 'mockup.html' && f !== '404.html' && !f.startsWith('google'))
   .sort();
 
 const errors = [];
@@ -94,15 +94,31 @@ for (const page of PROD_PAGES) {
   }
 }
 
-// 4. hreflang alternates + og:locale + og:image:alt present on all 14 app/library pages
+// 4. hreflang (exactly 8, no duplicates) + og:locale + og:image:alt present
 for (const page of APP_PAGES) {
   const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+  const hreflangs = html.match(/rel="alternate"\s+hreflang="/g) || [];
+  check(hreflangs.length === SUPPORTED_LANGS.length + 1, `[${page}] Expected ${SUPPORTED_LANGS.length + 1} hreflang tags, found ${hreflangs.length}`);
   check(html.includes('hreflang="x-default"'), `[${page}] Missing hreflang="x-default"`);
   for (const lang of SUPPORTED_LANGS) {
     check(html.includes(`hreflang="${lang}"`), `[${page}] Missing hreflang="${lang}"`);
   }
-  check(html.includes('property="og:locale"'), `[${page}] Missing og:locale`);
   check(html.includes('property="og:image:alt"'), `[${page}] Missing og:image:alt`);
+}
+for (const page of PROD_PAGES) {
+  const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+  check(html.includes('property="og:locale"'), `[${page}] Missing og:locale`);
+}
+for (const lib of VALID_LIBS) {
+  const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+  check(html.includes('id="lbl-prompt"') && html.includes('class="sr-only" id="lbl-prompt"'), `[${lib}.html] #lbl-prompt should use class="sr-only"`);
+}
+const page404 = path.join(ROOT, '404.html');
+check(fs.existsSync(page404), 'Missing 404.html');
+if (fs.existsSync(page404)) {
+  const h404 = fs.readFileSync(page404, 'utf-8');
+  check(h404.includes('noindex'), '[404.html] Missing noindex meta');
+  check(/<main\b[^>]*\bid="main-content"/.test(h404), '[404.html] Missing <main id="main-content">');
 }
 
 // 5. /faq present in .footer-links on all 36 pages

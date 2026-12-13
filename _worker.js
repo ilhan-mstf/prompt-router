@@ -136,6 +136,8 @@ function addSecurityHeaders(response, requestUrl) {
         newHeaders.set('Cache-Control', 'no-cache');
       } else if (p && p.match(/\.[a-f0-9]{8}\.(css|js)$/)) {
         newHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
+      } else if (p && /\.(?:svg|png|ico|webp|webmanifest)$/i.test(p)) {
+        newHeaders.set('Cache-Control', 'public, max-age=86400');
       }
     } catch {}
   }
@@ -511,6 +513,7 @@ export default {
           .on('span#lbl-faq',                     { element: el => { if (FAQ_HEADINGS[langSub]) el.setInnerContent(FAQ_HEADINGS[langSub]); } })
           .on('div#faqList',                      { element: el => { if (localizedFaqHtml) el.setInnerContent(localizedFaqHtml, { html: true }); } })
           .on('script[type="application/ld+json"]',{ element: el => el.remove() })
+          .on('link[rel="alternate"][hreflang]',  { element: el => el.remove() })
           .on('head',                             { element: el => el.append(`${hreflangHTML}${schemaHTML}<script>window.__LANG__="${langSub}";window.__LIB__="${lib}";window.__PROMPTS__=${JSON.stringify(localizedGroups)};</script>`, { html: true }) })
           .on('a.brand-link',                     { element: el => el.setAttribute('href', `/${langSub}`) })
           .on('a.new-prompt-btn',                 { element: el => el.setAttribute('href', `/${langSub}`) })
@@ -591,10 +594,11 @@ export default {
       }
 
       const rewritten = new HTMLRewriter()
+        .on('link[rel="alternate"][hreflang]', { element: el => el.remove() })
         .on('head', { element: el => el.append(hreflangHTML, { html: true }) })
         .transform(baseResponse);
 
-      return addSecurityHeaders(rewritten);
+      return addSecurityHeaders(rewritten, url);
     }
 
     // 8. Default: pass through to static assets (English homepage, css, js, etc.)

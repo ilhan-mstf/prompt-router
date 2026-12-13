@@ -286,7 +286,7 @@ it('Prompt parity: llms-full.txt contains exactly 316 prompts matching all 13 li
 });
 
 it('Sitemap 1:1 parity: every non-exempt HTML file corresponds to an indexed sitemap URL', () => {
-  const allHtml = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.startsWith('google') && f !== 'mockup.html');
+  const allHtml = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.startsWith('google') && f !== 'mockup.html' && f !== '404.html');
   allHtml.forEach(file => {
     const route = file === 'index.html' ? 'https://prompt-router.pages.dev/' : `https://prompt-router.pages.dev/${file.replace('.html', '')}`;
     assert.strictEqual(locMatches.includes(route), true, `Missing HTML page in sitemap: ${route}`);
@@ -916,7 +916,7 @@ it('All HTML pages use an inline SVG favicon that matches master favicon.svg', (
 
   const blogFiles = fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html'));
   const htmlFiles = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.startsWith('google'));
-  assert.strictEqual(htmlFiles.length, 17 + blogFiles.length, `Expected exactly ${17 + blogFiles.length} application and blog HTML files`);
+  assert.strictEqual(htmlFiles.length, 18 + blogFiles.length, `Expected exactly ${18 + blogFiles.length} application, utility, and blog HTML files`);
 
   for (const file of htmlFiles) {
     const html = fs.readFileSync(path.join(ROOT, file), 'utf-8');
@@ -1445,7 +1445,7 @@ it('PageSpeed optimizations: non-blocking fonts, subsetted icons, CLS-safe icon 
   const coreCSS = fs.readFileSync(path.join(ROOT, 'css/core.css'), 'utf-8');
   assert.strictEqual(/\.material-symbols-outlined\s*\{[^}]*width:\s*1em;[^}]*height:\s*1em;[^}]*overflow:\s*hidden;/.test(coreCSS), true, '.material-symbols-outlined must enforce 1em box for 0 CLS');
 
-  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && f !== '404.html' && !f.startsWith('google'));
   prodPages.forEach(page => {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
     assert.strictEqual(html.includes("media=\"print\" onload=\"this.media='all'\""), true, `${page} must load Google Fonts asynchronously`);
@@ -1474,7 +1474,7 @@ it('Accessibility guards: aria-hidden icons, unnested main landmark, and monoton
     assert.strictEqual(html.includes('<main class="canvas-container" id="main-content">'), true, `${page} must use <main class="canvas-container" id="main-content">`);
   });
 
-  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && f !== '404.html' && !f.startsWith('google'));
   prodPages.forEach(page => {
     const clean = fs.readFileSync(path.join(ROOT, page), 'utf-8').replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
     const levels = [...clean.matchAll(/<h([1-6])\b/g)].map(m => +m[1]);
@@ -1582,7 +1582,7 @@ it('Zero <div> inside <button> across all 14 app/library pages and js/prompt.js'
 });
 
 it('All 36 production pages include /faq footer link, <main id="main-content">, skip link, and valid JSON-LD', () => {
-  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && f !== '404.html' && !f.startsWith('google'));
   assert.strictEqual(prodPages.length, 36, `Expected 36 production HTML pages, got ${prodPages.length}`);
   prodPages.forEach(page => {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
@@ -1645,6 +1645,35 @@ it('css/prompt.css hides desktop duplicate topbar logo/toggle, keeps mobile .col
   assert.strictEqual(promptCSS.includes('.toast.toast-warn .material-symbols-outlined'), true, 'Missing .toast.toast-warn contrast rule');
   assert.strictEqual(/\.action-sub-btn\.delete:hover\s*\{[^}]*--md-sys-color-on-error-container/.test(promptCSS), true, 'Missing .action-sub-btn.delete:hover contrast token');
   assert.strictEqual(promptCSS.includes('[data-theme="light"] .nav-dropdown-menu a:hover'), true, 'Missing light theme .nav-dropdown-menu a:hover contrast fix');
+});
+
+it('Fixes duplicate hreflang in _worker.js, adds 404.html, polishes lang dropdown & chip separator, and defers library JS', () => {
+  const workerCode = fs.readFileSync(path.join(ROOT, '_worker.js'), 'utf-8');
+  const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+
+  assert.strictEqual(
+    (workerCode.match(/\.on\('link\[rel="alternate"\]\[hreflang\]'/g) || []).length >= 2,
+    true,
+    '_worker.js must remove existing hreflang links on both localized and English library routes'
+  );
+  assert.strictEqual(workerCode.includes('public, max-age=86400'), true, '_worker.js must cache static media assets for 86400s');
+
+  assert.strictEqual(fs.existsSync(path.join(ROOT, '404.html')), true, 'Missing 404.html');
+  const html404 = fs.readFileSync(path.join(ROOT, '404.html'), 'utf-8');
+  assert.strictEqual(html404.includes('noindex'), true, '404.html must include noindex');
+
+  assert.strictEqual(promptCSS.includes('.lang-select-wrap > .material-symbols-outlined'), true, '.lang-select-wrap icon positioning must use direct-child combinator');
+  assert.strictEqual(/\.editor-header-chip-wrap\s*\{[^}]*border-bottom:\s*1px solid var\(--border\);/.test(promptCSS), true, '.editor-header-chip-wrap must render bottom separator border');
+  assert.strictEqual(/trigger\.setAttribute\('aria-label'/.test(promptJS), false, '#langDropdownBtn must not override visible label with mismatched aria-label');
+  assert.strictEqual(promptJS.includes('class="sr-only"'), true, '#langDropdownBtn must use .sr-only prefix so visible text matches accessible name');
+
+  VALID_LIBS.forEach(lib => {
+    const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+    assert.strictEqual(html.includes('class="sr-only" id="lbl-prompt"'), true, `${lib}.html #lbl-prompt must be sr-only`);
+    assert.strictEqual(/<script src="\/js\/prompt\.[a-f0-9]{8}\.js" defer><\/script>/.test(html), true, `${lib}.html must defer prompt.js`);
+    assert.strictEqual(html.includes('1,9..144,300'), true, `${lib}.html must use trimmed Fraunces italic axis`);
+  });
 });
 
 // ─────────────────────────────────────────────────────────────

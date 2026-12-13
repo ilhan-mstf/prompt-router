@@ -890,10 +890,10 @@ function initCustomLangDropdown() {
   trigger.setAttribute('aria-haspopup', 'listbox');
   trigger.setAttribute('aria-expanded', 'false');
   trigger.setAttribute('aria-controls', 'langDropdownMenu');
-  trigger.setAttribute('aria-label', langSel.getAttribute('aria-label') || 'Language selector');
   trigger.innerHTML = `
     <span class="lang-dropdown-btn-left">
       <span class="material-symbols-outlined lang-dropdown-icon" aria-hidden="true">language</span>
+      <span class="sr-only">${escapeHTML(langSel.getAttribute('aria-label') || 'Language selector')}: </span>
       <span class="lang-dropdown-label" id="langDropdownLabel">${escapeHTML(activeOpt.textContent)}</span>
     </span>
     <span class="material-symbols-outlined lang-dropdown-arrow" aria-hidden="true">expand_more</span>

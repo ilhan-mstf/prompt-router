@@ -83,17 +83,17 @@
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" as="style">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&display=swap" as="style">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&display=swap" media="print" onload="this.media='all'">
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" as="style">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" media="print" onload="this.media='all'">
 <noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block">
 </noscript>
 
 <link rel="stylesheet" href="/css/core.3f36ea68.css">
-<link rel="stylesheet" href="/css/prompt.0fea6867.css">
+<link rel="stylesheet" href="/css/prompt.7f803e33.css">
 
   <script>
     (function(){try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(m?'dark':'light'));if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}})();
@@ -460,7 +460,7 @@ Include: what it means day-to-day, concrete examples of dos and don'ts, and what
 
       <!-- M3 Prompt Editor Card -->
       <div class="editor-card" id="editorCard">
-        <label for="prompt" class="lbl-heading" id="lbl-prompt">Your prompt</label>
+        <label for="prompt" class="sr-only" id="lbl-prompt">Your prompt</label>
         
         <!-- Active Template Chip -->
         <div class="editor-header-chip-wrap">
@@ -584,8 +584,8 @@ Include: what it means day-to-day, concrete examples of dos and don'ts, and what
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="/js/locales.cad403d5.js"></script>
-<script src="/js/prompt.6dea9a40.js"></script>
+<script src="/js/locales.cad403d5.js" defer></script>
+<script src="/js/prompt.01885eea.js" defer></script>
 <script>
 (function() {
 'use strict';
@@ -738,8 +738,7 @@ function escHtml(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
-renderCats();
-renderCards();
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { renderCats(); renderCards(); }); else { renderCats(); renderCards(); }
 
 window.__onPromptCleared = function() {
   selectedCard = null;

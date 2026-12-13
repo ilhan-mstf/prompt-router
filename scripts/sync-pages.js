@@ -112,11 +112,12 @@ function syncAppOrLibPage(filePath, isLib, lib) {
     EARLY_LANG_SCRIPT
   );
 
-  // 2. Preload subsetted Material Symbols stylesheet + light theme-color
+  // 2. Preload subsetted Material Symbols stylesheet + pin Fraunces italic 300 + light theme-color
   html = html.replace(
     /(?:<link\s+rel="preload"\s+href="https:\/\/fonts\.googleapis\.com\/css2\?family=Material\+Symbols\+Outlined:[^"]*"\s+as="style">\s*)?<link\s+rel="stylesheet"\s+href="(https:\/\/fonts\.googleapis\.com\/css2\?family=Material\+Symbols\+Outlined:[^"]*)"\s+media="print"\s+onload="this\.media='all'">/,
     `<link rel="preload" href="$1" as="style">\n<link rel="stylesheet" href="$1" media="print" onload="this.media='all'">`
   );
+  html = html.replace(/1,9\.\.144,300\.\.600/g, '1,9..144,300');
   html = ensureLightThemeColor(html);
 
   // 3. Eliminate HTML5 <div>-inside-<button> violations
@@ -191,6 +192,14 @@ function syncAppOrLibPage(filePath, isLib, lib) {
   for (const btnId of ['copyBtn', 'saveBtn', 'clearBtn', 'openSidebarBtn', 'topbarNavDropdownBtn']) {
     const re = new RegExp(`(<(?:button|a)[^>]*id="${btnId}"[^>]*)\\s+aria-label="[^"]*"`, 'g');
     html = html.replace(re, '$1');
+  }
+
+  // Visually hide #lbl-prompt on library pages (consistent with index.html while keeping accessible name)
+  if (isLib) {
+    html = html.replace(
+      '<label for="prompt" class="lbl-heading" id="lbl-prompt">',
+      '<label for="prompt" class="sr-only" id="lbl-prompt">'
+    );
   }
 
   // On #prompt-cards in library pages: replace role="region" aria-live="polite"
@@ -290,6 +299,16 @@ function syncAppOrLibPage(filePath, isLib, lib) {
       );
     }
 
+    // Add defer to locales/prompt scripts & guard inline renderCats()/renderCards() execution order
+    html = html.replace(
+      /<script src="(\/js\/(?:locales|prompt)(?:\.[a-f0-9]{8})?\.js)"><\/script>/g,
+      '<script src="$1" defer></script>'
+    );
+    html = html.replace(
+      /\n(?:if \(document\.readyState === 'loading'\) document\.addEventListener\('DOMContentLoaded', function\(\) \{ renderCats\(\); renderCards\(\); \}\); else \{ renderCats\(\); renderCards\(\); \}|renderCats\(\);\nrenderCards\(\);)\n/,
+      `\nif (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { renderCats(); renderCards(); }); else { renderCats(); renderCards(); }\n`
+    );
+
     // 7f. Guard inline ItemList IIFE with data-server="true" check and window.__PROMPTS__ fallback
     const promptsVarMatch = html.match(/const\s+([A-Z_]+PROMPTS)\s*=/);
     const promptsVar = promptsVarMatch ? promptsVarMatch[1] : 'DEV_PROMPTS';
@@ -364,8 +383,16 @@ function syncBlogOrFaqPage(filePath, fileName) {
     }
   );
 
-  // 5. Light theme-color, og:image:alt, Organization author, BreadcrumbList JSON-LD
+  // 5. Light theme-color, og:locale, og:image:alt, Organization author, BreadcrumbList JSON-LD
   html = ensureLightThemeColor(html);
+  html = html.replace(/1,9\.\.144,300\.\.600/g, '1,9..144,300');
+
+  if (!html.includes('property="og:locale"')) {
+    html = html.replace(
+      /(<meta property="og:image:height" content="\d+">)/,
+      '$1\n<meta property="og:locale" content="en_US">'
+    );
+  }
 
   if (!html.includes('property="og:image:alt"')) {
     html = html.replace(

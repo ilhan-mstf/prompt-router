@@ -5,9 +5,9 @@ const CACHE_NAME = 'pr-v11';
 const CORE_ASSETS = [
   '/',
   '/css/core.3f36ea68.css',
-  '/css/prompt.0fea6867.css',
+  '/css/prompt.7f803e33.css',
   '/js/locales.cad403d5.js',
-  '/js/prompt.6dea9a40.js',
+  '/js/prompt.01885eea.js',
   '/site.webmanifest',
   '/clumsy.svg',
   '/favicon.ico',
