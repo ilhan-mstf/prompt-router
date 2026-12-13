@@ -1524,6 +1524,390 @@ footer {
     margin-left: 2px;
   }
 }
+
+/* ── Round 2 Prototype: Context Bar, Sample Cards & Multi-AI Presets ── */
+.r2-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--gold-glow);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.r2-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r2-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+.r2-mode-tab:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-2);
+}
+.r2-mode-tab.active {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-color: var(--gold-dim);
+}
+.r2-mode-tab .material-symbols-outlined { font-size: 18px; }
+
+.r2-context-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--md-shape-corner-large);
+  padding: 14px 16px;
+  box-shadow: var(--md-elevation-level1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.r2-ctx-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.r2-ctx-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.r2-ctx-title-wrap .material-symbols-outlined { font-size: 18px; color: var(--gold); }
+.r2-ctx-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+.r2-ctx-count.has-active {
+  background: var(--gold-glow);
+  color: var(--gold);
+  border-color: var(--gold-dim);
+}
+.r2-ctx-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.r2-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 150ms, color 150ms, border-color 150ms;
+}
+.r2-mini-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-2);
+}
+.r2-mini-btn .material-symbols-outlined { font-size: 15px; }
+
+.r2-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.r2-context-bar.collapsed .r2-fields-grid,
+.r2-context-bar.collapsed .r2-bar-footer {
+  display: none;
+}
+.r2-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.r2-field label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.r2-field input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.r2-field input::placeholder { color: var(--text-3); }
+.r2-field input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-glow);
+}
+
+.r2-bar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.r2-watchlist {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.r2-wl-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  margin-right: 2px;
+}
+.r2-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+.r2-chip:hover { border-color: var(--gold-dim); background: var(--gold-glow); }
+.r2-chip.active {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  border-color: var(--gold-dim);
+}
+.r2-chip-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+}
+.r2-chip-del:hover { opacity: 1; background: rgba(128,128,128,0.2); }
+
+.r2-privacy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+.r2-privacy-pill .material-symbols-outlined { font-size: 16px; color: var(--gold); }
+
+.r2-samples-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.r2-samples-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.r2-sample-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.r2-sample-card {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: var(--md-shape-corner-medium);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: var(--md-elevation-level1);
+  transition: border-color 150ms, background 150ms, transform 150ms;
+}
+.r2-sample-card:hover {
+  border-color: var(--border-2);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+.r2-sample-card.selected {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+}
+.r2-sample-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.r2-sample-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+
+.r2-presets-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--md-shape-corner-medium);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 14px;
+}
+.r2-presets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.r2-presets-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.r2-presets-label .material-symbols-outlined { font-size: 16px; color: var(--gold); }
+.r2-presets-sub {
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+.r2-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r2-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--md-shape-corner-full);
+  border: 1px solid var(--border-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms, background 150ms, transform 150ms;
+}
+.r2-preset-btn:hover {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+  transform: translateY(-1px);
+}
+.r2-preset-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.r2-preset-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.r2-preset-models {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-2);
+}
+.r2-popup-fallback {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--gold-glow);
+  border: 1px solid var(--gold-dim);
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+.r2-popup-fallback.show { display: flex; }
+.r2-fallback-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.r2-fallback-links a {
+  padding: 4px 10px;
+  border-radius: var(--md-shape-corner-full);
+  background: var(--surface);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.r2-fallback-links a:hover { background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+
+@media (max-width: 900px) {
+  .r2-fields-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .r2-sample-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .r2-fields-grid { grid-template-columns: 1fr; }
+}
 </style>
 <script>
   (function(){
@@ -1713,6 +2097,52 @@ footer {
       <div class="hero">
         <h1 class="hero-tagline" id="heroTagline">Write once, <em>send everywhere</em></h1>
         <p class="hero-sub" id="heroSub">Compare responses from ChatGPT, Claude, Gemini, and many more in one click.</p>
+        <div class="r2-banner">Round 2 Prototype — Live Context Bars &amp; Multi-AI Presets</div>
+      </div>
+
+      <!-- Round 2: Vertical Mode Switcher -->
+      <div class="r2-mode-tabs" id="r2ModeTabs" role="tablist" aria-label="Round 2 library prototype switcher">
+        <button type="button" class="r2-mode-tab active" role="tab" aria-selected="true" data-mode="stocks" onclick="setR2Mode('stocks')">
+          <span class="material-symbols-outlined" aria-hidden="true">show_chart</span>
+          <span>Stock Analysis</span>
+        </button>
+        <button type="button" class="r2-mode-tab" role="tab" aria-selected="false" data-mode="finance" onclick="setR2Mode('finance')">
+          <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
+          <span>Personal Finance</span>
+        </button>
+        <button type="button" class="r2-mode-tab" role="tab" aria-selected="false" data-mode="job" onclick="setR2Mode('job')">
+          <span class="material-symbols-outlined" aria-hidden="true">work</span>
+          <span>Job Search</span>
+        </button>
+      </div>
+
+      <!-- Round 2: Interactive Context Bar -->
+      <section class="r2-context-bar" id="r2ContextBar" aria-label="Prompt context bar">
+        <div class="r2-ctx-header">
+          <div class="r2-ctx-title-wrap">
+            <span class="material-symbols-outlined" id="r2CtxIcon" aria-hidden="true">show_chart</span>
+            <span id="r2CtxTitle">Stock Context</span>
+            <span class="r2-ctx-count" id="r2CtxCount">0 active</span>
+          </div>
+          <div class="r2-ctx-actions">
+            <button type="button" class="r2-mini-btn" id="r2ToggleBarBtn" onclick="toggleR2Bar()">
+              <span class="material-symbols-outlined" id="r2ToggleIcon" aria-hidden="true">expand_less</span>
+              <span id="r2ToggleLbl">Hide</span>
+            </button>
+            <button type="button" class="r2-mini-btn" onclick="resetR2Context()">
+              <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+        <div class="r2-fields-grid" id="r2Fields"></div>
+        <div class="r2-bar-footer" id="r2BarFooter"></div>
+      </section>
+
+      <!-- Round 2: Sample Cards showing Live Interpolation -->
+      <div class="r2-samples-wrap">
+        <span class="r2-samples-label" id="r2SamplesLabel">Click a card (typing above updates brackets live in editor)</span>
+        <div class="r2-sample-cards" id="r2SampleCards"></div>
       </div>
 
       <!-- M3 Prompt Editor Card -->
@@ -1766,6 +2196,22 @@ footer {
 
       <!-- M3 Providers Section ("Open in") -->
       <div class="providers-section">
+        <!-- Round 2: Multi-AI Verification Presets -->
+        <div class="r2-presets-wrap" id="r2PresetsWrap">
+          <div class="r2-presets-head">
+            <span class="r2-presets-label">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              <span>Multi-AI Verification Presets</span>
+            </span>
+            <span class="r2-presets-sub">One-click 2–3 tab launch (auto-copies prompt for Gemini)</span>
+          </div>
+          <div class="r2-presets-row" id="r2PresetsRow"></div>
+          <div class="r2-popup-fallback" id="r2PopupFallback" role="status" aria-live="polite">
+            <span id="r2PopupFallbackMsg">Popup blocked — prompt copied, open remaining tabs:</span>
+            <span class="r2-fallback-links" id="r2PopupFallbackLinks"></span>
+          </div>
+        </div>
+
         <div class="section-heading-row">
           <span class="lbl-heading" id="lblOpenIn">Open in</span>
         </div>
@@ -2029,20 +2475,20 @@ const MOCK_LOCALES = {
 };
 
 /* ── Providers ──────────────────────────────────────────────── */
-const enc = encodeURIComponent;
+const enc = s => encodeURIComponent(typeof s.toWellFormed === 'function' ? s.toWellFormed() : String(s));
 const PROVIDERS = [
-  { id: 'chatgpt',    label: 'ChatGPT',    color: 'var(--c-chatgpt)',    url: q => `https://chatgpt.com/?q=${enc(q)}` },
-  { id: 'claude',     label: 'Claude',      color: 'var(--c-claude)',     url: q => `https://claude.ai/new?q=${enc(q)}` },
-  { id: 'gemini',     label: 'Gemini',      color: 'var(--c-gemini)',     url: q => `https://gemini.google.com/app?q=${enc(q)}` },
-  { id: 'copilot',    label: 'Copilot',     color: 'var(--c-copilot)',    url: q => `https://copilot.microsoft.com/?q=${enc(q)}` },
-  { id: 'perplexity', label: 'Perplexity',  color: 'var(--c-perplexity)', url: q => `https://www.perplexity.ai/search?q=${enc(q)}` },
-  { id: 'deepseek',   label: 'DeepSeek',    color: 'var(--c-deepseek)',   url: q => `https://chat.deepseek.com/?q=${enc(q)}` },
-  { id: 'grok',       label: 'Grok',        color: 'var(--c-grok)',       url: q => `https://x.com/i/grok?text=${enc(q)}` },
-  { id: 'lechat',     label: 'Le Chat',     color: 'var(--c-lechat)',     url: q => `https://chat.mistral.ai/chat?q=${enc(q)}` },
-  { id: 'qwen',       label: 'Qwen',        color: 'var(--c-qwen)',       url: q => `https://chat.qwen.ai/?q=${enc(q)}` },
-  { id: 'kimi',       label: 'Kimi',        color: 'var(--c-kimi)',       url: q => `https://www.kimi.com/en?q=${enc(q)}` },
-  { id: 'zai',        label: 'Z.ai',        color: 'var(--c-zai)',        url: q => `https://z.ai/chat?q=${enc(q)}` },
-  { id: 'meta',       label: 'Meta AI',     color: 'var(--c-meta)',       url: q => `https://www.meta.ai/?q=${enc(q)}` },
+  { id: 'chatgpt',    label: 'ChatGPT',    prefill: true,  baseUrl: 'https://chatgpt.com/',            color: 'var(--c-chatgpt)',    url: q => `https://chatgpt.com/?q=${enc(q)}` },
+  { id: 'claude',     label: 'Claude',     prefill: true,  baseUrl: 'https://claude.ai/new',           color: 'var(--c-claude)',     url: q => `https://claude.ai/new?q=${enc(q)}` },
+  { id: 'gemini',     label: 'Gemini',     prefill: false, baseUrl: 'https://gemini.google.com/app',   color: 'var(--c-gemini)',     url: q => `https://gemini.google.com/app?q=${enc(q)}` },
+  { id: 'copilot',    label: 'Copilot',    prefill: false, baseUrl: 'https://copilot.microsoft.com/',  color: 'var(--c-copilot)',    url: q => `https://copilot.microsoft.com/?q=${enc(q)}` },
+  { id: 'perplexity', label: 'Perplexity', prefill: true,  baseUrl: 'https://www.perplexity.ai/',      color: 'var(--c-perplexity)', url: q => `https://www.perplexity.ai/search?q=${enc(q)}` },
+  { id: 'deepseek',   label: 'DeepSeek',   prefill: true,  baseUrl: 'https://chat.deepseek.com/',      color: 'var(--c-deepseek)',   url: q => `https://chat.deepseek.com/?q=${enc(q)}` },
+  { id: 'grok',       label: 'Grok',       prefill: true,  baseUrl: 'https://grok.com/',               color: 'var(--c-grok)',       url: q => `https://grok.com/?q=${enc(q)}` },
+  { id: 'lechat',     label: 'Le Chat',    prefill: true,  baseUrl: 'https://chat.mistral.ai/chat',    color: 'var(--c-lechat)',     url: q => `https://chat.mistral.ai/chat?q=${enc(q)}` },
+  { id: 'qwen',       label: 'Qwen',       prefill: false, baseUrl: 'https://chat.qwen.ai/',           color: 'var(--c-qwen)',       url: q => `https://chat.qwen.ai/?q=${enc(q)}` },
+  { id: 'kimi',       label: 'Kimi',       prefill: false, baseUrl: 'https://www.kimi.com/en',         color: 'var(--c-kimi)',       url: q => `https://www.kimi.com/en?q=${enc(q)}` },
+  { id: 'zai',        label: 'Z.ai',       prefill: false, baseUrl: 'https://z.ai/chat',               color: 'var(--c-zai)',        url: q => `https://z.ai/chat?q=${enc(q)}` },
+  { id: 'meta',       label: 'Meta AI',    prefill: true,  baseUrl: 'https://www.meta.ai/',            color: 'var(--c-meta)',       url: q => `https://www.meta.ai/?prompt=${enc(q)}` },
 ];
 
 /* ── State ──────────────────────────────────────────────────── */
@@ -2152,6 +2598,8 @@ function closeMobileSidebar() {
 function newPrompt() {
   promptInput.value = '';
   activeItemId = null;
+  r2SelectedIdx = null;
+  document.querySelectorAll('.r2-sample-card.selected').forEach(el => el.classList.remove('selected'));
   activeBadge.classList.remove('show');
   handleInput();
   renderSidebar();
@@ -2162,6 +2610,8 @@ function newPrompt() {
 function clearActiveTemplate(e) {
   if (e) e.stopPropagation();
   activeItemId = null;
+  r2SelectedIdx = null;
+  document.querySelectorAll('.r2-sample-card.selected').forEach(el => el.classList.remove('selected'));
   activeBadge.classList.remove('show');
   renderSidebar();
 }
@@ -2224,6 +2674,8 @@ function savePrompt() {
 function clearPrompt() {
   promptInput.value = '';
   activeItemId = null;
+  r2SelectedIdx = null;
+  document.querySelectorAll('.r2-sample-card.selected').forEach(el => el.classList.remove('selected'));
   activeBadge.classList.remove('show');
   handleInput();
   renderSidebar();
@@ -2242,7 +2694,392 @@ function openAI(p) {
   const q = promptInput.value.trim();
   if (!q) { showToast('Write a prompt first'); return; }
   logHistory(q, p.id);
-  window.open(p.url(q), '_blank');
+  const needsClip = p.prefill === false || q.length > 2000;
+  const targetUrl = needsClip ? p.baseUrl : p.url(q);
+  const w = window.open(targetUrl, '_blank');
+  if (!w) { showToast('Popup blocked — copy & paste instead'); return; }
+  try { w.opener = null; } catch {}
+  if (needsClip && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(q).then(() => showToast(`Copied! Paste into ${p.label}`)).catch(() => {});
+  }
+}
+
+/* ── Round 2 Prototype Logic: Context Bar, Interpolation & Presets ── */
+const R2_MODES = {
+  stocks: {
+    icon: 'show_chart',
+    title: 'Stock Context',
+    fields: [
+      { key: 'ticker', label: 'Ticker / Company', placeholder: 'e.g. NVDA' },
+      { key: 'period', label: 'Filing Period', placeholder: 'e.g. Q1 2027 10-Q' },
+      { key: 'price', label: 'Share Price', placeholder: 'e.g. $142' },
+      { key: 'peers', label: 'Peers', placeholder: 'e.g. AMD, AVGO, TSM' }
+    ],
+    presets: [
+      { label: 'Fact-Check + Reasoning', ids: ['perplexity', 'claude'] },
+      { label: 'Consensus Cross-Check', ids: ['chatgpt', 'gemini', 'deepseek'] }
+    ],
+    samples: [
+      {
+        title: '10-K / 10-Q filing teardown',
+        cat: 'Fundamental Analysis',
+        text: "Conduct a deep-dive analysis of this company's latest 10-K or 10-Q filing.\n\nCompany: [Ticker / Company Name]\nFiling Period: [e.g. FY 2027 10-K or Q1 2027 10-Q]\nCurrent Stock Price: $[Price]\n\nAnalyze revenue growth drivers, margin trajectory, balance sheet quality, FCF vs. net income, and top 3 Item 1A risks."
+      },
+      {
+        title: 'Relative valuation & peer multiples',
+        cat: 'Valuation & Modeling',
+        text: "Conduct a relative valuation multiples analysis comparing this target company against its closest peer group.\n\nTarget Company: [Ticker]\nCurrent Stock Price: $[Price]\nPeers: [Peer 1, Peer 2, Peer 3, Peer 4]\n\nDeliver a valuation matrix (EV/Revenue, EV/EBITDA, Forward P/E), premium/discount justification, and target price range."
+      },
+      {
+        title: 'Economic moat & competitive audit',
+        cat: 'Fundamental Analysis',
+        text: "Evaluate the competitive advantage and economic moat of this company using Morningstar's moat framework.\n\nCompany: [Company / Ticker]\nMain Competitors: [list 2-4 competitors]\n\nRate Network Effects, Switching Costs, Cost Advantage, Intangible Assets, and Efficient Scale, then name the #1 long-term threat."
+      }
+    ]
+  },
+  finance: {
+    icon: 'account_balance_wallet',
+    title: 'Personal Finance Context',
+    fields: [
+      { key: 'income', label: 'Monthly Net Income', placeholder: 'e.g. $6,200' },
+      { key: 'currency', label: 'Currency Symbol', placeholder: 'e.g. $ or €' },
+      { key: 'goal', label: 'Primary Savings Goal', placeholder: 'e.g. Emergency fund + ETFs' },
+      { key: 'apr', label: 'Top Debt APR', placeholder: 'e.g. 21.9%' }
+    ],
+    presets: [
+      { label: 'Fact-Check + Reasoning', ids: ['perplexity', 'claude'] },
+      { label: 'Consensus Cross-Check', ids: ['chatgpt', 'gemini', 'deepseek'] }
+    ],
+    samples: [
+      {
+        title: '50/30/20 budget & cash flow',
+        cat: 'Budgeting & Cash Flow',
+        text: "Design a realistic monthly 50/30/20 budget optimized for maximum savings without feeling restrictive.\n\nMonthly Net Income: $[Amount]\nFixed Essential Expenses (Rent, Utilities, Groceries): $[Amount]\nTop Debt APR: [APR%]\nPrimary Goal: [e.g. save for down payment, eliminate debt, build emergency fund]\n\nDeliver an allocation breakdown and exact monthly transfer schedule."
+      },
+      {
+        title: 'Debt payoff: snowball vs. avalanche',
+        cat: 'Debt Management',
+        text: "Compare Debt Snowball vs. Debt Avalanche for my debt profile.\n\nMonthly Net Income: $[Amount]\nExtra Monthly Cash for Debt: $[Amount]\nHighest Interest Rate: [APR%]\n\nCalculate interest saved and exact debt-free timeline for both strategies."
+      },
+      {
+        title: 'Emergency fund sizing',
+        cat: 'Saving & Liquidity',
+        text: "Calculate the right emergency fund target for my household.\n\nMonthly Net Income: $[Amount]\nMonthly Core Survival Expenses: $[Amount]\nGoal Priority: [Primary Goal]\n\nRecommend target months, where to keep the reserve, and monthly contribution milestones."
+      }
+    ]
+  },
+  job: {
+    icon: 'work',
+    title: 'Job Search Context',
+    fields: [
+      { key: 'role', label: 'Target Role', placeholder: 'e.g. Staff Backend Engineer' },
+      { key: 'company', label: 'Target Company', placeholder: 'e.g. Stripe' },
+      { key: 'level', label: 'Experience Level', placeholder: 'e.g. Senior (7+ yrs)' },
+      { key: 'skills', label: 'Key Skills / JD Focus', placeholder: 'e.g. Go, Kafka, Distributed Systems' }
+    ],
+    presets: [
+      { label: 'Career Polish Pair', ids: ['claude', 'chatgpt'] },
+      { label: 'Research + Interview Prep', ids: ['perplexity', 'claude'] }
+    ],
+    samples: [
+      {
+        title: 'Tailor resume to job description',
+        cat: 'Resume & CV',
+        text: "Tailor my resume summary and top bullets for this target role (use [X%] placeholders if metrics are missing).\n\nTarget Role: [job title]\nCompany: [company name]\nSeniority Level: [experience level]\nPriority JD Keywords: [list them]\n\nRewrite my top 5 experience bullets cleanly and flag missing keywords."
+      },
+      {
+        title: 'Hiring manager cold email / DM',
+        cat: 'Outreach',
+        text: "Draft a concise cold outreach message to a hiring manager.\n\nTarget Role: [job title]\nCompany: [company name]\nMy Core Strengths: [key skills]\n\nKeep it under 120 words with one quantified hook and a low-friction ask."
+      },
+      {
+        title: 'Company & interview deep-dive',
+        cat: 'Interview Prep',
+        text: "Prepare a tailored interview briefing and top 6 likely technical/behavioral questions.\n\nRole: [job title]\nCompany: [company name]\nLevel: [experience level]\nFocus Areas: [key skills]\n\nInclude smart questions I should ask the panel."
+      }
+    ]
+  }
+};
+
+const DEFAULT_WL = [
+  { ticker: 'NVDA', period: 'Q1 2027 10-Q', price: '$142', peers: 'AMD, AVGO, TSM' },
+  { ticker: 'AAPL', period: 'Q1 2027 10-Q', price: '$238', peers: 'MSFT, GOOGL, META' },
+  { ticker: 'MSFT', period: 'Q1 2027 10-Q', price: '$445', peers: 'AMZN, GOOGL, ORCL' }
+];
+
+let r2Mode = 'stocks';
+let r2SelectedIdx = 0;
+
+function getR2CtxMap() {
+  try { return JSON.parse(safeGet('pr_mock_r2_ctx')) || {}; } catch { return {}; }
+}
+function saveR2Ctx(mode, ctx) {
+  const all = getR2CtxMap();
+  all[mode] = ctx;
+  safeSet('pr_mock_r2_ctx', JSON.stringify(all));
+}
+function getR2Watchlist() {
+  try {
+    const raw = safeGet('pr_mock_r2_wl');
+    const parsed = raw ? JSON.parse(raw) : null;
+    return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_WL;
+  } catch { return DEFAULT_WL; }
+}
+function setR2Watchlist(list) { safeSet('pr_mock_r2_wl', JSON.stringify(list.slice(0, 8))); }
+
+function cleanPriceValue(val) {
+  return String(val || '').trim().replace(/^[\$€£₺R$\s]+/, '');
+}
+
+function interpolateR2(rawText, mode, ctx) {
+  let out = rawText;
+  if (mode === 'stocks') {
+    const ticker = (ctx.ticker || '').trim();
+    const period = (ctx.period || '').trim();
+    const priceRaw = (ctx.price || '').trim();
+    const priceClean = cleanPriceValue(priceRaw);
+    const peers = (ctx.peers || '').trim();
+    if (ticker) {
+      out = out.replace(/\[(?:Ticker \/ Company Name|Company Name \/ Ticker|Company \/ Ticker|Ticker|Company)\]/gi, ticker);
+    }
+    if (period) {
+      out = out.replace(/\[e\.g\. FY 2027 10-K or Q1 2027 10-Q\]/gi, period);
+    }
+    if (priceClean) {
+      out = out.replace(/\$\[Price\]/gi, priceRaw.startsWith('$') || priceRaw.startsWith('€') ? priceRaw : `$${priceClean}`);
+      out = out.replace(/\[Price\]/gi, priceRaw);
+    }
+    if (peers) {
+      out = out.replace(/\[(?:Peer 1, Peer 2, Peer 3, Peer 4|list 2-4 competitors)\]/gi, peers);
+    }
+  } else if (mode === 'finance') {
+    const cur = (ctx.currency || '').trim();
+    const inc = (ctx.income || '').trim();
+    const goal = (ctx.goal || '').trim();
+    const apr = (ctx.apr || '').trim();
+    if (cur) out = out.replace(/\$\[(Amount)\]/g, `${cur}[$1]`);
+    if (inc) {
+      const hasCur = /^([$€£₺]|R\$)/.test(inc);
+      out = out.split('\n').map(line => {
+        if (/monthly net income/i.test(line)) {
+          return line.replace(/(?:[$€£₺]|R\$)?\[Amount\]/g, hasCur ? inc : `${cur || '$'}${inc}`);
+        }
+        return line;
+      }).join('\n');
+    }
+    if (goal) {
+      out = out.replace(/\[(?:e\.g\. save for down payment, eliminate debt, build emergency fund|Primary Goal)\]/gi, goal);
+    }
+    if (apr) {
+      out = out.replace(/\[APR%\]/gi, apr);
+    }
+  } else if (mode === 'job') {
+    const role = (ctx.role || '').trim();
+    const comp = (ctx.company || '').trim();
+    const lvl = (ctx.level || '').trim();
+    const skills = (ctx.skills || '').trim();
+    if (role) out = out.replace(/\[job title\]/gi, role);
+    if (comp) out = out.replace(/\[company name\]/gi, comp);
+    if (lvl) out = out.replace(/\[experience level\]/gi, lvl);
+    if (skills) out = out.replace(/\[(?:list them|key skills)\]/gi, skills);
+  }
+  return out;
+}
+
+function renderR2UI(shouldUpdateEditor = true) {
+  const cfg = R2_MODES[r2Mode];
+  const ctx = getR2CtxMap()[r2Mode] || {};
+
+  document.querySelectorAll('.r2-mode-tab').forEach(btn => {
+    const active = btn.dataset.mode === r2Mode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  document.getElementById('r2CtxIcon').textContent = cfg.icon;
+  document.getElementById('r2CtxTitle').textContent = cfg.title;
+
+  const filledCount = cfg.fields.filter(f => (ctx[f.key] || '').trim().length > 0).length;
+  const countEl = document.getElementById('r2CtxCount');
+  countEl.textContent = filledCount ? `${filledCount} active` : '0 filled';
+  countEl.classList.toggle('has-active', filledCount > 0);
+
+  // Fields grid
+  const fieldsEl = document.getElementById('r2Fields');
+  fieldsEl.innerHTML = cfg.fields.map(f => `
+    <div class="r2-field">
+      <label for="r2_in_${f.key}">${escapeHTML(f.label)}</label>
+      <input type="text" id="r2_in_${f.key}" data-key="${f.key}" value="${escapeHTML(ctx[f.key] || '')}" placeholder="${escapeHTML(f.placeholder)}" autocomplete="off">
+    </div>
+  `).join('');
+
+  fieldsEl.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const nextCtx = {};
+      fieldsEl.querySelectorAll('input').forEach(el => {
+        if (el.dataset && el.dataset.key) nextCtx[el.dataset.key] = el.value;
+      });
+      saveR2Ctx(r2Mode, nextCtx);
+      const cnt = cfg.fields.filter(f => (nextCtx[f.key] || '').trim().length > 0).length;
+      countEl.textContent = cnt ? `${cnt} active` : '0 filled';
+      countEl.classList.toggle('has-active', cnt > 0);
+      if (r2SelectedIdx !== null) applyR2Sample(r2SelectedIdx, false);
+    });
+  });
+
+  // Footer (Watchlist on stocks, Privacy pill on finance, Hint on job)
+  const footerEl = document.getElementById('r2BarFooter');
+  if (r2Mode === 'stocks') {
+    const wl = getR2Watchlist();
+    const curTicker = (ctx.ticker || '').trim().toUpperCase();
+    footerEl.innerHTML = `
+      <div class="r2-watchlist">
+        <span class="r2-wl-label">Watchlist:</span>
+        ${wl.map(item => `
+          <span class="r2-chip ${curTicker === item.ticker ? 'active' : ''}" data-ticker="${escapeHTML(item.ticker)}">
+            <button type="button" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;" onclick="applyWatchlistChip('${escapeHTML(item.ticker)}')">${escapeHTML(item.ticker)}</button>
+            ${wl.length > 1 ? `<button type="button" class="r2-chip-del" aria-label="Remove ${escapeHTML(item.ticker)}" onclick="removeWatchlistChip('${escapeHTML(item.ticker)}')">&times;</button>` : ''}
+          </span>
+        `).join('')}
+        <button type="button" class="r2-mini-btn" onclick="pinCurrentTicker()">
+          <span class="material-symbols-outlined" aria-hidden="true">add</span>
+          <span>Pin current</span>
+        </button>
+      </div>
+    `;
+  } else if (r2Mode === 'finance') {
+    footerEl.innerHTML = `<span class="r2-privacy-pill"><span class="material-symbols-outlined" aria-hidden="true">lock</span> Local-only in browser — use rounded figures, never account numbers</span>`;
+  } else {
+    footerEl.innerHTML = `<span class="r2-privacy-pill"><span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span> Fills [job title], [company name], experience &amp; keywords live in editor</span>`;
+  }
+
+  // Sample Cards
+  const cardsEl = document.getElementById('r2SampleCards');
+  cardsEl.innerHTML = cfg.samples.map((s, idx) => `
+    <button type="button" class="r2-sample-card ${r2SelectedIdx === idx ? 'selected' : ''}" onclick="applyR2Sample(${idx}, true)">
+      <span class="r2-sample-title">${escapeHTML(s.title)}</span>
+      <span class="r2-sample-meta">${escapeHTML(s.cat)}</span>
+    </button>
+  `).join('');
+
+  // Multi-AI Presets
+  const presetsEl = document.getElementById('r2PresetsRow');
+  presetsEl.innerHTML = cfg.presets.map((pr, idx) => {
+    const provObjs = pr.ids.map(id => PROVIDERS.find(p => p.id === id)).filter(Boolean);
+    return `
+      <button type="button" class="r2-preset-btn" onclick="launchR2Preset(${idx})">
+        <span class="r2-preset-dots">${provObjs.map(p => `<span class="r2-preset-dot" style="background:${p.color}"></span>`).join('')}</span>
+        <span>${escapeHTML(pr.label)}</span>
+        <span class="r2-preset-models">(${provObjs.map(p => p.label).join(' + ')})</span>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('r2PopupFallback').classList.remove('show');
+  if (shouldUpdateEditor && r2SelectedIdx !== null) {
+    applyR2Sample(r2SelectedIdx, false);
+  }
+}
+
+function applyR2Sample(idx, focusEditor) {
+  const cfg = R2_MODES[r2Mode];
+  const sample = cfg.samples[idx];
+  if (!sample) return;
+  r2SelectedIdx = idx;
+  const ctx = getR2CtxMap()[r2Mode] || {};
+  promptInput.value = interpolateR2(sample.text, r2Mode, ctx);
+  activeItemId = null;
+  if (activeBadgeText) activeBadgeText.textContent = sample.title;
+  activeBadge.title = sample.title;
+  activeBadge.classList.add('show');
+  handleInput();
+  document.querySelectorAll('.r2-sample-card').forEach((el, i) => el.classList.toggle('selected', i === idx));
+  if (focusEditor) promptInput.focus();
+}
+
+function setR2Mode(mode) {
+  if (!R2_MODES[mode]) return;
+  r2Mode = mode;
+  r2SelectedIdx = 0;
+  renderR2UI(true);
+}
+
+function toggleR2Bar() {
+  const bar = document.getElementById('r2ContextBar');
+  const collapsed = bar.classList.toggle('collapsed');
+  document.getElementById('r2ToggleIcon').textContent = collapsed ? 'expand_more' : 'expand_less';
+  document.getElementById('r2ToggleLbl').textContent = collapsed ? 'Show' : 'Hide';
+}
+
+function resetR2Context() {
+  saveR2Ctx(r2Mode, {});
+  renderR2UI(true);
+  showToast('Context cleared');
+}
+
+function applyWatchlistChip(ticker) {
+  const item = getR2Watchlist().find(x => x.ticker === ticker) || { ticker };
+  saveR2Ctx('stocks', {
+    ticker: item.ticker,
+    period: item.period || 'Q1 2027 10-Q',
+    price: item.price || '',
+    peers: item.peers || ''
+  });
+  renderR2UI(true);
+}
+
+function pinCurrentTicker() {
+  const ctx = getR2CtxMap().stocks || {};
+  const ticker = (ctx.ticker || '').trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+  if (!ticker) { showToast('Enter a ticker first'); return; }
+  const wl = getR2Watchlist().filter(x => x.ticker !== ticker);
+  wl.unshift({ ticker, period: ctx.period || 'Q1 2027 10-Q', price: ctx.price || '', peers: ctx.peers || '' });
+  setR2Watchlist(wl);
+  renderR2UI(false);
+  showToast(`Pinned ${ticker}`);
+}
+
+function removeWatchlistChip(ticker) {
+  const wl = getR2Watchlist().filter(x => x.ticker !== ticker);
+  setR2Watchlist(wl.length ? wl : DEFAULT_WL);
+  renderR2UI(false);
+}
+
+function launchR2Preset(idx) {
+  const pr = R2_MODES[r2Mode].presets[idx];
+  if (!pr) return;
+  const q = promptInput.value.trim();
+  if (!q) { showToast('Write or pick a prompt first'); return; }
+
+  const needsClip = pr.ids.some(id => {
+    const p = PROVIDERS.find(x => x.id === id);
+    return !p || p.prefill === false || q.length > 2000;
+  });
+  if (needsClip && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(q).catch(() => {});
+  }
+
+  const blocked = [];
+  pr.ids.forEach(id => {
+    const p = PROVIDERS.find(x => x.id === id);
+    if (!p) return;
+    logHistory(q, p.id);
+    const url = (p.prefill === false || q.length > 2000) ? p.baseUrl : p.url(q);
+    const w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch {} }
+    else blocked.push({ p, url });
+  });
+
+  const fb = document.getElementById('r2PopupFallback');
+  const linksEl = document.getElementById('r2PopupFallbackLinks');
+  if (blocked.length > 0) {
+    linksEl.innerHTML = blocked.map(b => `<a href="${escapeHTML(b.url)}" target="_blank" rel="noopener noreferrer">Open ${escapeHTML(b.p.label)} &nearr;</a>`).join('');
+    fb.classList.add('show');
+    showToast(`${blocked.length} tab(s) blocked — use fallback links below`);
+  } else {
+    fb.classList.remove('show');
+    showToast(`Opened ${pr.label}${needsClip ? ' (prompt copied for Gemini)' : ''}`);
+  }
 }
 
 /* ── Render Sidebar Items ───────────────────────────────────── */
@@ -2487,6 +3324,10 @@ window.toggleTheme = toggleTheme;
 /* ── Initialize ─────────────────────────────────────────────── */
 renderProviders();
 changeLanguage('en');
+if (!safeGet('pr_mock_r2_ctx')) {
+  saveR2Ctx('stocks', { ticker: 'NVDA', period: 'Q1 2027 10-Q', price: '$142', peers: 'AMD, AVGO, TSM' });
+}
+renderR2UI(true);
 handleInput();
 const initialTheme = document.documentElement.getAttribute('data-theme') || getSystemTheme();
 updateThemeIcon(initialTheme);
