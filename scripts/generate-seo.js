@@ -60,6 +60,26 @@ const LIB_DESCRIPTIONS = {
   finance: 'Prompts for 50/30/20 budgeting, debt payoff, emergency funds, index investing, and FI/RE goals.',
 };
 
+function isOnlyAssetHashDiff(fullPath) {
+  try {
+    const diff = execSync(`git diff -U0 -- "${fullPath}"`, {
+      cwd: ROOT,
+      encoding: 'utf-8',
+      stdio: ['pipe', 'pipe', 'ignore']
+    });
+    const changedLines = diff
+      .split('\n')
+      .filter(line => (line.startsWith('+') || line.startsWith('-')) && !line.startsWith('+++') && !line.startsWith('---'));
+    if (changedLines.length === 0) return false;
+    return changedLines.every(line =>
+      /\/(?:css|js)\/[a-z-]+\.[a-f0-9]{8}\.(?:css|js)/.test(line) ||
+      /data:image\/svg\+xml/.test(line)
+    );
+  } catch {
+    return false;
+  }
+}
+
 function getGitDate(filePath, fallbackDate) {
   try {
     const fullPath = path.isAbsolute(filePath) ? filePath : path.join(ROOT, filePath);
@@ -69,13 +89,20 @@ function getGitDate(filePath, fallbackDate) {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore']
     }).trim();
-    if (dirty) return fallbackDate;
-    const dateStr = execSync(`git log -1 --format="%as" -- "${fullPath}"`, {
+    if (dirty && !dirty.startsWith('??') && !isOnlyAssetHashDiff(fullPath)) {
+      return fallbackDate;
+    }
+    if (dirty.startsWith('??')) return fallbackDate;
+    const logOut = execSync(`git log -n 10 --format="%cs %s" -- "${fullPath}"`, {
       cwd: ROOT,
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore']
     }).trim();
-    return dateStr || fallbackDate;
+    if (!logOut) return fallbackDate;
+    const lines = logOut.split('\n');
+    const substantive = lines.find(l => !/^\d{4}-\d{2}-\d{2}\s+(?:chore|build)\b.*(?:hash|asset|manifest)/i.test(l));
+    const chosen = substantive || lines[0];
+    return chosen.slice(0, 10) || fallbackDate;
   } catch {
     return fallbackDate;
   }
@@ -109,12 +136,25 @@ export function generateSitemap() {
 
   const urls = [];
 
+  const homeAlternates = [
+    { hreflang: 'x-default', href: `${BASE_URL}/` },
+    { hreflang: 'en', href: `${BASE_URL}/` },
+    ...nonEnLangs.map(l => ({ hreflang: l, href: `${BASE_URL}/${l}` })),
+  ];
+
+  const libAlternates = lib => [
+    { hreflang: 'x-default', href: `${BASE_URL}/${lib}` },
+    { hreflang: 'en', href: `${BASE_URL}/${lib}` },
+    ...nonEnLangs.map(l => ({ hreflang: l, href: `${BASE_URL}/${l}/${lib}` })),
+  ];
+
   // 1. English Homepage
   urls.push({
     loc: `${BASE_URL}/`,
     lastmod: homeDate,
     changefreq: 'weekly',
-    priority: '1.0'
+    priority: '1.0',
+    alternates: homeAlternates,
   });
 
   // 2. Localized Homepages
@@ -123,7 +163,8 @@ export function generateSitemap() {
       loc: `${BASE_URL}/${lang}`,
       lastmod: homeDate,
       changefreq: 'weekly',
-      priority: '0.9'
+      priority: '0.9',
+      alternates: homeAlternates,
     });
   }
 
@@ -134,7 +175,8 @@ export function generateSitemap() {
       loc: `${BASE_URL}/${lib}`,
       lastmod: libDate,
       changefreq: 'weekly',
-      priority: '0.8'
+      priority: '0.8',
+      alternates: libAlternates(lib),
     });
   }
 
@@ -172,7 +214,7 @@ export function generateSitemap() {
     });
   }
 
-  // 6. Localized Libraries (11 * 6 = 66)
+  // 6. Localized Libraries (13 * 6 = 78)
   for (const lang of nonEnLangs) {
     for (const lib of VALID_LIBS) {
       const libDate = getGitDate(`${lib}.html`, homeDate);
@@ -180,17 +222,23 @@ export function generateSitemap() {
         loc: `${BASE_URL}/${lang}/${lib}`,
         lastmod: libDate,
         changefreq: 'weekly',
-        priority: '0.8'
+        priority: '0.8',
+        alternates: libAlternates(lib),
       });
     }
   }
 
   // Format XML
   let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-  xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
   for (const u of urls) {
     xml += '  <url>\n';
     xml += `    <loc>${u.loc}</loc>\n`;
+    if (Array.isArray(u.alternates)) {
+      for (const alt of u.alternates) {
+        xml += `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${alt.href}" />\n`;
+      }
+    }
     xml += `    <lastmod>${u.lastmod}</lastmod>\n`;
     xml += `    <changefreq>${u.changefreq}</changefreq>\n`;
     xml += `    <priority>${u.priority}</priority>\n`;
@@ -274,8 +322,8 @@ export function generateLlmsTxt() {
   txt += '## Guides & Blog Articles\n\n';
   txt += `- [Frequently Asked Questions (FAQ)](${BASE_URL}/faq): Comprehensive answers to common questions about Prompt Router, privacy, model routing, supported AI providers, and prompt engineering.\n`;
   txt += `- [Meta AI Integration Guide](${BASE_URL}/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.\n`;
-  txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 260+ battle-tested AI prompts across 11 professional domains.\n`;
-  txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, and 11 AI models.\n`;
+  txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 310+ battle-tested AI prompts across 13 professional domains.\n`;
+  txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, 12 quick templates, 13 domains, and 12 AI models.\n`;
   txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all ${getBlogCount()} prompt engineering articles, model comparisons, and cost optimization guides.\n`;
   txt += `- [AI for Stock Analysis & Personal Finance](${BASE_URL}/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.\n`;
   txt += `- [Customer Support Prompts Guide](${BASE_URL}/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.\n`;
@@ -370,8 +418,8 @@ export function generateLlmsFullTxt() {
   txt += '---\n';
   txt += '## Guides & Blog Articles\n\n';
   txt += `- [Meta AI Integration Guide](${BASE_URL}/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.\n`;
-  txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 260+ battle-tested AI prompts across 11 professional domains.\n`;
-  txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, and 11 AI models.\n`;
+  txt += `- [The Curated Prompt Library Guide](${BASE_URL}/blog-prompt-library): 310+ battle-tested AI prompts across 13 professional domains.\n`;
+  txt += `- [Introducing the New Prompt Router](${BASE_URL}/blog-new-look): Major redesign with collapsible sidebar, clean canvas, 12 quick templates, 13 domains, and 12 AI models.\n`;
   txt += `- [Prompt Engineering Blog](${BASE_URL}/blog): Index of all ${getBlogCount()} prompt engineering articles, model comparisons, and cost optimization guides.\n`;
   txt += `- [AI for Stock Analysis & Personal Finance](${BASE_URL}/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.\n`;
   txt += `- [Customer Support Prompts Guide](${BASE_URL}/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.\n`;

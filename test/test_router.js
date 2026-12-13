@@ -810,9 +810,9 @@ it('All application pages, library pages, blog index and blog posts include cent
 // ─────────────────────────────────────────────────────────────
 console.log('\n⚡ 11. Service Worker & Offline Resiliency:');
 
-it('sw.js precaches all blog posts and version bumped to pr-v10', () => {
+it('sw.js precaches all blog posts and version bumped to pr-v11', () => {
   const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
-  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v10';"), true, 'sw.js cache name is not pr-v10');
+  assert.strictEqual(swCode.includes("const CACHE_NAME = 'pr-v11';"), true, 'sw.js cache name is not pr-v11');
   const blogFiles = fs.readdirSync(ROOT).filter(f => f.startsWith('blog-') && f.endsWith('.html'));
   blogFiles.forEach(file => {
     const cleanRoute = `/${file.replace('.html', '')}`;
@@ -1012,9 +1012,9 @@ it('Topbar and footer navigation maintain complete parity across all application
 
     // Topbar check: Libraries dropdown & Blog link
     assert.strictEqual(
-      html.includes('<span>Libraries</span>'),
+      html.includes('<span id="lblTopbarLibraries">Libraries</span>'),
       true,
-      `Page ${page} missing '<span>Libraries</span>' in topbar navigation`
+      `Page ${page} missing '<span id="lblTopbarLibraries">Libraries</span>' in topbar navigation`
     );
     assert.strictEqual(
       html.includes('<a href="/blog" class="nav-link">Blog</a>'),
@@ -1051,9 +1051,9 @@ it('Topbar and footer navigation maintain complete parity across blog.html and a
       `Blog page ${file} missing '<a href="/">Home</a>' in topbar`
     );
     assert.strictEqual(
-      html.includes('<a href="/dev">Libraries</a>'),
+      html.includes('<a href="/stocks">Libraries</a>'),
       true,
-      `Blog page ${file} must have '<a href="/dev">Libraries</a>' in topbar (found legacy 'Dev' or drifted text)`
+      `Blog page ${file} must have '<a href="/stocks">Libraries</a>' in topbar (found legacy 'Dev' or drifted text)`
     );
     assert.strictEqual(
       html.includes('<a href="/blog"'),
@@ -1482,6 +1482,169 @@ it('Accessibility guards: aria-hidden icons, unnested main landmark, and monoton
       assert.strictEqual(levels[i] <= levels[i - 1] + 1, true, `${page} skips heading level h${levels[i - 1]} -> h${levels[i]}`);
     }
   });
+});
+
+it('index.html omits hidden FAQPage schema and _worker.js serves localized WebApplication schema on /de', async () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf-8');
+  const indexLd = [...indexHtml.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+  assert.strictEqual(indexLd.some(s => s['@type'] === 'FAQPage'), false, 'index.html must not embed hidden FAQPage JSON-LD');
+
+  const OriginalHTMLRewriter = globalThis.HTMLRewriter;
+  globalThis.HTMLRewriter = class MockHomeHTMLRewriter {
+    constructor() { this.handlers = []; }
+    on(selector, handler) { this.handlers.push({ selector, handler }); return this; }
+    transform() {
+      let headAppended = '';
+      for (const { selector, handler } of this.handlers) {
+        if (typeof handler.element === 'function') {
+          handler.element({
+            setAttribute() {},
+            setInnerContent() {},
+            getAttribute() { return null; },
+            remove() {},
+            append(content) { if (selector === 'head') headAppended += content; }
+          });
+        }
+      }
+      return new Response(`<!DOCTYPE html><html><head>${headAppended}</head><body></body></html>`, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' }
+      });
+    }
+  };
+
+  try {
+    const res = await worker.fetch(new Request('https://prompt-router.pages.dev/de'), mockEnv);
+    assert.strictEqual(res.status, 200);
+    const html = await res.text();
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+    const webApp = schemas.find(s => s['@type'] === 'WebApplication');
+    assert.ok(webApp, 'Missing WebApplication JSON-LD on /de');
+    assert.strictEqual(webApp.url, 'https://prompt-router.pages.dev/de');
+    assert.strictEqual(webApp.description.includes('Prompt Router'), true);
+  } finally {
+    globalThis.HTMLRewriter = OriginalHTMLRewriter;
+  }
+});
+
+it('BreadcrumbList position 1 is Startseite on /de/stocks and _worker.js icons have aria-hidden and zero div-in-button', async () => {
+  const workerJS = fs.readFileSync(path.join(ROOT, '_worker.js'), 'utf-8');
+  assert.strictEqual(/<span\s+class="material-symbols-outlined(?![^>]*aria-hidden="true")[^>]*>/.test(workerJS), false, '_worker.js has icon missing aria-hidden="true"');
+  assert.strictEqual(/<button\b[^>]*>(?:(?!<\/button>)[\s\S])*?<div\b(?:(?!<\/button>)[\s\S])*?<\/button>/i.test(workerJS), false, '_worker.js must not put <div> inside <button>');
+
+  const OriginalHTMLRewriter = globalThis.HTMLRewriter;
+  globalThis.HTMLRewriter = class MockLibHTMLRewriter {
+    constructor() { this.handlers = []; }
+    on(selector, handler) { this.handlers.push({ selector, handler }); return this; }
+    transform() {
+      let headAppended = '';
+      for (const { selector, handler } of this.handlers) {
+        if (typeof handler.element === 'function') {
+          handler.element({
+            setAttribute() {},
+            setInnerContent() {},
+            getAttribute() { return null; },
+            remove() {},
+            append(content) { if (selector === 'head') headAppended += content; }
+          });
+        }
+      }
+      return new Response(`<!DOCTYPE html><html><head>${headAppended}</head><body></body></html>`, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8' }
+      });
+    }
+  };
+
+  try {
+    const res = await worker.fetch(new Request('https://prompt-router.pages.dev/de/stocks'), mockEnv);
+    assert.strictEqual(res.status, 200);
+    const html = await res.text();
+    const schemas = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+    const webPage = schemas.find(s => s['@type'] === 'WebPage');
+    assert.ok(webPage, 'Missing WebPage JSON-LD on /de/stocks');
+    assert.strictEqual(webPage.breadcrumb.itemListElement[0].name, 'Startseite', 'BreadcrumbList position 1 on /de/stocks must be Startseite');
+  } finally {
+    globalThis.HTMLRewriter = OriginalHTMLRewriter;
+  }
+});
+
+it('Zero <div> inside <button> across all 14 app/library pages and js/prompt.js', () => {
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  assert.strictEqual(/<button\b[^>]*>(?:(?!<\/button>)[\s\S])*?<div\b(?:(?!<\/button>)[\s\S])*?<\/button>/i.test(promptJS), false, 'js/prompt.js contains <div> inside <button>');
+
+  APP_PAGES.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    const noScript = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.strictEqual(/<button\b[^>]*>(?:(?!<\/button>)[\s\S])*?<div\b(?:(?!<\/button>)[\s\S])*?<\/button>/i.test(noScript), false, `${page} contains static <div> inside <button>`);
+    assert.strictEqual(/<button\b[^>]*>[^\n]*<div\b/i.test(html), false, `${page} contains inline template <div> inside <button>`);
+  });
+});
+
+it('All 36 production pages include /faq footer link, <main id="main-content">, skip link, and valid JSON-LD', () => {
+  const prodPages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== 'mockup.html' && !f.startsWith('google'));
+  assert.strictEqual(prodPages.length, 36, `Expected 36 production HTML pages, got ${prodPages.length}`);
+  prodPages.forEach(page => {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf-8');
+    const footerNav = html.match(/<nav\s+class="footer-links"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(footerNav && footerNav[1].includes('href="/faq"'), `${page} missing /faq link in .footer-links`);
+    assert.strictEqual(/<main\b[^>]*\bid="main-content"/.test(html), true, `${page} missing <main id="main-content">`);
+    assert.strictEqual(html.includes('href="#main-content" class="skip"'), true, `${page} missing skip link`);
+    const ldScripts = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.strictEqual(ldScripts.length >= 1, true, `${page} missing JSON-LD`);
+    ldScripts.forEach(m => JSON.parse(m[1]));
+  });
+});
+
+it('All 13 library pages pre-render #providers, include static hreflang + og:locale + max-snippet, and guard ItemList with data-server="true"', () => {
+  VALID_LIBS.forEach(lib => {
+    const html = fs.readFileSync(path.join(ROOT, `${lib}.html`), 'utf-8');
+    const provMatch = html.match(/<ul class="providers" id="providers"[^>]*>([\s\S]*?)<\/ul>/);
+    assert.ok(provMatch && provMatch[1].includes('pc-chatgpt') && provMatch[1].includes('pc-meta'), `${lib}.html must pre-render all 12 #providers`);
+    assert.strictEqual(html.includes(`hreflang="x-default" href="https://prompt-router.pages.dev/${lib}"`), true, `${lib}.html missing static x-default hreflang`);
+    SUPPORTED_LANGS.forEach(lang => {
+      assert.strictEqual(html.includes(`hreflang="${lang}"`), true, `${lib}.html missing static hreflang="${lang}"`);
+    });
+    assert.strictEqual(html.includes('property="og:locale"'), true, `${lib}.html missing og:locale`);
+    assert.strictEqual(html.includes('max-snippet:-1'), true, `${lib}.html missing robots max-snippet:-1`);
+    assert.strictEqual(html.includes('data-server="true"'), true, `${lib}.html ItemList IIFE must check data-server="true"`);
+  });
+});
+
+it('sw.js precaches /stocks & /finance, drops /index.html & /og-image.png, and bypasses ?lang=', () => {
+  const swCode = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf-8');
+  const coreMatch = swCode.match(/const\s+CORE_ASSETS\s*=\s*\[([\s\S]*?)\];/);
+  assert.ok(coreMatch, 'Missing CORE_ASSETS in sw.js');
+  const coreAssets = coreMatch[1];
+  assert.strictEqual(coreAssets.includes("'/stocks'"), true, 'sw.js missing /stocks precache');
+  assert.strictEqual(coreAssets.includes("'/finance'"), true, 'sw.js missing /finance precache');
+  assert.strictEqual(coreAssets.includes("'/index.html'"), false, 'sw.js should not precache redundant /index.html');
+  assert.strictEqual(coreAssets.includes("'/og-image.png'"), false, 'sw.js should not precache /og-image.png');
+  assert.strictEqual(swCode.includes("url.searchParams.has('lang')"), true, 'sw.js must bypass ?lang= query params');
+});
+
+it('js/prompt.js guards selectionStart === selectionEnd, clipboard, opener=null, sessionStorage backup, charCount, lblTopbarLibraries, and lang regex', () => {
+  const promptJS = fs.readFileSync(path.join(ROOT, 'js/prompt.js'), 'utf-8');
+  assert.strictEqual(promptJS.includes('promptEl.selectionStart === promptEl.selectionEnd'), true, 'Missing selectionStart === selectionEnd guard on Cmd/Ctrl+C');
+  assert.strictEqual(promptJS.includes('!navigator.clipboard || !navigator.clipboard.writeText'), true, 'Missing navigator.clipboard guard');
+  assert.strictEqual(promptJS.includes('w.opener = null'), true, 'Missing window.open opener=null hardening');
+  assert.strictEqual(promptJS.includes("sessionStorage.removeItem('pr_draft_backup')"), true, 'Missing pr_draft_backup cleanup');
+  assert.strictEqual(promptJS.includes('currentLocale.charSingular'), true, 'Missing localized charSingular in updateCharCount');
+  assert.strictEqual(promptJS.includes("document.getElementById('lblTopbarLibraries')"), true, 'Missing lblTopbarLibraries localization');
+  assert.strictEqual(promptJS.includes('/^\\/([a-z]{2})(?=\\/|$)/'), true, 'Missing boundary regex /^\\/([a-z]{2})(?=\\/|$)/');
+});
+
+it('css/prompt.css hides desktop duplicate topbar logo/toggle, keeps mobile .collapse-btn visible, scrolls .nav-dropdown-menu, and fixes light copied & contrast', () => {
+  const promptCSS = fs.readFileSync(path.join(ROOT, 'css/prompt.css'), 'utf-8');
+  assert.strictEqual(promptCSS.includes('.app-layout:not(.sidebar-collapsed) .topbar-left .brand-link'), true, 'Missing desktop duplicate brand-link hiding rule');
+  assert.strictEqual(promptCSS.includes('.app-layout:not(.sidebar-collapsed) #openSidebarBtn'), true, 'Missing desktop duplicate #openSidebarBtn hiding rule');
+  const mobileBlock = promptCSS.slice(promptCSS.indexOf('@media (max-width: 900px)'));
+  assert.strictEqual(/\.collapse-btn\s*\{\s*display:\s*none\s*;?\s*\}/.test(mobileBlock), false, 'Mobile breakpoint must keep .collapse-btn visible');
+  assert.strictEqual(/\.nav-dropdown-menu\s*\{[^}]*overflow-y:\s*auto;/.test(promptCSS), true, '.nav-dropdown-menu must set overflow-y: auto');
+  assert.strictEqual(promptCSS.includes('[data-theme="light"] .btn-primary.copied'), true, 'Missing light theme .btn-primary.copied contrast fix');
+  assert.strictEqual(promptCSS.includes('.toast.toast-warn .material-symbols-outlined'), true, 'Missing .toast.toast-warn contrast rule');
+  assert.strictEqual(/\.action-sub-btn\.delete:hover\s*\{[^}]*--md-sys-color-on-error-container/.test(promptCSS), true, 'Missing .action-sub-btn.delete:hover contrast token');
+  assert.strictEqual(promptCSS.includes('[data-theme="light"] .nav-dropdown-menu a:hover'), true, 'Missing light theme .nav-dropdown-menu a:hover contrast fix');
 });
 
 // ─────────────────────────────────────────────────────────────

@@ -132,7 +132,9 @@ function addSecurityHeaders(response, requestUrl) {
   if (requestUrl) {
     try {
       const p = typeof requestUrl === 'string' ? new URL(requestUrl).pathname : requestUrl.pathname;
-      if (p && p.match(/\.[a-f0-9]{8}\.(css|js)$/)) {
+      if (p === '/sw.js') {
+        newHeaders.set('Cache-Control', 'no-cache');
+      } else if (p && p.match(/\.[a-f0-9]{8}\.(css|js)$/)) {
         newHeaders.set('Cache-Control', 'public, max-age=31536000, immutable');
       }
     } catch {}
@@ -163,7 +165,7 @@ function renderCardsHtml(groups) {
     const marginTop = idx === 0 ? '0' : '16px';
     html += `<span class="lbl-heading" style="margin-top: ${marginTop}; display: block;">${escHtml(group.cat)}</span>\n`;
     group.prompts.forEach(p => {
-      html += `<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">${escHtml(p.title)}</div><div class="prompt-card-preview">${escHtml(p.text)}</div></button>\n`;
+      html += `<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">${escHtml(p.title)}</span><span class="prompt-card-preview">${escHtml(p.text)}</span></button>\n`;
     });
   });
   return html;
@@ -191,7 +193,7 @@ function getLocalizedQuickListHtml(lang) {
   const tpls = QUICK_TEMPLATES[lang] || QUICK_TEMPLATES.en;
   let html = '\n';
   tpls.forEach((label, i) => {
-    html += `<button type="button" class="item-btn" data-tid="t_${i}"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon">bolt</span><span class="item-title">${escHtml(label)}</span></div><span class="m3-state-layer"></span></button>\n`;
+    html += `<button type="button" class="item-btn" data-tid="t_${i}"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">${escHtml(label)}</span></span><span class="m3-state-layer"></span></button>\n`;
   });
   return html;
 }
@@ -231,7 +233,7 @@ function getFooterDescHTML(lang) {
     '<a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, ' +
     '<a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, ' +
     '<a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, ' +
-    '<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, and ' +
+    '<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, ' + `${escHtml(m.conjAnd || 'and')} ` +
     '<a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. ' +
     `${m.footerDescOutro || ''}`;
 }
@@ -286,10 +288,21 @@ export default {
     if (lang && NON_EN_LANGS.has(lang)) {
       const rootUrl = new URL('/', request.url);
       const baseResponse = await env.ASSETS.fetch(new Request(rootUrl, request));
-      if (!baseResponse.ok) return addSecurityHeaders(baseResponse);
+      if (!baseResponse.ok) return addSecurityHeaders(baseResponse, url);
 
       const m = LOCALES[lang];
       const langUrl = `https://prompt-router.pages.dev/${lang}`;
+      const webAppSchema = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Prompt Router",
+        "url": langUrl,
+        "description": m.metaDesc || m.desc || '',
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": { "@type": "Organization", "name": "Prompt Router", "url": "https://prompt-router.pages.dev/" }
+      };
 
       const rewritten = new HTMLRewriter()
         .on('html',                             { element: el => el.setAttribute('lang', lang) })
@@ -310,6 +323,8 @@ export default {
         .on('span#lblSaveBtn',                  { element: el => el.setInnerContent(m.saveBtn) })
         .on('span#lblClearBtn',                 { element: el => el.setInnerContent(m.clearBtn) })
         .on('span#lbl-providers',               { element: el => el.setInnerContent(m.lblProviders) })
+        .on('span#lblTopbarLibraries',          { element: el => { if (m.topbarLibraries) el.setInnerContent(m.topbarLibraries); } })
+        .on('span#charCount',                   { element: el => el.setInnerContent(`0 ${m.charPlural || 'characters'}`) })
         .on('span#lblQuickPrompts',             { element: el => el.setInnerContent(m.quickPrompts || m.lblQuickPrompts) })
         .on('span#lblPromptLibraries',          { element: el => el.setInnerContent(m.promptLibraries || 'Prompt Libraries') })
         .on('span#lblSavedPrompts',             { element: el => el.setInnerContent(m.savedPrompts || m.lblSavedPrompts) })
@@ -321,10 +336,21 @@ export default {
         .on('textarea#prompt',                  { element: el => el.setAttribute('placeholder', m.placeholder) })
         .on('span#lblFooterLibraries',          { element: el => { if (m.promptLibraries) el.setInnerContent(m.promptLibraries); } })
         .on('p#footer-desc',                    { element: el => el.setInnerContent(getFooterDescHTML(lang), { html: true }) })
-        .on('head',                             { element: el => el.append(`<script>window.__LANG__="${lang}";</script>`, { html: true }) })
+        .on('script[type="application/ld+json"]',{ element: el => el.remove() })
+        .on('head',                             { element: el => el.append(`<script type="application/ld+json">${JSON.stringify(webAppSchema)}</script><script>window.__LANG__="${lang}";</script>`, { html: true }) })
         .on('a.brand-link',                     { element: el => el.setAttribute('href', `/${lang}`) })
         .on('a.new-prompt-btn',                 { element: el => el.setAttribute('href', `/${lang}`) })
-        .on('.footer-links a[href="/"]',        { element: el => el.setAttribute('href', `/${lang}`) })
+        .on('.footer-links a', { element: el => {
+          const href = el.getAttribute('href');
+          if (href === '/') {
+            el.setAttribute('href', `/${lang}`);
+            if (m.footerHome) el.setInnerContent(m.footerHome);
+          } else if (href === '/blog' && m.footerBlog) {
+            el.setInnerContent(m.footerBlog);
+          } else if (href === '/faq' && m.footerFaq) {
+            el.setInnerContent(m.footerFaq);
+          }
+        }})
         .on('#librariesList a.item-btn', { element: el => {
           const href = el.getAttribute('href');
           if (!href || !href.startsWith('/')) return;
@@ -334,7 +360,7 @@ export default {
             const meta = LIB_LOCALES[cleanLib] && LIB_LOCALES[cleanLib][lang];
             const icon = LIB_MATERIAL_ICONS[cleanLib] || 'auto_stories';
             if (meta && meta.name) {
-              el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
+              el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
             }
           }
         }})
@@ -363,7 +389,7 @@ export default {
         }})
         .transform(baseResponse);
 
-      return addSecurityHeaders(rewritten);
+      return addSecurityHeaders(rewritten, url);
     }
 
     // 6. Match non-English library subdirectories (e.g. /tr/dev, /es/writing, /de/marketing)
@@ -375,7 +401,7 @@ export default {
       if (NON_EN_LANGS.has(langSub) && VALID_LIBS.includes(lib)) {
         const libUrl = new URL(`/${lib}`, request.url);
         const baseResponse = await env.ASSETS.fetch(new Request(libUrl, request));
-        if (!baseResponse.ok) return addSecurityHeaders(baseResponse);
+        if (!baseResponse.ok) return addSecurityHeaders(baseResponse, url);
 
         const m = LOCALES[langSub] || {};
         const libMeta = (LIB_LOCALES[lib] && LIB_LOCALES[lib][langSub]) || {};
@@ -402,7 +428,7 @@ export default {
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": (m.sidebar || 'Home'), "item": `https://prompt-router.pages.dev/${langSub}` },
+              { "@type": "ListItem", "position": 1, "name": (m.homeBreadcrumb || 'Home'), "item": `https://prompt-router.pages.dev/${langSub}` },
               { "@type": "ListItem", "position": 2, "name": libMeta.name || (libMeta.title || '').split('—')[0].trim(), "item": canonicalUrl }
             ]
           }
@@ -465,6 +491,8 @@ export default {
           .on('span#lblSaveBtn',                  { element: el => { if (m.saveBtn) el.setInnerContent(m.saveBtn); } })
           .on('span#lblClearBtn',                 { element: el => { if (m.clearBtn) el.setInnerContent(m.clearBtn); } })
           .on('span#lbl-providers',               { element: el => { if (m.lblProviders) el.setInnerContent(m.lblProviders); } })
+          .on('span#lblTopbarLibraries',          { element: el => { if (m.topbarLibraries) el.setInnerContent(m.topbarLibraries); } })
+          .on('span#charCount',                   { element: el => el.setInnerContent(`0 ${m.charPlural || 'characters'}`) })
           .on('span#lblQuickPrompts',             { element: el => { if (m.quickPrompts || m.lblQuickPrompts) el.setInnerContent(m.quickPrompts || m.lblQuickPrompts); } })
           .on('span#lblPromptLibraries',          { element: el => { if (m.promptLibraries) el.setInnerContent(m.promptLibraries); } })
           .on('span#lblSavedPrompts',             { element: el => { if (m.savedPrompts || m.lblSavedPrompts) el.setInnerContent(m.savedPrompts || m.lblSavedPrompts); } })
@@ -486,7 +514,17 @@ export default {
           .on('head',                             { element: el => el.append(`${hreflangHTML}${schemaHTML}<script>window.__LANG__="${langSub}";window.__LIB__="${lib}";window.__PROMPTS__=${JSON.stringify(localizedGroups)};</script>`, { html: true }) })
           .on('a.brand-link',                     { element: el => el.setAttribute('href', `/${langSub}`) })
           .on('a.new-prompt-btn',                 { element: el => el.setAttribute('href', `/${langSub}`) })
-          .on('.footer-links a[href="/"]',        { element: el => el.setAttribute('href', `/${langSub}`) })
+          .on('.footer-links a', { element: el => {
+            const href = el.getAttribute('href');
+            if (href === '/') {
+              el.setAttribute('href', `/${langSub}`);
+              if (m.footerHome) el.setInnerContent(m.footerHome);
+            } else if (href === '/blog' && m.footerBlog) {
+              el.setInnerContent(m.footerBlog);
+            } else if (href === '/faq' && m.footerFaq) {
+              el.setInnerContent(m.footerFaq);
+            }
+          }})
           .on('#librariesList a.item-btn', { element: el => {
             const href = el.getAttribute('href');
             if (!href || !href.startsWith('/')) return;
@@ -496,7 +534,7 @@ export default {
               const meta = LIB_LOCALES[cleanLib] && LIB_LOCALES[cleanLib][langSub];
               const icon = LIB_MATERIAL_ICONS[cleanLib] || 'auto_stories';
               if (meta && meta.name) {
-                el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
+                el.setInnerContent(`<div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">${icon}</span><span class="item-title">${escHtml(meta.name)}</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span>`, { html: true });
               }
             }
           }})
@@ -535,7 +573,7 @@ export default {
           }})
           .transform(baseResponse);
 
-        return addSecurityHeaders(rewritten);
+        return addSecurityHeaders(rewritten, url);
       }
     }
 

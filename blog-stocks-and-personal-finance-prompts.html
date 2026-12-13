@@ -22,6 +22,7 @@
 <meta property="og:image" content="https://prompt-router.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompt Router">
 <meta property="article:published_time" content="2026-12-12">
 <meta property="article:author" content="Prompt Router">
 <meta property="article:section" content="Finance">
@@ -42,8 +43,9 @@
       "datePublished": "2026-12-12",
       "dateModified": "2026-12-12",
       "author": {
-        "@type": "Person",
-        "name": "Prompt Router"
+        "@type": "Organization",
+        "name": "Prompt Router",
+        "url": "https://prompt-router.pages.dev/"
       },
       "publisher": {
         "@type": "Organization",
@@ -77,7 +79,7 @@
           "name": "Which AI model is best for analyzing personal finance spreadsheets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Claude 3.7 Sonnet and GPT-4o are both exceptional. GPT-4o offers Python code execution for recalculating complex cash flows, while Claude 3.7 Sonnet provides nuanced, conservative budgeting advice with lower tendency to overcomplicate simple plans."
+            "text": "Claude and ChatGPT are both exceptional. ChatGPT offers Python code execution for recalculating complex cash flows, while Claude provides nuanced, conservative budgeting advice with lower tendency to overcomplicate simple plans. Pairing them with Perplexity, Gemini, or DeepSeek helps cross-check assumptions."
           }
         },
         {
@@ -93,6 +95,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prompt-router.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://prompt-router.pages.dev/blog"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Use AI for Stock Analysis & Personal Finance (Without Getting Burned)",
+      "item": "https://prompt-router.pages.dev/blog-stocks-and-personal-finance-prompts"
+    }
+  ]
+}
+</script>
 
 <link rel="manifest" href="/site.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f0f10'/><text y='24' x='4' font-size='22' font-family='serif' fill='%23d4a847'>P</text></svg>">
@@ -100,7 +128,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -112,17 +140,19 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
 </noscript>
 
-<link rel="stylesheet" href="/css/core.7d992384.css">
+<link rel="stylesheet" href="/css/core.3f36ea68.css">
 <style>
 /* ── Article ── */
 article.page { padding-top: 40px; padding-bottom: 60px; }
 </style>
   <script>
-    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon');if(i)i.textContent=t==='dark'?'☀️':'🌙';}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
+    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon'),b=document.getElementById('themeToggleBtn'),lbl=t==='dark'?'Switch to light mode':'Switch to dark mode';if(i)i.textContent=t==='dark'?'☀️':'🌙';if(b){b.title=lbl;b.setAttribute('aria-label',lbl);}}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
   </script>
 </head>
 <body>
 
+
+<a href="#main-content" class="skip">Skip to main content</a>
 <!-- ── Top bar ── -->
 <nav class="topbar" aria-label="Main navigation">
   <div class="topbar-inner">
@@ -134,7 +164,7 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
     </div>
     <div class="nav-links">
       <a href="/">Home</a>
-      <a href="/dev">Libraries</a>
+      <a href="/stocks">Libraries</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="/blog">Blog</a>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle dark/light mode" onclick="toggleTheme()" aria-label="Toggle theme">
@@ -145,6 +175,7 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
 </nav>
 
 <!-- ── Article ── -->
+<main id="main-content">
 <article class="page">
   <a href="/blog" class="back-link">&larr; Back to all guides</a>
   <header class="article-header">
@@ -179,19 +210,19 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
         <tr>
           <td><strong>SEC 10-K &amp; 10-Q Teardown</strong></td>
           <td>Item 7 MD&amp;A and Item 8 Financial Statements</td>
-          <td>Claude 3.7 Sonnet / Gemini 2.5 Flash</td>
+          <td>Claude / Gemini / Perplexity</td>
           <td>Overlooking non-operating one-off adjustments</td>
         </tr>
         <tr>
           <td><strong>Reverse DCF Sensitivity</strong></td>
           <td>Current Market Cap, Free Cash Flow, &amp; WACC range</td>
-          <td>ChatGPT (GPT-4o) with Code Interpreter</td>
+          <td>ChatGPT / DeepSeek / Claude</td>
           <td>Compounding rounding errors in terminal value</td>
         </tr>
         <tr>
           <td><strong>Budget &amp; Debt Payoff</strong></td>
           <td>Anonymized monthly spending CSV line items</td>
-          <td>Claude 3.5 Sonnet / GPT-4o</td>
+          <td>Claude / ChatGPT</td>
           <td>Forgetting irregular annual expenses (insurance, taxes)</td>
         </tr>
       </tbody>
@@ -251,9 +282,10 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
 
   <p>Different AI tools exhibit distinct strengths when handling financial data:</p>
   <ul>
-    <li><strong>Claude 3.7 Sonnet:</strong> Best for deep qualitative reading, spotting regulatory ambiguities in footnotes, and conservative tone.</li>
-    <li><strong>ChatGPT (GPT-4o):</strong> Best when mathematical calculations require Python script validation to eliminate arithmetic errors.</li>
-    <li><strong>Gemini 2.5 Flash:</strong> Superb 1M+ token context window, allowing entire 150-page 10-K PDFs to be pasted in a single prompt.</li>
+    <li><strong>Claude:</strong> Best for deep qualitative reading, spotting regulatory ambiguities in footnotes, and conservative tone.</li>
+    <li><strong>ChatGPT:</strong> Best when mathematical calculations require Python script validation to eliminate arithmetic errors.</li>
+    <li><strong>Gemini:</strong> Superb 1M+ token context window, allowing entire 150-page 10-K PDFs to be pasted in a single prompt.</li>
+    <li><strong>Perplexity &amp; DeepSeek:</strong> Great for live citation checks on public filings and double-checking quantitative formulas.</li>
   </ul>
 
 
@@ -265,7 +297,7 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
   <p>LLMs suffer from knowledge cutoffs and lack real-time market feeds unless plugged into dedicated financial APIs. Asking an AI for EPS or EBITDA from memory often leads to hallucinated or stale figures. Always paste the actual financial table or 10-K excerpt directly into the prompt context.</p>
 
   <h3>Which AI model is best for analyzing personal finance spreadsheets?</h3>
-  <p>Claude 3.7 Sonnet and GPT-4o are both exceptional. GPT-4o offers Python code execution for recalculating complex cash flows, while Claude 3.7 Sonnet provides nuanced, conservative budgeting advice with lower tendency to overcomplicate simple plans.</p>
+  <p>Claude and ChatGPT are both exceptional. ChatGPT offers Python code execution for recalculating complex cash flows, while Claude provides nuanced, conservative budgeting advice with lower tendency to overcomplicate simple plans. Running the same prompt through Perplexity, Gemini, or DeepSeek adds an extra verification pass.</p>
 
   <h3>Is it safe to paste private bank and brokerage statements into AI tools?</h3>
   <p>Never paste sensitive personally identifiable information (PII) such as account numbers, social security numbers, full legal names, or home addresses. Always sanitize or anonymize statement line items into generic categories before running prompt audits.</p>
@@ -273,13 +305,24 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
   <div class="cta-box">
     <h3>Try Prompt Router</h3>
     <p>Route your prompts across 12 frontier AI models and compare responses side-by-side.</p>
-    <a href="/stocks" class="cta-link secondary">Explore Stock Analysis Prompts</a>
-     &nbsp;&nbsp; 
-    <a href="/finance" class="cta-link secondary">Explore Personal Finance Prompts</a>
-     &nbsp;&nbsp; 
-    <a href="/" class="cta-link">Open Prompt Router</a>
+    <div class="cta-actions">
+      <a href="/stocks" class="cta-link secondary">Explore Stock Analysis Prompts</a>
+      <a href="/finance" class="cta-link secondary">Explore Personal Finance Prompts</a>
+      <a href="/" class="cta-link">Open Prompt Router</a>
+    </div>
   </div>
+  <section class="related-libs" aria-labelledby="lbl-related">
+    <span class="lbl-heading" id="lbl-related">Related Guides</span>
+    <nav class="related-grid" aria-label="Related guides and prompt libraries">
+      <a href="/stocks">Stock Analysis Prompts &rarr;</a>
+      <a href="/finance">Personal Finance Prompts &rarr;</a>
+      <a href="/blog-compare-ai">ChatGPT vs Claude vs Gemini &rarr;</a>
+      <a href="/blog-prompt-library">310+ Curated Prompts Guide &rarr;</a>
+      <a href="/blog-budget-prompt-routing">Budget-Friendly Prompt Routing &rarr;</a>
+    </nav>
+  </section>
 </article>
+</main>
 
 <!-- ── Footer ── -->
 <footer>
@@ -306,6 +349,7 @@ article.page { padding-top: 40px; padding-bottom: 60px; }
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="/">Home</a>
         <a href="/blog">Blog</a>
+        <a href="/faq">FAQ</a>
       </nav>
       <div class="footer-sep" aria-hidden="true"></div>
       <p class="footer-desc" id="footer-desc"><strong>Prompt Router</strong> is a free tool that lets you send a single prompt to multiple AI models simultaneously. Compare responses across <a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, <a href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude</a>, <a href="https://gemini.google.com" rel="noopener noreferrer" target="_blank">Gemini</a>, <a href="https://copilot.microsoft.com" rel="noopener noreferrer" target="_blank">Copilot</a>, <a href="https://www.perplexity.ai" rel="noopener noreferrer" target="_blank">Perplexity</a>, <a href="https://chat.deepseek.com" rel="noopener noreferrer" target="_blank">DeepSeek</a>, <a href="https://x.com/i/grok" rel="noopener noreferrer" target="_blank">Grok</a>, <a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, <a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, <a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, <a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, and <a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. No login required, completely free.</p>

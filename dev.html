@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>(function(){var S=['en','es','it','pt','fr','de','tr'],seg=location.pathname.split('/').filter(Boolean)[0],p=new URLSearchParams(location.search).get('lang'),l='en';function n(r){if(!r)return null;var b=r.split('-')[0].toLowerCase();return S.indexOf(b)!==-1?b:null;}l=n(window.__LANG__)||n(seg)||n(p)||n(localStorage.getItem('pr_lang'))||(function(){var ls=navigator.languages||[navigator.language||'en'];for(var i=0;i<ls.length;i++){var c=n(ls[i]);if(c)return c;}return null;})()||'en';try{localStorage.setItem('pr_lang',l);}catch(e){}document.documentElement.lang=l;window.__LANG__=l;}());</script>
+<script>(function(){var S=['en','es','it','pt','fr','de','tr'],seg=location.pathname.split('/').filter(Boolean)[0],p=new URLSearchParams(location.search).get('lang');function n(r){if(!r)return null;var b=r.split('-')[0].toLowerCase();return S.indexOf(b)!==-1?b:null;}var explicit=n(seg)||n(p),l=n(window.__LANG__)||explicit||'en';if(explicit){try{localStorage.setItem('pr_lang',l);}catch(e){}}document.documentElement.lang=l;window.__LANG__=l;}());</script>
 
-<title>Best AI Prompts for Developers 2026: Debug, Review & Refactor | Prompt Router</title>
+<title>Best AI Prompts for Developers 2027: Debug, Review & Refactor | Prompt Router</title>
 <meta name="description" content="30+ battle-tested AI prompts for developers. The best prompts for debugging, code review, refactoring, and testing. Send to ChatGPT, Claude, and Gemini instantly.">
 <meta name="keywords" content="best AI prompts for developers, AI coding prompts, ChatGPT dev prompts, Claude coding prompts, debugging prompts, refactoring prompts">
 <meta name="author" content="Prompt Router">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://prompt-router.pages.dev/dev">
+<link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev">
+<link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev">
+<link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev">
+<link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev">
+<link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev">
+<link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev">
+<link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev">
+<link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
 
 <meta property="og:type" content="website">
@@ -23,6 +31,8 @@
 <meta property="og:image" content="https://prompt-router.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Best AI Prompts for Developers 2027: Debug, Review & Refactor | Prompt Router">
+<meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dev Prompts — Battle-Tested Prompts for Developers">
@@ -44,8 +54,18 @@
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://prompt-router.pages.dev/" },
-      { "@type": "ListItem", "position": 2, "name": "Dev Prompts", "item": "https://prompt-router.pages.dev/dev" }
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://prompt-router.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Dev Prompts",
+        "item": "https://prompt-router.pages.dev/dev"
+      }
     ]
   }
 }
@@ -57,7 +77,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -65,14 +85,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" as="style">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" as="style">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" media="print" onload="this.media='all'">
 <noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block">
 </noscript>
 
-<link rel="stylesheet" href="/css/core.7d992384.css">
-<link rel="stylesheet" href="/css/prompt.7fe2c439.css">
+<link rel="stylesheet" href="/css/core.3f36ea68.css">
+<link rel="stylesheet" href="/css/prompt.0fea6867.css">
 
   <script>
     (function(){try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(m?'dark':'light'));if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}})();
@@ -99,12 +120,11 @@
     </div>
 
     <div class="sidebar-action-wrap">
-      <a href="/" class="btn-new-prompt new-prompt-btn" style="text-decoration: none;" title="New prompt (Esc)">
+      <a href="/" class="btn-new-prompt new-prompt-btn" style="text-decoration: none;">
         <span class="fab-content">
           <span class="material-symbols-outlined fab-icon" aria-hidden="true">add</span>
           <span id="lblNewPrompt">New prompt</span>
         </span>
-        <kbd class="btn-kbd">Esc</kbd>
         <span class="m3-state-layer"></span>
       </a>
     </div>
@@ -133,18 +153,18 @@
           <span class="material-symbols-outlined item-chevron" id="quickChevron" aria-hidden="true">expand_more</span>
         </button>
         <div class="item-list" id="quickList">
-  <button type="button" class="item-btn" data-tid="t_0"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Summarize</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_1"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Explain it</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_2"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Improve text</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_3"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Brainstorm</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_4"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Compare</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_5"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Write email</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_6"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Fix my code</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_7"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Make a plan</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_8"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Pros &amp; cons</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_9"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Ask questions</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_10"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Analyze a stock</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_11"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Plan my budget</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
+  <button type="button" class="item-btn" data-tid="t_0"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Summarize</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_1"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Explain it</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_2"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Improve text</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_3"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Brainstorm</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_4"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Compare</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_5"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Write email</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_6"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Fix my code</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_7"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Make a plan</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_8"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Pros &amp; cons</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_9"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Ask questions</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_10"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Analyze a stock</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_11"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Plan my budget</span></span><span class="m3-state-layer"></span></button>
 </div>
       </div>
 
@@ -158,19 +178,19 @@
           <span class="material-symbols-outlined item-chevron" id="librariesChevron" aria-hidden="true">expand_more</span>
         </button>
         <div class="item-list" id="librariesList">
-<a href="/stocks" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/finance" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/dev" class="item-btn active"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">code</span><span class="item-title">Dev &amp; Coding</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/writing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">edit_note</span><span class="item-title">Writing &amp; Content</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/marketing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">campaign</span><span class="item-title">Marketing &amp; Growth</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/job" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">work</span><span class="item-title">Job Search</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/startup" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">rocket_launch</span><span class="item-title">Startup &amp; Founders</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/data" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">analytics</span><span class="item-title">Data Analysis</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/design" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">palette</span><span class="item-title">Design &amp; UX</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/student" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">school</span><span class="item-title">Student &amp; Study</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/productivity" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">task_alt</span><span class="item-title">Productivity</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/legal" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">gavel</span><span class="item-title">Legal &amp; Contracts</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/sales" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">payments</span><span class="item-title">Sales &amp; Deals</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
+<a href="/stocks" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/finance" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/dev" class="item-btn active"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">code</span><span class="item-title">Dev &amp; Coding</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/writing" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">edit_note</span><span class="item-title">Writing &amp; Content</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/marketing" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">campaign</span><span class="item-title">Marketing &amp; Growth</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/job" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">work</span><span class="item-title">Job Search</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/startup" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">rocket_launch</span><span class="item-title">Startup &amp; Founders</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/data" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">analytics</span><span class="item-title">Data Analysis</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/design" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">palette</span><span class="item-title">Design &amp; UX</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/student" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">school</span><span class="item-title">Student &amp; Study</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/productivity" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">task_alt</span><span class="item-title">Productivity</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/legal" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">gavel</span><span class="item-title">Legal &amp; Contracts</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/sales" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">payments</span><span class="item-title">Sales &amp; Deals</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
         </div>
       </div>
 
@@ -225,7 +245,7 @@
     
     <header class="main-topbar">
       <div class="topbar-left">
-        <button type="button" class="toggle-sidebar-btn" id="openSidebarBtn" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar" title="Toggle sidebar (⌘ B)">
+        <button type="button" class="toggle-sidebar-btn" id="openSidebarBtn" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar" title="Toggle sidebar (⌘ B)">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span> <span id="lblToggleSidebar" class="sr-only">Sidebar</span>
         </button>
         <a href="/" class="brand-link">
@@ -235,9 +255,9 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <div class="nav-dropdown" id="topbarNavDropdown">
-          <button class="nav-dropdown-btn" id="topbarNavDropdownBtn" type="button" onclick="toggleLibrariesDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-controls="topbarLibMenu" aria-label="Open prompt libraries menu">
+          <button class="nav-dropdown-btn" id="topbarNavDropdownBtn" type="button" onclick="toggleLibrariesDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-controls="topbarLibMenu">
             <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">auto_stories</span>
-            <span>Libraries</span>
+            <span id="lblTopbarLibraries">Libraries</span>
             <span class="material-symbols-outlined nav-dropdown-arrow" aria-hidden="true">expand_more</span>
           </button>
           <div class="nav-dropdown-menu" id="topbarLibMenu" role="menu">
@@ -285,16 +305,16 @@
 
       <!-- Prompts Grid -->
       <section aria-label="Prompts">
-        <div class="prompt-cards" id="prompt-cards" role="region" aria-live="polite">
+        <div class="prompt-cards" id="prompt-cards">
 <span class="lbl-heading" style="margin-top: 0; display: block;">Debugging</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Find the bug</div><div class="prompt-card-preview">Here is my code. It's not working as expected.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Find the bug</span><span class="prompt-card-preview">Here is my code. It's not working as expected.
 
 [paste code here]
 
 The error or problem: [describe it]
 
-Find the bug, explain why it happens, and show the fix.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Explain this error</div><div class="prompt-card-preview">I'm getting this error:
+Find the bug, explain why it happens, and show the fix.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Explain this error</span><span class="prompt-card-preview">I'm getting this error:
 
 [paste error message]
 
@@ -302,13 +322,13 @@ Here's the relevant code:
 
 [paste code here]
 
-Explain what's causing this error and how to fix it.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Debug performance issue</div><div class="prompt-card-preview">This code is running slower than expected:
+Explain what's causing this error and how to fix it.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Debug performance issue</span><span class="prompt-card-preview">This code is running slower than expected:
 
 [paste code here]
 
-Profile the logic, identify bottlenecks, and suggest specific optimizations with before/after examples.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Fix failing test</div><div class="prompt-card-preview">This test is failing:
+Profile the logic, identify bottlenecks, and suggest specific optimizations with before/after examples.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Fix failing test</span><span class="prompt-card-preview">This test is failing:
 
 [paste test code]
 
@@ -320,74 +340,74 @@ Here's the implementation it tests:
 
 [paste code]
 
-Explain why the test fails and how to fix it.</div></button>
+Explain why the test fails and how to fix it.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Code Review</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Review for bugs &amp; quality</div><div class="prompt-card-preview">Review this code for bugs, edge cases, and code quality issues. Be specific about what's wrong and suggest fixes:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Review for bugs &amp; quality</span><span class="prompt-card-preview">Review this code for bugs, edge cases, and code quality issues. Be specific about what's wrong and suggest fixes:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Security review</div><div class="prompt-card-preview">Review this code for security vulnerabilities (injection, auth issues, data exposure, OWASP top 10). Rate severity and suggest fixes:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Security review</span><span class="prompt-card-preview">Review this code for security vulnerabilities (injection, auth issues, data exposure, OWASP top 10). Rate severity and suggest fixes:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Review PR diff</div><div class="prompt-card-preview">Here's a PR diff. Review it for correctness, style, performance, and potential issues. Be concise and actionable:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Review PR diff</span><span class="prompt-card-preview">Here's a PR diff. Review it for correctness, style, performance, and potential issues. Be concise and actionable:
 
-[paste diff here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Suggest improvements</div><div class="prompt-card-preview">Review this code and suggest improvements for readability, maintainability, and idiomatic style. Keep the same functionality:
+[paste diff here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Suggest improvements</span><span class="prompt-card-preview">Review this code and suggest improvements for readability, maintainability, and idiomatic style. Keep the same functionality:
 
-[paste code here]</div></button>
+[paste code here]</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Refactoring</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Refactor for readability</div><div class="prompt-card-preview">Refactor this code to be more readable and maintainable. Keep the same behavior. Explain each change you make:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Refactor for readability</span><span class="prompt-card-preview">Refactor this code to be more readable and maintainable. Keep the same behavior. Explain each change you make:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Extract reusable logic</div><div class="prompt-card-preview">This code has duplicated or tightly-coupled logic. Extract reusable functions/modules while keeping the same behavior:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Extract reusable logic</span><span class="prompt-card-preview">This code has duplicated or tightly-coupled logic. Extract reusable functions/modules while keeping the same behavior:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Convert to async/await</div><div class="prompt-card-preview">Convert this callback-based or promise-chain code to use async/await. Handle errors properly:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Convert to async/await</span><span class="prompt-card-preview">Convert this callback-based or promise-chain code to use async/await. Handle errors properly:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Simplify complex function</div><div class="prompt-card-preview">This function is too complex. Break it down into smaller, well-named functions. Keep the same inputs/outputs:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Simplify complex function</span><span class="prompt-card-preview">This function is too complex. Break it down into smaller, well-named functions. Keep the same inputs/outputs:
 
-[paste code here]</div></button>
+[paste code here]</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Testing</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write unit tests</div><div class="prompt-card-preview">Write comprehensive unit tests for this function. Cover happy paths, edge cases, and error scenarios. Use [testing framework]:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write unit tests</span><span class="prompt-card-preview">Write comprehensive unit tests for this function. Cover happy paths, edge cases, and error scenarios. Use [testing framework]:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write integration test</div><div class="prompt-card-preview">Write an integration test for this feature. It should test the full flow from [start] to [end]:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write integration test</span><span class="prompt-card-preview">Write an integration test for this feature. It should test the full flow from [start] to [end]:
 
 [paste code/API here]
 
-Use [testing framework].</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Generate test cases</div><div class="prompt-card-preview">List all the test cases I should write for this function. Group them by: happy path, edge cases, error handling, and boundary conditions:
+Use [testing framework].</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Generate test cases</span><span class="prompt-card-preview">List all the test cases I should write for this function. Group them by: happy path, edge cases, error handling, and boundary conditions:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Add test coverage</div><div class="prompt-card-preview">This code has no tests. Analyze it, identify the most critical paths, and write tests in priority order. Use [testing framework]:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Add test coverage</span><span class="prompt-card-preview">This code has no tests. Analyze it, identify the most critical paths, and write tests in priority order. Use [testing framework]:
 
-[paste code here]</div></button>
+[paste code here]</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Architecture</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Design a database schema</div><div class="prompt-card-preview">Design a database schema for [describe your app/feature]. Include tables, columns, types, relationships, and indexes. Explain your design decisions.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Design an API</div><div class="prompt-card-preview">Design a REST API for [feature/resource]. Include endpoints, methods, request/response schemas, status codes, and authentication. Follow best practices.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Compare approaches</div><div class="prompt-card-preview">I need to decide between these approaches for [problem]:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Design a database schema</span><span class="prompt-card-preview">Design a database schema for [describe your app/feature]. Include tables, columns, types, relationships, and indexes. Explain your design decisions.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Design an API</span><span class="prompt-card-preview">Design a REST API for [feature/resource]. Include endpoints, methods, request/response schemas, status codes, and authentication. Follow best practices.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Compare approaches</span><span class="prompt-card-preview">I need to decide between these approaches for [problem]:
 
 Option A: [describe]
 Option B: [describe]
 
-Compare them on: performance, maintainability, complexity, and scalability. Recommend one with reasoning.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">System design</div><div class="prompt-card-preview">Design a system for [describe use case]. Cover: high-level architecture, data flow, storage, caching strategy, and how it scales. Identify potential bottlenecks.</div></button>
+Compare them on: performance, maintainability, complexity, and scalability. Recommend one with reasoning.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">System design</span><span class="prompt-card-preview">Design a system for [describe use case]. Cover: high-level architecture, data flow, storage, caching strategy, and how it scales. Identify potential bottlenecks.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">DevOps</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write a Dockerfile</div><div class="prompt-card-preview">Write a production-ready Dockerfile for this project:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write a Dockerfile</span><span class="prompt-card-preview">Write a production-ready Dockerfile for this project:
 
 Language/framework: [e.g. Node.js, Python Flask]
 Needs: [e.g. multi-stage build, non-root user]
 
-Include best practices for security and image size.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">CI/CD pipeline</div><div class="prompt-card-preview">Write a GitHub Actions workflow that:
+Include best practices for security and image size.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">CI/CD pipeline</span><span class="prompt-card-preview">Write a GitHub Actions workflow that:
 
 1. [list steps, e.g. lint, test, build, deploy]
 
 Language/framework: [specify]
 Deploy target: [e.g. AWS, Vercel, Docker Hub]
 
-Include caching and sensible triggers.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Debug CI failure</div><div class="prompt-card-preview">My CI pipeline is failing. Here's the log output:
+Include caching and sensible triggers.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Debug CI failure</span><span class="prompt-card-preview">My CI pipeline is failing. Here's the log output:
 
 [paste CI log]
 
@@ -395,25 +415,25 @@ The pipeline config:
 
 [paste config]
 
-Identify the issue and suggest a fix.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Infrastructure as code</div><div class="prompt-card-preview">Write [Terraform/CloudFormation/Pulumi] config for:
+Identify the issue and suggest a fix.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Infrastructure as code</span><span class="prompt-card-preview">Write [Terraform/CloudFormation/Pulumi] config for:
 
 [describe infrastructure, e.g. an S3 bucket with CloudFront, a VPC with subnets]
 
-Follow security best practices and add comments explaining each resource.</div></button>
+Follow security best practices and add comments explaining each resource.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Git &amp; Docs</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write commit message</div><div class="prompt-card-preview">Write a clear, conventional commit message for this diff. Use the format: type(scope): description. Be concise but descriptive:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write commit message</span><span class="prompt-card-preview">Write a clear, conventional commit message for this diff. Use the format: type(scope): description. Be concise but descriptive:
 
-[paste diff here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write README</div><div class="prompt-card-preview">Generate a README.md for this project. Include: what it does, how to install, how to use, configuration options, and how to contribute:
+[paste diff here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write README</span><span class="prompt-card-preview">Generate a README.md for this project. Include: what it does, how to install, how to use, configuration options, and how to contribute:
 
-[paste project structure or main file here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Document this code</div><div class="prompt-card-preview">Add clear, concise documentation to this code. Include function/method docstrings, parameter descriptions, return values, and usage examples:
+[paste project structure or main file here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Document this code</span><span class="prompt-card-preview">Add clear, concise documentation to this code. Include function/method docstrings, parameter descriptions, return values, and usage examples:
 
-[paste code here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write changelog entry</div><div class="prompt-card-preview">Write a changelog entry for these changes. Group by: Added, Changed, Fixed, Removed. Use clear, user-facing language:
+[paste code here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write changelog entry</span><span class="prompt-card-preview">Write a changelog entry for these changes. Group by: Added, Changed, Fixed, Removed. Use clear, user-facing language:
 
-[paste diff or list of changes]</div></button>
+[paste diff or list of changes]</span></button>
 </div>
       </section>
 
@@ -444,19 +464,19 @@ Follow security best practices and add comments explaining each resource.</div><
 
         <div class="editor-bottom">
           <div class="actions-group">
-            <button class="btn btn-primary" id="copyBtn" type="button" onclick="copyPrompt()" title="Copy to clipboard (⌘ C)" aria-label="Copy prompt to clipboard">
+            <button class="btn btn-primary" id="copyBtn" type="button" onclick="copyPrompt()" title="Copy to clipboard (⌘ C)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">content_copy</span>
               <span id="lblCopyBtn">Copy</span>
               <kbd class="btn-kbd"><span class="kbd-cmd">⌘</span> C</kbd>
               <span class="m3-state-layer"></span>
             </button>
-            <button class="btn btn-secondary" id="saveBtn" type="button" onclick="savePrompt()" title="Save prompt (⌘ S)" aria-label="Save prompt">
+            <button class="btn btn-secondary" id="saveBtn" type="button" onclick="savePrompt()" title="Save prompt (⌘ S)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">bookmark_add</span>
               <span id="lblSaveBtn">Save</span>
               <kbd class="btn-kbd"><span class="kbd-cmd">⌘</span> S</kbd>
               <span class="m3-state-layer"></span>
             </button>
-            <button class="btn btn-ghost" id="clearBtn" type="button" onclick="clearPrompt()" title="Clear prompt (Esc)" aria-label="Clear prompt">
+            <button class="btn btn-ghost" id="clearBtn" type="button" onclick="clearPrompt()" title="Clear prompt (Esc)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">close</span>
               <span id="lblClearBtn">Clear</span>
               <kbd class="btn-kbd">Esc</kbd>
@@ -474,7 +494,20 @@ Follow security best practices and add comments explaining each resource.</div><
         <div class="section-heading-row">
           <span class="lbl-heading" id="lbl-providers">Open in</span>
         </div>
-        <ul class="providers" id="providers" aria-labelledby="lbl-providers"></ul>
+        <ul class="providers" id="providers" aria-labelledby="lbl-providers">
+  <li><button type="button" class="p-btn pc-chatgpt" aria-label="Open prompt in ChatGPT"><span class="p-left"><span class="dot" style="background:var(--chatgpt)"></span><span class="p-name">ChatGPT</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-claude" aria-label="Open prompt in Claude"><span class="p-left"><span class="dot" style="background:var(--claude)"></span><span class="p-name">Claude</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-gemini" aria-label="Open prompt in Gemini"><span class="p-left"><span class="dot" style="background:var(--gemini)"></span><span class="p-name">Gemini</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-copilot" aria-label="Open prompt in Copilot"><span class="p-left"><span class="dot" style="background:var(--copilot)"></span><span class="p-name">Copilot</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-perplexity" aria-label="Open prompt in Perplexity"><span class="p-left"><span class="dot" style="background:var(--perplexity)"></span><span class="p-name">Perplexity</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-deepseek" aria-label="Open prompt in DeepSeek"><span class="p-left"><span class="dot" style="background:var(--deepseek)"></span><span class="p-name">DeepSeek</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-grok" aria-label="Open prompt in Grok"><span class="p-left"><span class="dot" style="background:var(--grok)"></span><span class="p-name">Grok</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-lechat" aria-label="Open prompt in Le Chat"><span class="p-left"><span class="dot" style="background:var(--lechat)"></span><span class="p-name">Le Chat</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-qwen" aria-label="Open prompt in Qwen"><span class="p-left"><span class="dot" style="background:var(--qwen)"></span><span class="p-name">Qwen</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-kimi" aria-label="Open prompt in Kimi"><span class="p-left"><span class="dot" style="background:var(--kimi)"></span><span class="p-name">Kimi</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-zai" aria-label="Open prompt in Z.ai"><span class="p-left"><span class="dot" style="background:var(--zai)"></span><span class="p-name">Z.ai</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-meta" aria-label="Open prompt in Meta AI"><span class="p-left"><span class="dot" style="background:var(--meta)"></span><span class="p-name">Meta AI</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+</ul>
       </section>
 
       <!-- Related Libraries -->
@@ -515,6 +548,7 @@ Follow security best practices and add comments explaining each resource.</div><
           <nav class="footer-links" aria-label="Footer navigation">
             <a href="/">Home</a>
             <a href="/blog">Blog</a>
+            <a href="/faq">FAQ</a>
           </nav>
           <div class="footer-sep" aria-hidden="true"></div>
           <p class="footer-desc" id="footer-desc"><strong>Prompt Router</strong> is a free tool that lets you send a single prompt to multiple AI models simultaneously. Compare responses across <a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, <a href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude</a>, <a href="https://gemini.google.com" rel="noopener noreferrer" target="_blank">Gemini</a>, <a href="https://copilot.microsoft.com" rel="noopener noreferrer" target="_blank">Copilot</a>, <a href="https://www.perplexity.ai" rel="noopener noreferrer" target="_blank">Perplexity</a>, <a href="https://chat.deepseek.com" rel="noopener noreferrer" target="_blank">DeepSeek</a>, <a href="https://x.com/i/grok" rel="noopener noreferrer" target="_blank">Grok</a>, <a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, <a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, <a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, <a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, and <a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. No login required, completely free.</p>
@@ -523,7 +557,7 @@ Follow security best practices and add comments explaining each resource.</div><
           </p>
           <p class="footer-made">Made with ❤️ in Munich</p>
         </div>
-        <img src="/clumsy.svg" alt="" class="footer-doodle" aria-hidden="true" loading="lazy" width="160" height="120">
+        <img src="/clumsy.svg" alt="" class="footer-doodle" aria-hidden="true" loading="lazy" width="140" height="105">
       </div>
     </footer>
 
@@ -532,8 +566,8 @@ Follow security best practices and add comments explaining each resource.</div><
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="/js/locales.45576c57.js"></script>
-<script src="/js/prompt.6358025d.js"></script>
+<script src="/js/locales.cad403d5.js"></script>
+<script src="/js/prompt.6dea9a40.js"></script>
 <script>
 (function() {
 'use strict';
@@ -654,7 +688,7 @@ function renderCards() {
       card.type = 'button';
       card.className = 'prompt-card';
       card.setAttribute('aria-pressed', 'false');
-      card.innerHTML = `<div class=\"prompt-card-title\">${p.title}</div><div class=\"prompt-card-preview\">${escHtml(p.text)}</div>`;
+      card.innerHTML = `<span class=\"prompt-card-title\">${escHtml(p.title)}</span><span class=\"prompt-card-preview\">${escHtml(p.text)}</span>`;
       card.addEventListener('click', () => {
         const wasSelected = selectedCard === p;
         document.querySelectorAll('.prompt-card').forEach(c => {
@@ -670,8 +704,7 @@ function renderCards() {
           card.classList.add('selected');
           card.setAttribute('aria-pressed', 'true');
           promptEl.value = p.text;
-          const charCounter = document.getElementById('charCount');
-          if (charCounter) charCounter.textContent = `${p.text.length} characters`;
+          if (typeof updateCharCount === 'function') updateCharCount(); else { const charCounter = document.getElementById('charCount'); if (charCounter) charCounter.textContent = `${p.text.length} characters`; }
           if (typeof updateActiveBadge === 'function') {
             updateActiveBadge(p.title);
           } else {
@@ -682,6 +715,8 @@ function renderCards() {
               activeBadge.classList.add('show');
             }
           }
+          const editorCard = document.getElementById('editorCard');
+          if (editorCard && editorCard.scrollIntoView) editorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
           promptEl.focus();
         }
       });
@@ -705,7 +740,7 @@ window.__onPromptCleared = function() {
   });
 };
 
-(function(){var n=1,items=[];DEV_PROMPTS.forEach(function(c){c.prompts.forEach(function(p){items.push({"@type":"ListItem","position":n++,"name":p.title});});});var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":document.title.split('|')[0].split('—')[0].trim(),"numberOfItems":items.length,"itemListElement":items});document.head.appendChild(s);})();
+(function(){if(document.querySelector('script[type="application/ld+json"][data-server="true"]'))return;var n=1,items=[],src=(typeof window!=='undefined'&&window.__PROMPTS__)||DEV_PROMPTS;src.forEach(function(c){c.prompts.forEach(function(p){items.push({"@type":"ListItem","position":n++,"name":p.title});});});var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":document.title.split('|')[0].split('—')[0].trim(),"numberOfItems":items.length,"itemListElement":items});document.head.appendChild(s);})();
 })();
 </script>
 </body>

@@ -1,121 +1,281 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://prompt-router.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -254,468 +414,1092 @@
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/es/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/tr/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/fr/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/de/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/it/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/dev</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/dev" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/dev" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/dev" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/dev" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/dev" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/dev" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/dev" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/writing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/writing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/writing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/writing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/writing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/writing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/writing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/writing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/marketing</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/marketing" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/marketing" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/marketing" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/marketing" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/marketing" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/marketing" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/marketing" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/job</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/job" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/job" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/job" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/job" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/job" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/job" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/job" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/startup</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/startup" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/startup" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/startup" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/startup" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/startup" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/startup" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/startup" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/data</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/design</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/design" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/design" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/design" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/design" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/design" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/design" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/design" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/student</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/student" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/student" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/student" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/student" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/student" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/student" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/student" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/productivity</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/productivity" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/productivity" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/productivity" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/productivity" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/productivity" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/productivity" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/productivity" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/legal</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/legal" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/legal" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/legal" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/legal" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/legal" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/legal" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/legal" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/sales</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/sales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/sales" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/sales" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/sales" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/sales" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/sales" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/sales" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/stocks</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/stocks" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/stocks" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/stocks" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/stocks" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/stocks" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/stocks" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/stocks" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://prompt-router.pages.dev/pt/finance</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/finance" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/finance" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/finance" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/finance" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/finance" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/finance" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/finance" />
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

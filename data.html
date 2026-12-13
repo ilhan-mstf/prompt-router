@@ -5,14 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>(function(){var S=['en','es','it','pt','fr','de','tr'],seg=location.pathname.split('/').filter(Boolean)[0],p=new URLSearchParams(location.search).get('lang'),l='en';function n(r){if(!r)return null;var b=r.split('-')[0].toLowerCase();return S.indexOf(b)!==-1?b:null;}l=n(window.__LANG__)||n(seg)||n(p)||n(localStorage.getItem('pr_lang'))||(function(){var ls=navigator.languages||[navigator.language||'en'];for(var i=0;i<ls.length;i++){var c=n(ls[i]);if(c)return c;}return null;})()||'en';try{localStorage.setItem('pr_lang',l);}catch(e){}document.documentElement.lang=l;window.__LANG__=l;}());</script>
+<script>(function(){var S=['en','es','it','pt','fr','de','tr'],seg=location.pathname.split('/').filter(Boolean)[0],p=new URLSearchParams(location.search).get('lang');function n(r){if(!r)return null;var b=r.split('-')[0].toLowerCase();return S.indexOf(b)!==-1?b:null;}var explicit=n(seg)||n(p),l=n(window.__LANG__)||explicit||'en';if(explicit){try{localStorage.setItem('pr_lang',l);}catch(e){}}document.documentElement.lang=l;window.__LANG__=l;}());</script>
 
-<title>Best AI Prompts for Data 2026 | Prompt Router</title>
-<meta name="description" content="24+ best AI prompts for Data analysis, SQL, visualization, cleaning, Python & R, and reporting. Send any prompt to ChatGPT, Claude, Gemini and 5 other AIs instantly.">
+<title>Best AI Prompts for Data 2027 | Prompt Router</title>
+<meta name="description" content="24+ best AI prompts for Data analysis, SQL, visualization, cleaning, Python & R, and reporting. Send any prompt to ChatGPT, Claude, Gemini and 12 leading AIs instantly.">
 <meta name="keywords" content="best AI prompts for Data, data analysis prompts, SQL prompts, AI prompts for data analysts, data science prompts, pandas prompt, data visualization prompt, ChatGPT data analysis">
 <meta name="author" content="Prompt Router">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://prompt-router.pages.dev/data">
+<link rel="alternate" hreflang="x-default" href="https://prompt-router.pages.dev/data">
+<link rel="alternate" hreflang="en" href="https://prompt-router.pages.dev/data">
+<link rel="alternate" hreflang="es" href="https://prompt-router.pages.dev/es/data">
+<link rel="alternate" hreflang="tr" href="https://prompt-router.pages.dev/tr/data">
+<link rel="alternate" hreflang="fr" href="https://prompt-router.pages.dev/fr/data">
+<link rel="alternate" hreflang="de" href="https://prompt-router.pages.dev/de/data">
+<link rel="alternate" hreflang="it" href="https://prompt-router.pages.dev/it/data">
+<link rel="alternate" hreflang="pt" href="https://prompt-router.pages.dev/pt/data">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM Context">
 
 <meta property="og:type" content="website">
@@ -23,6 +31,8 @@
 <meta property="og:image" content="https://prompt-router.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Best AI Prompts for Data 2027 | Prompt Router">
+<meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Data Prompts — AI Prompts for Data Analysis &amp; SQL">
@@ -44,8 +54,18 @@
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://prompt-router.pages.dev/" },
-      { "@type": "ListItem", "position": 2, "name": "Data Prompts", "item": "https://prompt-router.pages.dev/data" }
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://prompt-router.pages.dev/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Data Prompts",
+        "item": "https://prompt-router.pages.dev/data"
+      }
     ]
   }
 }
@@ -57,7 +77,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -65,14 +85,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" as="style">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" as="style">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block" media="print" onload="this.media='all'">
 <noscript>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0..1,0&icon_names=account_balance_wallet,add,analytics,arrow_outward,auto_stories,bolt,bookmark_add,campaign,check,check_circle,close,code,content_copy,delete,delete_sweep,edit_note,expand_more,gavel,history,language,menu,menu_open,palette,payments,rocket_launch,school,search,show_chart,star,task_alt,work&display=block">
 </noscript>
 
-<link rel="stylesheet" href="/css/core.7d992384.css">
-<link rel="stylesheet" href="/css/prompt.7fe2c439.css">
+<link rel="stylesheet" href="/css/core.3f36ea68.css">
+<link rel="stylesheet" href="/css/prompt.0fea6867.css">
 
   <script>
     (function(){try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(m?'dark':'light'));if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}})();
@@ -99,12 +120,11 @@
     </div>
 
     <div class="sidebar-action-wrap">
-      <a href="/" class="btn-new-prompt new-prompt-btn" style="text-decoration: none;" title="New prompt (Esc)">
+      <a href="/" class="btn-new-prompt new-prompt-btn" style="text-decoration: none;">
         <span class="fab-content">
           <span class="material-symbols-outlined fab-icon" aria-hidden="true">add</span>
           <span id="lblNewPrompt">New prompt</span>
         </span>
-        <kbd class="btn-kbd">Esc</kbd>
         <span class="m3-state-layer"></span>
       </a>
     </div>
@@ -133,18 +153,18 @@
           <span class="material-symbols-outlined item-chevron" id="quickChevron" aria-hidden="true">expand_more</span>
         </button>
         <div class="item-list" id="quickList">
-  <button type="button" class="item-btn" data-tid="t_0"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Summarize</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_1"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Explain it</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_2"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Improve text</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_3"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Brainstorm</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_4"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Compare</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_5"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Write email</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_6"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Fix my code</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_7"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Make a plan</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_8"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Pros &amp; cons</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_9"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Ask questions</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_10"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Analyze a stock</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
-  <button type="button" class="item-btn" data-tid="t_11"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Plan my budget</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></button>
+  <button type="button" class="item-btn" data-tid="t_0"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Summarize</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_1"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Explain it</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_2"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Improve text</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_3"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Brainstorm</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_4"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Compare</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_5"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Write email</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_6"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Fix my code</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_7"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Make a plan</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_8"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Pros &amp; cons</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_9"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Ask questions</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_10"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Analyze a stock</span></span><span class="m3-state-layer"></span></button>
+  <button type="button" class="item-btn" data-tid="t_11"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">Plan my budget</span></span><span class="m3-state-layer"></span></button>
 </div>
       </div>
 
@@ -158,19 +178,19 @@
           <span class="material-symbols-outlined item-chevron" id="librariesChevron" aria-hidden="true">expand_more</span>
         </button>
         <div class="item-list" id="librariesList">
-<a href="/stocks" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/finance" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/dev" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">code</span><span class="item-title">Dev &amp; Coding</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/writing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">edit_note</span><span class="item-title">Writing &amp; Content</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/marketing" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">campaign</span><span class="item-title">Marketing &amp; Growth</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/job" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">work</span><span class="item-title">Job Search</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/startup" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">rocket_launch</span><span class="item-title">Startup &amp; Founders</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/data" class="item-btn active"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">analytics</span><span class="item-title">Data Analysis</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/design" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">palette</span><span class="item-title">Design &amp; UX</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/student" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">school</span><span class="item-title">Student &amp; Study</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/productivity" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">task_alt</span><span class="item-title">Productivity</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/legal" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">gavel</span><span class="item-title">Legal &amp; Contracts</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
-<a href="/sales" class="item-btn"><div class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">payments</span><span class="item-title">Sales &amp; Deals</span></div><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span></a>
+<a href="/stocks" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">show_chart</span><span class="item-title">Stock Analysis</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/finance" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">account_balance_wallet</span><span class="item-title">Personal Finance</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/dev" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">code</span><span class="item-title">Dev &amp; Coding</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/writing" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">edit_note</span><span class="item-title">Writing &amp; Content</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/marketing" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">campaign</span><span class="item-title">Marketing &amp; Growth</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/job" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">work</span><span class="item-title">Job Search</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/startup" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">rocket_launch</span><span class="item-title">Startup &amp; Founders</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/data" class="item-btn active"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">analytics</span><span class="item-title">Data Analysis</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/design" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">palette</span><span class="item-title">Design &amp; UX</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/student" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">school</span><span class="item-title">Student &amp; Study</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/productivity" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">task_alt</span><span class="item-title">Productivity</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/legal" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">gavel</span><span class="item-title">Legal &amp; Contracts</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
+<a href="/sales" class="item-btn"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">payments</span><span class="item-title">Sales &amp; Deals</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></a>
         </div>
       </div>
 
@@ -225,7 +245,7 @@
     
     <header class="main-topbar">
       <div class="topbar-left">
-        <button type="button" class="toggle-sidebar-btn" id="openSidebarBtn" onclick="toggleSidebar()" aria-label="Toggle sidebar" aria-expanded="false" aria-controls="sidebar" title="Toggle sidebar (⌘ B)">
+        <button type="button" class="toggle-sidebar-btn" id="openSidebarBtn" onclick="toggleSidebar()" aria-expanded="false" aria-controls="sidebar" title="Toggle sidebar (⌘ B)">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span> <span id="lblToggleSidebar" class="sr-only">Sidebar</span>
         </button>
         <a href="/" class="brand-link">
@@ -235,9 +255,9 @@
       </div>
       <nav class="nav-links" aria-label="Main navigation">
         <div class="nav-dropdown" id="topbarNavDropdown">
-          <button class="nav-dropdown-btn" id="topbarNavDropdownBtn" type="button" onclick="toggleLibrariesDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-controls="topbarLibMenu" aria-label="Open prompt libraries menu">
+          <button class="nav-dropdown-btn" id="topbarNavDropdownBtn" type="button" onclick="toggleLibrariesDropdown(event)" aria-expanded="false" aria-haspopup="true" aria-controls="topbarLibMenu">
             <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">auto_stories</span>
-            <span>Libraries</span>
+            <span id="lblTopbarLibraries">Libraries</span>
             <span class="material-symbols-outlined nav-dropdown-arrow" aria-hidden="true">expand_more</span>
           </button>
           <div class="nav-dropdown-menu" id="topbarLibMenu" role="menu">
@@ -284,9 +304,9 @@
 
       <!-- Prompts Grid -->
       <section aria-label="Prompts">
-        <div class="prompt-cards" id="prompt-cards" role="region" aria-live="polite">
+        <div class="prompt-cards" id="prompt-cards">
 <span class="lbl-heading" style="margin-top: 0; display: block;">SQL</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write SQL query</div><div class="prompt-card-preview">Write a SQL query for the following task:
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write SQL query</span><span class="prompt-card-preview">Write a SQL query for the following task:
 
 Task: [describe what you need, e.g. find all users who signed up in the last 30 days and made at least one purchase]
 
@@ -296,8 +316,8 @@ Relevant tables and columns:
 
 Database: [e.g. PostgreSQL, MySQL, BigQuery]
 
-Return the query with comments explaining each key step.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Optimize slow query</div><div class="prompt-card-preview">This SQL query is running slowly. Help me optimize it.
+Return the query with comments explaining each key step.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Optimize slow query</span><span class="prompt-card-preview">This SQL query is running slowly. Help me optimize it.
 
 Query:
 
@@ -307,113 +327,113 @@ Database: [e.g. PostgreSQL, MySQL]
 Table sizes: [e.g. orders has 50M rows, users has 2M rows]
 Existing indexes: [list them or paste EXPLAIN output]
 
-Identify the bottlenecks, suggest index changes, and rewrite the query if needed. Explain each optimization.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Explain complex query</div><div class="prompt-card-preview">Explain this SQL query in plain English. Walk through it step by step — what each clause does, what data it produces, and what the final result represents:
+Identify the bottlenecks, suggest index changes, and rewrite the query if needed. Explain each optimization.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Explain complex query</span><span class="prompt-card-preview">Explain this SQL query in plain English. Walk through it step by step — what each clause does, what data it produces, and what the final result represents:
 
-[paste query here]</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Database schema design</div><div class="prompt-card-preview">Design a database schema for the following use case:
+[paste query here]</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Database schema design</span><span class="prompt-card-preview">Design a database schema for the following use case:
 
 Use case: [describe your application or feature, e.g. a multi-tenant SaaS with projects, tasks, and user roles]
 
 Database: [e.g. PostgreSQL]
 
-Include: table names, columns with types and constraints, primary/foreign keys, indexes, and an explanation of your design decisions and any trade-offs.</div></button>
+Include: table names, columns with types and constraints, primary/foreign keys, indexes, and an explanation of your design decisions and any trade-offs.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Analysis</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Exploratory data analysis plan</div><div class="prompt-card-preview">I have a dataset and want to perform exploratory data analysis. Create a step-by-step EDA plan.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Exploratory data analysis plan</span><span class="prompt-card-preview">I have a dataset and want to perform exploratory data analysis. Create a step-by-step EDA plan.
 
 Dataset description: [describe columns, data types, approximate size, and domain, e.g. e-commerce orders with customer ID, product, price, date]
 
 Business question I am trying to answer: [describe it]
 
-Include: data quality checks, univariate analysis, relationships to explore, visualizations to create, and potential red flags to watch for.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Statistical significance test</div><div class="prompt-card-preview">Help me choose and interpret the right statistical test for my analysis.
+Include: data quality checks, univariate analysis, relationships to explore, visualizations to create, and potential red flags to watch for.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Statistical significance test</span><span class="prompt-card-preview">Help me choose and interpret the right statistical test for my analysis.
 
 What I am comparing: [e.g. conversion rates between two user groups]
 Data type: [e.g. binary outcomes, continuous measurements]
 Sample sizes: [e.g. Group A: 1,200, Group B: 1,400]
 Current results: [e.g. Group A: 4.2%, Group B: 5.1%]
 
-Recommend the appropriate test, state the assumptions, show the calculation or code, and explain how to interpret the p-value and confidence interval in plain language.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Cohort analysis</div><div class="prompt-card-preview">Help me design and interpret a cohort analysis.
+Recommend the appropriate test, state the assumptions, show the calculation or code, and explain how to interpret the p-value and confidence interval in plain language.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Cohort analysis</span><span class="prompt-card-preview">Help me design and interpret a cohort analysis.
 
 Goal: [e.g. measure 30/60/90-day retention by signup month]
 Available data: [describe tables and columns, e.g. users table with signup_date, events table with user_id and event_date]
 Database / tool: [e.g. BigQuery, pandas]
 
-Write the query or code to build the cohort table, explain how to read the output, and flag any interpretation pitfalls.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Trend interpretation</div><div class="prompt-card-preview">I am seeing a trend in my data and need help interpreting it.
+Write the query or code to build the cohort table, explain how to read the output, and flag any interpretation pitfalls.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Trend interpretation</span><span class="prompt-card-preview">I am seeing a trend in my data and need help interpreting it.
 
 Metric: [e.g. weekly active users]
 What I observe: [e.g. 15% decline over the past 6 weeks after steady growth]
 Context: [any known events, product changes, seasonality, or external factors]
 
-Help me: identify likely causes, rule out data artifacts, suggest additional analyses to confirm the root cause, and recommend next steps.</div></button>
+Help me: identify likely causes, rule out data artifacts, suggest additional analyses to confirm the root cause, and recommend next steps.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Visualization</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Chart type recommendation</div><div class="prompt-card-preview">Recommend the best chart type for my use case and explain why.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Chart type recommendation</span><span class="prompt-card-preview">Recommend the best chart type for my use case and explain why.
 
 What I want to show: [e.g. how revenue breaks down by product category and changes month over month]
 Audience: [e.g. executive team in a quarterly business review]
 Data shape: [e.g. 12 months x 6 categories, values range from $10K to $2M]
 Tool: [e.g. Tableau, matplotlib, Looker Studio]
 
-Suggest 2-3 options, rank them, and explain the trade-offs.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Dashboard layout design</div><div class="prompt-card-preview">Help me design an effective dashboard layout.
+Suggest 2-3 options, rank them, and explain the trade-offs.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Dashboard layout design</span><span class="prompt-card-preview">Help me design an effective dashboard layout.
 
 Purpose: [e.g. daily operations monitoring for a support team]
 Key metrics to show: [list them, e.g. open tickets, resolution time, CSAT score, ticket volume by channel]
 Audience and how they use it: [e.g. team leads check it at the start of each shift]
 Tool: [e.g. Metabase, Tableau, Grafana]
 
-Propose a layout with sections, chart types for each metric, and UX best practices for at-a-glance readability.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Data storytelling narrative</div><div class="prompt-card-preview">Help me turn this data into a clear narrative for a presentation.
+Propose a layout with sections, chart types for each metric, and UX best practices for at-a-glance readability.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Data storytelling narrative</span><span class="prompt-card-preview">Help me turn this data into a clear narrative for a presentation.
 
 Key findings: [list 3-5 main insights from your analysis]
 Audience: [e.g. non-technical stakeholders, C-suite]
 Goal of the presentation: [e.g. get approval to invest in retention improvements]
 
-Write a narrative arc that leads with the most important insight, supports it with data points, and ends with a clear recommendation. Keep it concise and free of jargon.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Annotate a chart</div><div class="prompt-card-preview">Help me write annotations for this chart to make it self-explanatory.
+Write a narrative arc that leads with the most important insight, supports it with data points, and ends with a clear recommendation. Keep it concise and free of jargon.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Annotate a chart</span><span class="prompt-card-preview">Help me write annotations for this chart to make it self-explanatory.
 
 Chart type: [e.g. line chart]
 What it shows: [e.g. monthly revenue for the past 2 years]
 Key moments to call out: [e.g. product launch in March, pricing change in August, a dip in December]
 Audience: [e.g. investors in a pitch deck]
 
-Write 3-5 short, punchy annotation labels and a one-sentence chart title and subtitle.</div></button>
+Write 3-5 short, punchy annotation labels and a one-sentence chart title and subtitle.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Cleaning</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Data cleaning checklist</div><div class="prompt-card-preview">Generate a comprehensive data cleaning checklist for my dataset.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Data cleaning checklist</span><span class="prompt-card-preview">Generate a comprehensive data cleaning checklist for my dataset.
 
 Dataset description: [describe columns, data types, source, and domain]
 Known issues: [list any problems you already see, e.g. duplicate rows, inconsistent date formats, missing values in key columns]
 Downstream use: [e.g. feeding a machine learning model, building a dashboard]
 
-Organize the checklist by priority and include the specific checks to run and how to fix each issue.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Handle missing values strategy</div><div class="prompt-card-preview">Help me decide how to handle missing values in my dataset.
+Organize the checklist by priority and include the specific checks to run and how to fix each issue.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Handle missing values strategy</span><span class="prompt-card-preview">Help me decide how to handle missing values in my dataset.
 
 Column with missing values: [column name and what it represents]
 Percentage missing: [e.g. 18%]
 Data type: [e.g. numeric, categorical, datetime]
 How the column is used downstream: [e.g. it is a feature in a regression model]
 
-Compare the options (drop rows, impute with mean/median/mode, model-based imputation, flag as a separate category) and recommend the best approach with reasoning.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Detect outliers</div><div class="prompt-card-preview">Help me detect and handle outliers in my dataset.
+Compare the options (drop rows, impute with mean/median/mode, model-based imputation, flag as a separate category) and recommend the best approach with reasoning.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Detect outliers</span><span class="prompt-card-preview">Help me detect and handle outliers in my dataset.
 
 Column: [column name and what it represents]
 Data type: [numeric / datetime]
 Sample statistics: [e.g. min: 0, max: 99,000, mean: 450, median: 380, std: 1,200]
 Context: [e.g. this is order value in USD; very high values could be legitimate bulk orders or data errors]
 
-Suggest appropriate detection methods (IQR, z-score, isolation forest, etc.), provide code in [Python/SQL], and advise on how to treat confirmed outliers.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Standardize messy data</div><div class="prompt-card-preview">Help me standardize inconsistent values in this column.
+Suggest appropriate detection methods (IQR, z-score, isolation forest, etc.), provide code in [Python/SQL], and advise on how to treat confirmed outliers.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Standardize messy data</span><span class="prompt-card-preview">Help me standardize inconsistent values in this column.
 
 Column name: [e.g. country]
 Sample of messy values: [e.g. 'USA', 'United States', 'US', 'u.s.a', 'America']
 Desired output format: [e.g. ISO 3166-1 alpha-2 country codes]
 Tool: [e.g. Python pandas, SQL, dbt]
 
-Write the code to map and standardize these values, handle edge cases, and flag any values that cannot be mapped automatically.</div></button>
+Write the code to map and standardize these values, handle edge cases, and flag any values that cannot be mapped automatically.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Python &amp; R</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write pandas data pipeline</div><div class="prompt-card-preview">Write a pandas data pipeline for the following task.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write pandas data pipeline</span><span class="prompt-card-preview">Write a pandas data pipeline for the following task.
 
 Input: [describe the data source, e.g. a CSV file with columns: user_id, event_type, timestamp, revenue]
 Transformations needed:
@@ -422,23 +442,23 @@ Transformations needed:
 3. [e.g. calculate month-over-month growth rate]
 Output: [describe desired result, e.g. a DataFrame with one row per user per month]
 
-Write clean, readable code with comments. Use method chaining where it improves clarity.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Create matplotlib/seaborn visualization</div><div class="prompt-card-preview">Write Python code to create the following visualization.
+Write clean, readable code with comments. Use method chaining where it improves clarity.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Create matplotlib/seaborn visualization</span><span class="prompt-card-preview">Write Python code to create the following visualization.
 
 Chart type: [e.g. heatmap, grouped bar chart, time series with confidence interval]
 Data: [describe the DataFrame structure, e.g. df has columns: month, category, value]
 Style requirements: [e.g. dark background, colorblind-friendly palette, no chart borders]
 Output: [e.g. save as PNG at 300 DPI]
 
-Use matplotlib and/or seaborn. Add proper title, axis labels, and legend. Make it publication-ready.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Feature engineering ideas</div><div class="prompt-card-preview">Suggest feature engineering ideas for my machine learning dataset.
+Use matplotlib and/or seaborn. Add proper title, axis labels, and legend. Make it publication-ready.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Feature engineering ideas</span><span class="prompt-card-preview">Suggest feature engineering ideas for my machine learning dataset.
 
 Prediction target: [e.g. whether a user will churn in the next 30 days]
 Available raw features: [list them with types, e.g. signup_date (date), last_login (date), num_sessions (int), plan_type (categorical)]
 Data granularity: [e.g. one row per user]
 
-Suggest 10-15 derived features, explain the intuition behind each, and provide pandas code to create them.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Write data validation script</div><div class="prompt-card-preview">Write a Python data validation script for my dataset.
+Suggest 10-15 derived features, explain the intuition behind each, and provide pandas code to create them.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Write data validation script</span><span class="prompt-card-preview">Write a Python data validation script for my dataset.
 
 Dataset: [describe columns, types, and source]
 Validation rules to enforce:
@@ -447,9 +467,9 @@ Validation rules to enforce:
 3. [e.g. revenue must be &gt;= 0]
 4. [e.g. status must be one of: active, inactive, pending]
 
-The script should print a summary of violations, not just raise on the first error. Use pandas or Great Expectations.</div></button>
+The script should print a summary of violations, not just raise on the first error. Use pandas or Great Expectations.</span></button>
 <span class="lbl-heading" style="margin-top: 16px; display: block;">Reporting</span>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Executive summary from data</div><div class="prompt-card-preview">Write an executive summary based on the following data findings.
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Executive summary from data</span><span class="prompt-card-preview">Write an executive summary based on the following data findings.
 
 Context: [e.g. Q1 2026 performance review for a SaaS product]
 Key metrics:
@@ -458,8 +478,8 @@ Key metrics:
 - [metric 3]: [value and change]
 Notable events: [e.g. launched feature X in February, lost a major account in March]
 
-Write a 150-200 word executive summary. Lead with the most important insight, be direct about problems, and end with the top 2-3 priorities for next quarter.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Weekly metrics report</div><div class="prompt-card-preview">Write a concise weekly metrics report for the following numbers.
+Write a 150-200 word executive summary. Lead with the most important insight, be direct about problems, and end with the top 2-3 priorities for next quarter.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Weekly metrics report</span><span class="prompt-card-preview">Write a concise weekly metrics report for the following numbers.
 
 Team / product: [e.g. Growth team, mobile app]
 Week: [e.g. week of March 17, 2026]
@@ -469,8 +489,8 @@ Metrics this week:
 Highlights: [any wins or notable events]
 Concerns: [any drops or issues]
 
-Format it as a short Slack or email update: 3-5 bullet points, plain language, no jargon. Flag items that need attention.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">A/B test results writeup</div><div class="prompt-card-preview">Write a clear summary of my A/B test results for a non-technical audience.
+Format it as a short Slack or email update: 3-5 bullet points, plain language, no jargon. Flag items that need attention.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">A/B test results writeup</span><span class="prompt-card-preview">Write a clear summary of my A/B test results for a non-technical audience.
 
 Test name: [e.g. New checkout flow]
 Hypothesis: [e.g. Simplifying the checkout to 2 steps will increase conversion]
@@ -481,8 +501,8 @@ Results:
 - Secondary metrics: [any guardrail metrics and their results]
 Test duration: [e.g. 14 days, 25,000 users per group]
 
-Explain what the results mean, whether to ship the change, and any caveats.</div></button>
-<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">Data dictionary documentation</div><div class="prompt-card-preview">Write a data dictionary for the following table or dataset.
+Explain what the results mean, whether to ship the change, and any caveats.</span></button>
+<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">Data dictionary documentation</span><span class="prompt-card-preview">Write a data dictionary for the following table or dataset.
 
 Table name: [e.g. orders]
 Columns:
@@ -491,7 +511,7 @@ Columns:
 - [add more as needed]
 Audience: [e.g. new data analysts joining the team]
 
-For each column include: name, data type, description, example values, whether it can be null, and any known quirks or gotchas. Format it as a clean markdown table.</div></button>
+For each column include: name, data type, description, example values, whether it can be null, and any known quirks or gotchas. Format it as a clean markdown table.</span></button>
 </div>
       </section>
 
@@ -522,19 +542,19 @@ For each column include: name, data type, description, example values, whether i
 
         <div class="editor-bottom">
           <div class="actions-group">
-            <button class="btn btn-primary" id="copyBtn" type="button" onclick="copyPrompt()" title="Copy to clipboard (⌘ C)" aria-label="Copy prompt to clipboard">
+            <button class="btn btn-primary" id="copyBtn" type="button" onclick="copyPrompt()" title="Copy to clipboard (⌘ C)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">content_copy</span>
               <span id="lblCopyBtn">Copy</span>
               <kbd class="btn-kbd"><span class="kbd-cmd">⌘</span> C</kbd>
               <span class="m3-state-layer"></span>
             </button>
-            <button class="btn btn-secondary" id="saveBtn" type="button" onclick="savePrompt()" title="Save prompt (⌘ S)" aria-label="Save prompt">
+            <button class="btn btn-secondary" id="saveBtn" type="button" onclick="savePrompt()" title="Save prompt (⌘ S)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">bookmark_add</span>
               <span id="lblSaveBtn">Save</span>
               <kbd class="btn-kbd"><span class="kbd-cmd">⌘</span> S</kbd>
               <span class="m3-state-layer"></span>
             </button>
-            <button class="btn btn-ghost" id="clearBtn" type="button" onclick="clearPrompt()" title="Clear prompt (Esc)" aria-label="Clear prompt">
+            <button class="btn btn-ghost" id="clearBtn" type="button" onclick="clearPrompt()" title="Clear prompt (Esc)">
               <span class="material-symbols-outlined btn-icon" aria-hidden="true">close</span>
               <span id="lblClearBtn">Clear</span>
               <kbd class="btn-kbd">Esc</kbd>
@@ -552,14 +572,27 @@ For each column include: name, data type, description, example values, whether i
         <div class="section-heading-row">
           <span class="lbl-heading" id="lbl-providers">Open in</span>
         </div>
-        <ul class="providers" id="providers" aria-labelledby="lbl-providers"></ul>
+        <ul class="providers" id="providers" aria-labelledby="lbl-providers">
+  <li><button type="button" class="p-btn pc-chatgpt" aria-label="Open prompt in ChatGPT"><span class="p-left"><span class="dot" style="background:var(--chatgpt)"></span><span class="p-name">ChatGPT</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-claude" aria-label="Open prompt in Claude"><span class="p-left"><span class="dot" style="background:var(--claude)"></span><span class="p-name">Claude</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-gemini" aria-label="Open prompt in Gemini"><span class="p-left"><span class="dot" style="background:var(--gemini)"></span><span class="p-name">Gemini</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-copilot" aria-label="Open prompt in Copilot"><span class="p-left"><span class="dot" style="background:var(--copilot)"></span><span class="p-name">Copilot</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-perplexity" aria-label="Open prompt in Perplexity"><span class="p-left"><span class="dot" style="background:var(--perplexity)"></span><span class="p-name">Perplexity</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-deepseek" aria-label="Open prompt in DeepSeek"><span class="p-left"><span class="dot" style="background:var(--deepseek)"></span><span class="p-name">DeepSeek</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-grok" aria-label="Open prompt in Grok"><span class="p-left"><span class="dot" style="background:var(--grok)"></span><span class="p-name">Grok</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-lechat" aria-label="Open prompt in Le Chat"><span class="p-left"><span class="dot" style="background:var(--lechat)"></span><span class="p-name">Le Chat</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-qwen" aria-label="Open prompt in Qwen"><span class="p-left"><span class="dot" style="background:var(--qwen)"></span><span class="p-name">Qwen</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-kimi" aria-label="Open prompt in Kimi"><span class="p-left"><span class="dot" style="background:var(--kimi)"></span><span class="p-name">Kimi</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-zai" aria-label="Open prompt in Z.ai"><span class="p-left"><span class="dot" style="background:var(--zai)"></span><span class="p-name">Z.ai</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+  <li><button type="button" class="p-btn pc-meta" aria-label="Open prompt in Meta AI"><span class="p-left"><span class="dot" style="background:var(--meta)"></span><span class="p-name">Meta AI</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>
+</ul>
       </section>
 
       <!-- Related Libraries -->
       <section class="related-libs" aria-labelledby="lbl-related">
         <span class="lbl-heading" id="lbl-related">Explore more prompt libraries</span>
         <nav class="related-grid" aria-label="Related prompt libraries">
-          <a href="/dev">Dev &amp; Coding &rarr;</a><a href="/marketing">Marketing &amp; Growth &rarr;</a><a href="/startup">Startup &amp; Founders &rarr;</a><a href="/productivity">Productivity &rarr;</a>
+          <a href="/stocks">Stock Analysis &rarr;</a><a href="/finance">Personal Finance &rarr;</a><a href="/dev">Dev &amp; Coding &rarr;</a><a href="/marketing">Marketing &amp; Growth &rarr;</a><a href="/startup">Startup &amp; Founders &rarr;</a><a href="/productivity">Productivity &rarr;</a>
         </nav>
       </section>
 
@@ -590,6 +623,7 @@ For each column include: name, data type, description, example values, whether i
           <nav class="footer-links" aria-label="Footer navigation">
             <a href="/">Home</a>
             <a href="/blog">Blog</a>
+            <a href="/faq">FAQ</a>
           </nav>
           <div class="footer-sep" aria-hidden="true"></div>
           <p class="footer-desc" id="footer-desc"><strong>Prompt Router</strong> is a free tool that lets you send a single prompt to multiple AI models simultaneously. Compare responses across <a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, <a href="https://claude.ai" rel="noopener noreferrer" target="_blank">Claude</a>, <a href="https://gemini.google.com" rel="noopener noreferrer" target="_blank">Gemini</a>, <a href="https://copilot.microsoft.com" rel="noopener noreferrer" target="_blank">Copilot</a>, <a href="https://www.perplexity.ai" rel="noopener noreferrer" target="_blank">Perplexity</a>, <a href="https://chat.deepseek.com" rel="noopener noreferrer" target="_blank">DeepSeek</a>, <a href="https://x.com/i/grok" rel="noopener noreferrer" target="_blank">Grok</a>, <a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, <a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, <a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, <a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, and <a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. No login required, completely free.</p>
@@ -598,7 +632,7 @@ For each column include: name, data type, description, example values, whether i
           </p>
           <p class="footer-made">Made with ❤️ in Munich</p>
         </div>
-        <img src="/clumsy.svg" alt="" class="footer-doodle" aria-hidden="true" loading="lazy" width="160" height="120">
+        <img src="/clumsy.svg" alt="" class="footer-doodle" aria-hidden="true" loading="lazy" width="140" height="105">
       </div>
     </footer>
 
@@ -607,8 +641,8 @@ For each column include: name, data type, description, example values, whether i
 
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script src="/js/locales.45576c57.js"></script>
-<script src="/js/prompt.6358025d.js"></script>
+<script src="/js/locales.cad403d5.js"></script>
+<script src="/js/prompt.6dea9a40.js"></script>
 <script>
 (function() {
 'use strict';
@@ -720,7 +754,7 @@ function renderCards() {
       card.type = 'button';
       card.className = 'prompt-card';
       card.setAttribute('aria-pressed', 'false');
-      card.innerHTML = `<div class=\"prompt-card-title\">${p.title}</div><div class=\"prompt-card-preview\">${escHtml(p.text)}</div>`;
+      card.innerHTML = `<span class=\"prompt-card-title\">${escHtml(p.title)}</span><span class=\"prompt-card-preview\">${escHtml(p.text)}</span>`;
       card.addEventListener('click', () => {
         const wasSelected = selectedCard === p;
         document.querySelectorAll('.prompt-card').forEach(c => {
@@ -736,8 +770,7 @@ function renderCards() {
           card.classList.add('selected');
           card.setAttribute('aria-pressed', 'true');
           promptEl.value = p.text;
-          const charCounter = document.getElementById('charCount');
-          if (charCounter) charCounter.textContent = `${p.text.length} characters`;
+          if (typeof updateCharCount === 'function') updateCharCount(); else { const charCounter = document.getElementById('charCount'); if (charCounter) charCounter.textContent = `${p.text.length} characters`; }
           if (typeof updateActiveBadge === 'function') {
             updateActiveBadge(p.title);
           } else {
@@ -748,6 +781,8 @@ function renderCards() {
               activeBadge.classList.add('show');
             }
           }
+          const editorCard = document.getElementById('editorCard');
+          if (editorCard && editorCard.scrollIntoView) editorCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
           promptEl.focus();
         }
       });
@@ -771,7 +806,7 @@ window.__onPromptCleared = function() {
   });
 };
 
-(function(){var n=1,items=[];DEV_PROMPTS.forEach(function(c){c.prompts.forEach(function(p){items.push({"@type":"ListItem","position":n++,"name":p.title});});});var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":document.title.split('|')[0].split('—')[0].trim(),"numberOfItems":items.length,"itemListElement":items});document.head.appendChild(s);})();
+(function(){if(document.querySelector('script[type="application/ld+json"][data-server="true"]'))return;var n=1,items=[],src=(typeof window!=='undefined'&&window.__PROMPTS__)||DEV_PROMPTS;src.forEach(function(c){c.prompts.forEach(function(p){items.push({"@type":"ListItem","position":n++,"name":p.title});});});var s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":document.title.split('|')[0].split('—')[0].trim(),"numberOfItems":items.length,"itemListElement":items});document.head.appendChild(s);})();
 })();
 </script>
 </body>

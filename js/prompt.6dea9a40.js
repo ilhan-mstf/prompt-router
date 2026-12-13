@@ -35,7 +35,7 @@ function getSaved() {
     if (!raw) return [];
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return [];
-    return list.map((item, idx) => ({
+    return list.filter(x => x && typeof x === 'object').map((item, idx) => ({
       id: item.id || `s_legacy_${idx}`,
       title: item.title || item.name || (item.text || item.prompt || '').slice(0, 32) || 'Untitled Prompt',
       text: item.text || item.prompt || '',
@@ -54,7 +54,7 @@ function getHistory() {
     if (!raw) return [];
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return [];
-    return list.map((item, idx) => {
+    return list.filter(x => x && typeof x === 'object').map((item, idx) => {
       const text = item.text || item.prompt || '';
       const fallbackTitle = text.split('\n')[0].slice(0, 42).trim() || 'Prompt';
       return {
@@ -74,13 +74,15 @@ function setHistory(list) { safeSet('pr_history', JSON.stringify(list)); }
 function logHistory(text, providerId) {
   if (!text) return;
   const history = getHistory();
-  const existing = history.find(h => h.text.trim() === text.trim());
-  if (existing) {
+  const existingIdx = history.findIndex(h => h.text.trim() === text.trim());
+  if (existingIdx !== -1) {
+    const [existing] = history.splice(existingIdx, 1);
     existing.ts = Date.now();
     if (!Array.isArray(existing.providers)) existing.providers = [];
     if (providerId && !existing.providers.includes(providerId)) {
       existing.providers.push(providerId);
     }
+    history.unshift(existing);
   } else {
     const title = text.split('\n')[0].slice(0, 42).trim() || 'Prompt';
     history.unshift({
@@ -106,10 +108,15 @@ function getPromptVal() { const el = getPromptEl(); return el ? el.value.trim() 
 
 /* ── Toast ──────────────────────────────────────────────────── */
 let toastTimer;
-function showToast(msg) {
+function showToast(msg, type = 'success') {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">check_circle</span> <span>${escapeHTML(msg)}</span>`;
+  const cleanMsg = String(msg || '').replace(/^[✓✔]\s*/, '');
+  const iconName = type === 'warn' ? 'info' : 'check_circle';
+  if (el.classList && el.classList.toggle) {
+    el.classList.toggle('toast-warn', type === 'warn');
+  }
+  el.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">${iconName}</span> <span>${escapeHTML(cleanMsg)}</span>`;
   el.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
@@ -118,16 +125,20 @@ function showToast(msg) {
 /* ── Prompt Actions ─────────────────────────────────────────── */
 function copyPrompt() {
   const q = getPromptVal();
-  if (!q) { showToast(currentLocale.toastNoCopy || 'Nothing to copy yet'); return; }
+  if (!q) { showToast(currentLocale.toastNoCopy || 'Nothing to copy yet', 'warn'); return; }
+  if (!navigator.clipboard || !navigator.clipboard.writeText) {
+    showToast(currentLocale.toastCopyFail || 'Copy failed — try manually', 'warn');
+    return;
+  }
   navigator.clipboard.writeText(q).then(() => {
-    showToast(currentLocale.copyBtnDone || '✓ Copied!');
+    showToast(currentLocale.copyBtnDone || 'Copied!');
     const btn = document.getElementById('copyBtn');
     if (btn) {
       btn.classList.add('copied');
       setTimeout(() => btn.classList.remove('copied'), 1500);
     }
   }).catch(() => {
-    showToast(currentLocale.toastCopyFail || 'Copy failed — try manually');
+    showToast(currentLocale.toastCopyFail || 'Copy failed — try manually', 'warn');
   });
 }
 
@@ -188,6 +199,7 @@ function undoClearPrompt() {
     const el = getPromptEl();
     if (el) { el.value = backup; el.focus(); }
     window.__lastClearedPrompt = null;
+    try { sessionStorage.removeItem('pr_draft_backup'); } catch {}
     updateCharCount();
     showToast(currentLocale.toastRestored || 'Draft restored');
   }
@@ -200,16 +212,27 @@ function newPrompt() {
 
 function openProvider(p) {
   const q = getPromptVal();
-  if (!q) { showToast(currentLocale.toastNoPrompt || 'Write a prompt first'); return; }
+  if (!q) { showToast(currentLocale.toastNoPrompt || 'Write a prompt first', 'warn'); return; }
   logHistory(q, p.id);
 
+  let targetUrl;
   if (q.length > 2000) {
-    navigator.clipboard.writeText(q).catch(() => {});
-    showToast(`Prompt is large (${q.length} chars). Copied to clipboard for safety.`);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(q).catch(() => {});
+    }
+    const tpl = currentLocale.toastLargePrompt || 'Prompt is large ({count} chars). Copied to clipboard.';
+    showToast(tpl.replace('{count}', String(q.length)), 'warn');
+    targetUrl = p.url(q.slice(0, 1800));
+  } else {
+    targetUrl = p.url(q);
   }
 
-  const w = window.open(p.url(q), '_blank', 'noopener,noreferrer');
-  if (!w) showToast(currentLocale.toastPopup || 'Popup blocked — copy & paste instead');
+  const w = window.open(targetUrl, '_blank');
+  if (w) {
+    try { w.opener = null; } catch {}
+  } else {
+    showToast(currentLocale.toastPopup || 'Popup blocked — copy & paste instead', 'warn');
+  }
 }
 
 /* ── Active Badge & Counter ─────────────────────────────────── */
@@ -218,7 +241,10 @@ function updateCharCount() {
   const counter = document.getElementById('charCount');
   if (!counter) return;
   const count = el ? el.value.length : 0;
-  counter.textContent = `${count} characters`;
+  const unit = count === 1
+    ? (currentLocale.charSingular || 'character')
+    : (currentLocale.charPlural || 'characters');
+  counter.textContent = `${count} ${unit}`;
 }
 
 function updateActiveBadge(title) {
@@ -303,18 +329,48 @@ function togglePin(id) {
 
 function deleteSaved(id) {
   setSaved(getSaved().filter(s => s.id !== id));
-  if (activeItemId === id) updateActiveBadge(null);
+  if (activeItemId === id) {
+    activeItemId = null;
+    updateActiveBadge(null);
+  }
   renderSidebar();
 }
 
 function clearHistory() {
   setHistory([]);
   renderSidebar();
-  showToast(currentLocale.clearHistory || 'History cleared');
+  showToast(currentLocale.toastHistoryCleared || 'History cleared');
+}
+
+function bindSidebarListDelegates() {
+  ['quickList', 'savedList', 'historyList'].forEach(listId => {
+    const el = document.getElementById(listId);
+    if (!el || !el.addEventListener || el.__prDelegated) return;
+    el.__prDelegated = true;
+    el.addEventListener('click', e => {
+      const target = e.target && e.target.closest ? e.target.closest('[data-action], [data-tid]') : null;
+      if (!target) return;
+      const action = target.getAttribute('data-action');
+      const id = target.getAttribute('data-id') || target.getAttribute('data-tid');
+      if (action === 'pin' && id) {
+        e.stopPropagation();
+        togglePin(id);
+      } else if (action === 'delete' && id) {
+        e.stopPropagation();
+        deleteSaved(id);
+      } else if (action === 'clear-history') {
+        e.stopPropagation();
+        clearHistory();
+      } else if ((action === 'load' || target.hasAttribute('data-tid')) && id) {
+        loadPromptById(id);
+      }
+    });
+  });
 }
 
 /* ── Sidebar Rendering ──────────────────────────────────────── */
 function renderSidebar() {
+  bindSidebarListDelegates();
   const q = (searchQuery || '').trim().toLowerCase();
   const qList = document.getElementById('quickList');
   const sList = document.getElementById('savedList');
@@ -333,11 +389,11 @@ function renderSidebar() {
       qList.innerHTML = `<div class="item-empty">${escapeHTML(currentLocale.noMatches || 'No matching prompts.')}</div>`;
     } else {
       qList.innerHTML = filteredTpls.map(t => `
-        <button type="button" class="item-btn ${activeItemId === t.id ? 'active' : ''}" onclick="loadPromptById('${t.id}')">
-          <div class="item-label-wrap">
+        <button type="button" class="item-btn ${activeItemId === t.id ? 'active' : ''}" data-action="load" data-id="${escapeHTML(t.id)}">
+          <span class="item-label-wrap">
             <span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span>
             <span class="item-title">${escapeHTML(t.label)}</span>
-          </div>
+          </span>
           <span class="m3-state-layer"></span>
         </button>
       `).join('');
@@ -363,13 +419,13 @@ function renderSidebar() {
     } else {
       sList.innerHTML = filteredSaved.map(s => `
         <div class="item-btn ${activeItemId === s.id ? 'active' : ''}">
-          <button type="button" class="item-main-btn" onclick="loadPromptById('${s.id}')" aria-label="${escapeHTML(s.title)}">
+          <button type="button" class="item-main-btn" data-action="load" data-id="${escapeHTML(s.id)}" aria-label="${escapeHTML(s.title)}">
             <span class="material-symbols-outlined item-icon ${s.pinned ? 'pinned-star' : ''}" aria-hidden="true">star</span>
             <span class="item-title">${escapeHTML(s.title)}</span>
           </button>
           <div class="item-actions">
-            <button type="button" class="action-sub-btn" title="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" aria-label="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" onclick="togglePin('${s.id}')"><span class="material-symbols-outlined ${s.pinned ? 'pinned-star' : ''}" aria-hidden="true">star</span></button>
-            <button type="button" class="action-sub-btn delete" title="${escapeHTML(deleteLbl)}" aria-label="${escapeHTML(deleteLbl)}" onclick="deleteSaved('${s.id}')"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
+            <button type="button" class="action-sub-btn" title="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" aria-label="${escapeHTML(s.pinned ? unpinLbl : pinLbl)}" data-action="pin" data-id="${escapeHTML(s.id)}"><span class="material-symbols-outlined ${s.pinned ? 'pinned-star' : ''}" aria-hidden="true">star</span></button>
+            <button type="button" class="action-sub-btn delete" title="${escapeHTML(deleteLbl)}" aria-label="${escapeHTML(deleteLbl)}" data-action="delete" data-id="${escapeHTML(s.id)}"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
           </div>
           <span class="m3-state-layer"></span>
         </div>
@@ -378,7 +434,7 @@ function renderSidebar() {
   }
 
   // 3. History
-  const history = getHistory();
+  const history = getHistory().sort((a, b) => (b.ts || 0) - (a.ts || 0));
   const filteredHist = q
     ? history.filter(h => (h.title || '').toLowerCase().includes(q) || (h.text || '').toLowerCase().includes(q))
     : history;
@@ -396,12 +452,12 @@ function renderSidebar() {
         }).join('');
 
         return `
-          <button type="button" class="item-btn ${activeItemId === h.id ? 'active' : ''}" onclick="loadPromptById('${h.id}')" aria-label="${escapeHTML(h.title)}">
-            <div class="item-label-wrap">
+          <button type="button" class="item-btn ${activeItemId === h.id ? 'active' : ''}" data-action="load" data-id="${escapeHTML(h.id)}" aria-label="${escapeHTML(h.title)}">
+            <span class="item-label-wrap">
               <span class="material-symbols-outlined item-icon" aria-hidden="true">history</span>
               <span class="item-title">${escapeHTML(h.title)}</span>
-            </div>
-            <div class="hist-prov-dots" aria-hidden="true">${provDots}</div>
+            </span>
+            <span class="hist-prov-dots" aria-hidden="true">${provDots}</span>
             <span class="m3-state-layer"></span>
           </button>
         `;
@@ -410,8 +466,8 @@ function renderSidebar() {
       const clearLabel = currentLocale.clearHistory || 'Clear history';
       const clearBtnHtml = `
         <div class="history-footer">
-          <button type="button" class="history-clear-btn" id="btnClearHistory" onclick="clearHistory()" aria-label="${escapeHTML(clearLabel)}">
-            <span class="material-symbols-outlined clear-icon" aria-hidden="true" style="font-size: 16px;">delete_sweep</span>
+          <button type="button" class="history-clear-btn" id="btnClearHistory" data-action="clear-history" aria-label="${escapeHTML(clearLabel)}">
+            <span class="material-symbols-outlined clear-icon" aria-hidden="true">delete_sweep</span>
             <span id="lblClearHistory">${escapeHTML(clearLabel)}</span>
           </button>
         </div>
@@ -422,15 +478,30 @@ function renderSidebar() {
   }
 
   // 4. Update Library links for active language & filter Prompt Libraries by search query
-  const detectedLang = window.__LANG__ || (location.pathname.match(/^\/([a-z]{2})/)?.[1]) || 'en';
+  const detectedLang = window.__LANG__ || (location.pathname.match(/^\/([a-z]{2})(?=\/|$)/)?.[1]) || (document.documentElement && document.documentElement.lang) || 'en';
   const prefix = detectedLang === 'en' ? '' : `/${detectedLang}`;
   const validLibs = ['dev', 'writing', 'marketing', 'job', 'startup', 'data', 'design', 'student', 'productivity', 'legal', 'sales', 'stocks', 'finance'];
 
-  document.querySelectorAll('#librariesList a.item-btn, #topbarLibMenu a, footer .footer-grid a, .related-grid a, a.brand-link, a.new-prompt-btn, .footer-links a[href="/"]').forEach(a => {
+  document.querySelectorAll('#librariesList a.item-btn, #topbarLibMenu a, footer .footer-grid a, .related-grid a, a.brand-link, a.new-prompt-btn, .footer-links a').forEach(a => {
     const href = a.getAttribute('href');
     if (!href) return;
-    if (href === '/' || href.match(/^\/[a-z]{2}$/)) {
+    if (href === '/' || /^\/[a-z]{2}$/.test(href)) {
       a.setAttribute('href', prefix || '/');
+      if (a.matches && a.matches('.footer-links a') && currentLocale && currentLocale.footerHome) {
+        a.textContent = currentLocale.footerHome;
+      }
+      return;
+    }
+    if (href === '/blog') {
+      if (a.matches && a.matches('.footer-links a') && currentLocale && currentLocale.footerBlog) {
+        a.textContent = currentLocale.footerBlog;
+      }
+      return;
+    }
+    if (href === '/faq') {
+      if (a.matches && a.matches('.footer-links a') && currentLocale && currentLocale.footerFaq) {
+        a.textContent = currentLocale.footerFaq;
+      }
       return;
     }
     const cleanLib = href.replace(/^\/[a-z]{2}\//, '/').replace(/^\//, '');
@@ -457,7 +528,9 @@ function renderSidebar() {
           if (!textFound) {
             a.appendChild(document.createTextNode(currentLocale.libNames[cleanLib]));
           }
-        } else if (a.matches('footer .footer-grid a, .related-grid a')) {
+        } else if (a.matches('.related-grid a')) {
+          a.textContent = `${currentLocale.libNames[cleanLib]} →`;
+        } else if (a.matches('footer .footer-grid a')) {
           a.textContent = currentLocale.libNames[cleanLib];
         }
       }
@@ -469,7 +542,8 @@ function renderSidebar() {
   libLinks.forEach(a => {
     const titleEl = a.querySelector('.item-title');
     const titleText = (titleEl ? titleEl.textContent : a.textContent || '').toLowerCase();
-    const hrefSlug = (a.getAttribute('href') || '').toLowerCase();
+    const rawHref = (a.getAttribute('href') || '').toLowerCase();
+    const hrefSlug = rawHref.replace(/^\/[a-z]{2}\//, '').replace(/^\//, '');
     const matches = !q || titleText.includes(q) || hrefSlug.includes(q);
     a.style.display = matches ? '' : 'none';
     if (matches) matchedLibs++;
@@ -481,7 +555,8 @@ function renderSidebar() {
 
   // Auto-expand sections with matches while searching (even if previously collapsed)
   if (q) {
-    setSectionExpanded('quickSection', filteredTpls.length > 0);
+    const anyMatch = filteredTpls.length > 0 || matchedLibs > 0 || filteredSaved.length > 0 || filteredHist.length > 0;
+    setSectionExpanded('quickSection', filteredTpls.length > 0 || !anyMatch);
     setSectionExpanded('librariesSection', matchedLibs > 0);
     setSectionExpanded('savedSection', filteredSaved.length > 0);
     setSectionExpanded('historySection', filteredHist.length > 0);
@@ -561,6 +636,13 @@ function toggleSection(sec) {
 }
 
 /* ── Sidebar Shell Toggle ───────────────────────────────────── */
+function syncLayoutCollapsed(collapsed) {
+  const layout = document.querySelector ? document.querySelector('.app-layout') : null;
+  if (layout && layout.classList) {
+    layout.classList.toggle('sidebar-collapsed', !!collapsed);
+  }
+}
+
 function toggleSidebar() {
   const sb = document.getElementById('sidebar');
   const bd = document.getElementById('backdrop');
@@ -570,12 +652,24 @@ function toggleSidebar() {
   const isMobile = window.innerWidth <= 900;
   if (isMobile) {
     const isOpen = sb.classList.toggle('mobile-open');
-    if (bd) bd.classList.toggle('show');
+    if (bd) bd.classList.toggle('show', isOpen);
     if (openBtn) openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-    if (isOpen) { sb.removeAttribute('aria-hidden'); } else { sb.setAttribute('aria-hidden', 'true'); }
+    if (isOpen) {
+      sb.removeAttribute('aria-hidden');
+      sb.setAttribute('role', 'dialog');
+      sb.setAttribute('aria-modal', 'true');
+      const focusTarget = collapseBtn || document.getElementById('sidebarSearch');
+      if (focusTarget && focusTarget.focus) focusTarget.focus();
+    } else {
+      sb.setAttribute('aria-hidden', 'true');
+      sb.removeAttribute('role');
+      sb.removeAttribute('aria-modal');
+      if (openBtn && openBtn.focus) openBtn.focus();
+    }
   } else {
     const isCollapsed = sb.classList.toggle('collapsed');
+    syncLayoutCollapsed(isCollapsed);
     const isOpen = !isCollapsed;
     if (openBtn) openBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
@@ -584,37 +678,55 @@ function toggleSidebar() {
   }
 }
 
-function closeMobileSidebar() {
+function closeMobileSidebar(restoreFocus) {
   const sb = document.getElementById('sidebar');
   const bd = document.getElementById('backdrop');
   const openBtn = document.getElementById('openSidebarBtn');
   const collapseBtn = document.getElementById('collapseSidebarBtn');
   const isMobile = window.innerWidth <= 900;
   if (sb && isMobile) {
+    const wasOpen = sb.classList.contains('mobile-open');
+    const hadFocus = sb.contains && sb.contains(document.activeElement);
     sb.classList.remove('mobile-open');
     sb.setAttribute('aria-hidden', 'true');
+    sb.removeAttribute('role');
+    sb.removeAttribute('aria-modal');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', 'false');
+    if ((restoreFocus || (wasOpen && hadFocus)) && openBtn && openBtn.focus) {
+      openBtn.focus();
+    }
   }
   if (bd) bd.classList.remove('show');
 }
 
 /* ── Topbar Libraries Dropdown ──────────────────────────────── */
+function closeLibrariesDropdown() {
+  const dd = document.getElementById('topbarNavDropdown');
+  const btn = document.getElementById('topbarNavDropdownBtn') || dd?.querySelector?.('.nav-dropdown-btn');
+  if (dd) dd.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
 function toggleLibrariesDropdown(e) {
   if (e) e.stopPropagation();
   const dd = document.getElementById('topbarNavDropdown');
-  const btn = document.getElementById('topbarNavDropdownBtn') || dd?.querySelector('.nav-dropdown-btn');
+  const btn = document.getElementById('topbarNavDropdownBtn') || dd?.querySelector?.('.nav-dropdown-btn');
   if (dd) {
     const isOpen = dd.classList.toggle('open');
     if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) closeLangDropdown(false);
   }
 }
 document.addEventListener('click', () => {
-  const dd = document.getElementById('topbarNavDropdown');
-  const btn = document.getElementById('topbarNavDropdownBtn') || dd?.querySelector('.nav-dropdown-btn');
-  if (dd) dd.classList.remove('open');
-  if (btn) btn.setAttribute('aria-expanded', 'false');
+  closeLibrariesDropdown();
   closeLangDropdown();
+});
+document.addEventListener('focusin', e => {
+  const dd = document.getElementById('topbarNavDropdown');
+  if (dd && dd.classList.contains('open') && dd.contains && !dd.contains(e.target)) {
+    closeLibrariesDropdown();
+  }
 });
 
 /* ── Providers Grid Rendering ───────────────────────────────── */
@@ -622,19 +734,20 @@ function renderProvidersGrid(targetEl) {
   const grid = targetEl || document.getElementById('providers');
   if (!grid) return;
   grid.innerHTML = '';
+  const ariaTpl = (currentLocale && currentLocale.openInProvider) || 'Open prompt in {name}';
   providers.forEach(p => {
     const li = document.createElement('li');
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `p-btn ${p.cls}`;
-    btn.setAttribute('aria-label', `Open prompt in ${p.label}`);
+    btn.setAttribute('aria-label', ariaTpl.replace('{name}', p.label));
     btn.onclick = () => openProvider(p);
 
     btn.innerHTML = `
-      <div class="p-left">
+      <span class="p-left">
         <span class="dot" style="background:${p.color}"></span>
         <span class="p-name">${p.label}</span>
-      </div>
+      </span>
       <span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span>
       <span class="m3-state-layer"></span>
     `;
@@ -647,6 +760,7 @@ function renderProvidersGrid(targetEl) {
 function renderFooterDesc(locale) {
   const descEl = document.getElementById('footer-desc');
   if (!descEl) return;
+  const conjAnd = escapeHTML((locale && locale.conjAnd) || 'and');
   descEl.innerHTML =
     `<strong>Prompt Router</strong> ${locale.footerDescIntro || ''} ` +
     `<a href="https://chatgpt.com" rel="noopener noreferrer" target="_blank">ChatGPT</a>, ` +
@@ -659,7 +773,7 @@ function renderFooterDesc(locale) {
     `<a href="https://chat.mistral.ai" rel="noopener noreferrer" target="_blank">Le Chat</a>, ` +
     `<a href="https://chat.qwen.ai" rel="noopener noreferrer" target="_blank">Qwen</a>, ` +
     `<a href="https://www.kimi.com" rel="noopener noreferrer" target="_blank">Kimi</a>, ` +
-    `<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, and ` +
+    `<a href="https://z.ai" rel="noopener noreferrer" target="_blank">Z.ai</a>, ${conjAnd} ` +
     `<a href="https://www.meta.ai" rel="noopener noreferrer" target="_blank">Meta AI</a>. ` +
     `${locale.footerDescOutro || ''}`;
 }
@@ -681,7 +795,9 @@ function updateThemeIcon(theme) {
     icon.textContent = isDark ? '☀️' : '🌙'; // Native emoji: ☀️ in dark mode, 🌙 in light mode
   }
   if (btn) {
-    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.title = isDark
+      ? ((currentLocale && currentLocale.themeLight) || 'Switch to light mode')
+      : ((currentLocale && currentLocale.themeDark) || 'Switch to dark mode');
     btn.setAttribute('aria-label', btn.title);
   }
 }
@@ -803,6 +919,7 @@ function initCustomLangDropdown() {
   };
 
   const openMenu = focusFirstSelected => {
+    closeLibrariesDropdown();
     wrap.classList.add('open');
     trigger.setAttribute('aria-expanded', 'true');
     if (focusFirstSelected) {
@@ -864,6 +981,8 @@ function initCustomLangDropdown() {
     } else if (e.key === 'Escape') {
       e.preventDefault();
       closeLangDropdown(true);
+    } else if (e.key === 'Tab') {
+      closeLangDropdown(false);
     }
   });
 
@@ -875,9 +994,34 @@ function initCustomLangDropdown() {
   wrap.appendChild(menu);
 }
 
+function applyLocaleStaticUI(locale) {
+  if (!locale) return;
+  const topbarLibLbl = document.getElementById('lblTopbarLibraries')
+    || (document.querySelector ? document.querySelector('#topbarNavDropdownBtn > span:not(.material-symbols-outlined)') : null);
+  if (topbarLibLbl && locale.topbarLibraries) {
+    topbarLibLbl.textContent = locale.topbarLibraries;
+  }
+  const chipClose = document.querySelector ? document.querySelector('#activeBadge .chip-close') : null;
+  if (chipClose && locale.dismissTemplate) {
+    chipClose.setAttribute('aria-label', locale.dismissTemplate);
+  }
+  const footerLinks = document.querySelectorAll ? document.querySelectorAll('.footer-links a') : [];
+  footerLinks.forEach(a => {
+    const href = a.getAttribute('href');
+    if (href === '/' || /^\/[a-z]{2}$/.test(href)) {
+      if (locale.footerHome) a.textContent = locale.footerHome;
+    } else if (href === '/blog') {
+      if (locale.footerBlog) a.textContent = locale.footerBlog;
+    } else if (href === '/faq') {
+      if (locale.footerFaq) a.textContent = locale.footerFaq;
+    }
+  });
+}
+
 function setLanguage(lang) {
   if (typeof LOCALES === 'undefined' || !LOCALES[lang]) return;
   currentLocale = LOCALES[lang];
+  window.__LANG__ = lang;
   try { localStorage.setItem('pr_lang', lang); } catch {}
   document.documentElement.lang = lang;
 
@@ -939,13 +1083,17 @@ function setLanguage(lang) {
   const allCatBtn = document.querySelector('#cats button.cat:first-child, .cat-btn[data-cat="all"]');
   if (allCatBtn && currentLocale.lblAll) allCatBtn.textContent = currentLocale.lblAll;
 
+  applyLocaleStaticUI(currentLocale);
+  renderProvidersGrid();
   renderSidebar();
   renderFooterDesc(currentLocale);
+  updateCharCount();
+  updateThemeIcon(document.documentElement.getAttribute('data-theme') || getSystemTheme());
 
   try {
-    const currentPath = window.location.pathname;
+    const cleanPath = window.location.pathname.replace(/\.html$/, '');
     const validLibs = ['dev', 'writing', 'marketing', 'job', 'startup', 'data', 'design', 'student', 'productivity', 'legal', 'sales', 'stocks', 'finance'];
-    const libMatch = currentPath.match(/^(?:\/([a-z]{2}))?\/([a-z-]+)$/);
+    const libMatch = cleanPath.match(/^(?:\/([a-z]{2}))?\/([a-z-]+)$/);
 
     let targetPath;
     if (libMatch && validLibs.includes(libMatch[2])) {
@@ -964,6 +1112,13 @@ function setLanguage(lang) {
 
 /* ── Initialization ─────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  // Language detection (before theme & UI init so tooltips/labels are localized immediately)
+  const detectedLang = window.__LANG__ || (location.pathname.match(/^\/([a-z]{2})(?=\/|$)/)?.[1]) || (document.documentElement && document.documentElement.lang) || 'en';
+  currentLocale = (typeof LOCALES !== 'undefined' && LOCALES[detectedLang]) ? LOCALES[detectedLang] : (typeof LOCALES !== 'undefined' ? LOCALES.en : {});
+  if (document.documentElement && detectedLang) {
+    document.documentElement.lang = detectedLang;
+  }
+
   // Theme initialization & automatic system settings synchronization
   initTheme();
   if (window.matchMedia) {
@@ -985,10 +1140,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Language detection
-  const detectedLang = window.__LANG__ || (location.pathname.match(/^\/([a-z]{2})/)?.[1]) || 'en';
-  currentLocale = (typeof LOCALES !== 'undefined' && LOCALES[detectedLang]) ? LOCALES[detectedLang] : (typeof LOCALES !== 'undefined' ? LOCALES.en : {});
-
   // Wire up language select if present
   const langSel = document.getElementById('langSelect');
   if (langSel) {
@@ -999,23 +1150,91 @@ document.addEventListener('DOMContentLoaded', () => {
     initCustomLangDropdown();
   }
 
-  // Restore desktop collapsed sidebar
+  // Non-Mac OS shortcut badges & titles
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(((navigator && navigator.platform) || '') + ' ' + ((navigator && navigator.userAgent) || ''));
+  if (!isMac && document.querySelectorAll) {
+    document.querySelectorAll('.kbd-cmd').forEach(el => {
+      if (el.textContent.includes('⌘')) el.textContent = el.textContent.replace(/⌘/g, 'Ctrl');
+    });
+    document.querySelectorAll('[title*="⌘"]').forEach(el => {
+      const t = el.getAttribute('title');
+      if (t) el.setAttribute('title', t.replace(/⌘\s*/g, 'Ctrl+'));
+    });
+  }
+
+  // Restore desktop collapsed sidebar & sync viewport breakpoint changes
   const sb = document.getElementById('sidebar');
   const isDesktop = window.matchMedia && window.matchMedia('(min-width: 901px)').matches;
   if (sb && safeGet('pr_sidebar_state') === 'collapsed' && isDesktop) {
     sb.classList.add('collapsed');
+    syncLayoutCollapsed(true);
     sb.setAttribute('aria-hidden', 'true');
     const openBtn = document.getElementById('openSidebarBtn');
     const collapseBtn = document.getElementById('collapseSidebarBtn');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', 'false');
   } else if (sb && isDesktop) {
+    syncLayoutCollapsed(false);
     const openBtn = document.getElementById('openSidebarBtn');
     const collapseBtn = document.getElementById('collapseSidebarBtn');
     if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
     if (collapseBtn) collapseBtn.setAttribute('aria-expanded', 'true');
   } else if (sb && !isDesktop) {
+    syncLayoutCollapsed(false);
     sb.setAttribute('aria-hidden', 'true');
+  }
+
+  if (window.matchMedia) {
+    const desktopMedia = window.matchMedia('(min-width: 901px)');
+    const syncSidebarViewport = e => {
+      const sbEl = document.getElementById('sidebar');
+      const bdEl = document.getElementById('backdrop');
+      const openBtnEl = document.getElementById('openSidebarBtn');
+      const collapseBtnEl = document.getElementById('collapseSidebarBtn');
+      if (!sbEl) return;
+      if (e.matches) {
+        sbEl.classList.remove('mobile-open');
+        sbEl.removeAttribute('role');
+        sbEl.removeAttribute('aria-modal');
+        if (bdEl) bdEl.classList.remove('show');
+        const isCollapsed = safeGet('pr_sidebar_state') === 'collapsed';
+        sbEl.classList.toggle('collapsed', isCollapsed);
+        syncLayoutCollapsed(isCollapsed);
+        if (isCollapsed) sbEl.setAttribute('aria-hidden', 'true');
+        else sbEl.removeAttribute('aria-hidden');
+        if (openBtnEl) openBtnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+        if (collapseBtnEl) collapseBtnEl.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      } else {
+        syncLayoutCollapsed(false);
+        const isMobileOpen = sbEl.classList.contains('mobile-open');
+        if (!isMobileOpen) {
+          sbEl.setAttribute('aria-hidden', 'true');
+          if (openBtnEl) openBtnEl.setAttribute('aria-expanded', 'false');
+          if (collapseBtnEl) collapseBtnEl.setAttribute('aria-expanded', 'false');
+        }
+      }
+    };
+    if (desktopMedia.addEventListener) desktopMedia.addEventListener('change', syncSidebarViewport);
+    else if (desktopMedia.addListener) desktopMedia.addListener(syncSidebarViewport);
+  }
+
+  // Topbar dropdown keyboard navigation
+  const ddBtnInit = document.getElementById('topbarNavDropdownBtn');
+  const ddInit = document.getElementById('topbarNavDropdown');
+  const libMenuInit = document.getElementById('topbarLibMenu');
+  if (ddBtnInit && ddInit && libMenuInit && ddBtnInit.addEventListener) {
+    ddBtnInit.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        closeLangDropdown(false);
+        ddInit.classList.add('open');
+        ddBtnInit.setAttribute('aria-expanded', 'true');
+        const links = Array.from(libMenuInit.querySelectorAll('a'));
+        if (links.length) {
+          (e.key === 'ArrowDown' ? links[0] : links[links.length - 1]).focus();
+        }
+      }
+    });
   }
 
   // Textarea listeners
@@ -1029,6 +1248,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Render components
+  applyLocaleStaticUI(currentLocale);
   renderProvidersGrid();
   renderSidebar();
   renderFooterDesc(currentLocale);
@@ -1053,6 +1273,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // Mobile drawer focus trap
+    const sbEl = document.getElementById('sidebar');
+    if (e.key === 'Tab' && sbEl && sbEl.classList.contains('mobile-open') && window.innerWidth <= 900) {
+      const focusables = Array.from(sbEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null && !el.hidden);
+      if (focusables.length) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !sbEl.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+          return;
+        }
+        if (!e.shiftKey && (document.activeElement === last || !sbEl.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+          return;
+        }
+      }
+    }
+
     if (e.key === 'Escape') {
       const langWrap = document.querySelector ? document.querySelector('.lang-select-wrap') : null;
       if (langWrap && langWrap.classList.contains('open')) {
@@ -1071,6 +1312,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      // Clear sidebar search if focused without clearing prompt or closing drawer
+      const searchInputEl = document.getElementById('sidebarSearch');
+      if (searchInputEl && document.activeElement === searchInputEl) {
+        searchInputEl.value = '';
+        filterSidebar('');
+        return;
+      }
+
       if (inTextarea) {
         const val = promptEl.value.trim();
         if (!val) return;
@@ -1083,11 +1332,11 @@ document.addEventListener('DOMContentLoaded', () => {
             clearPrompt();
           } else {
             window.__lastEscPress = now;
-            showToast('Press Esc again to clear prompt (or click Clear)');
+            showToast(currentLocale.toastEscAgain || 'Press Esc again to clear prompt', 'warn');
           }
         }
       } else {
-        closeMobileSidebar();
+        closeMobileSidebar(true);
       }
       return;
     }
@@ -1097,6 +1346,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         promptEl.value = backup;
         window.__lastClearedPrompt = null;
+        try { sessionStorage.removeItem('pr_draft_backup'); } catch {}
         updateCharCount();
         showToast(currentLocale.toastRestored || 'Draft restored');
         return;
@@ -1112,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', () => {
       savePrompt();
       return;
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c' && inTextarea && !window.getSelection()?.toString()) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'c' && inTextarea && promptEl.selectionStart === promptEl.selectionEnd) {
       e.preventDefault();
       copyPrompt();
       return;

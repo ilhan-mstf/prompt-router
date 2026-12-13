@@ -1,14 +1,13 @@
 'use strict';
 
-const CACHE_NAME = 'pr-v10';
+const CACHE_NAME = 'pr-v11';
 
 const CORE_ASSETS = [
   '/',
-  '/index.html',
-  '/css/core.7d992384.css',
-  '/css/prompt.7fe2c439.css',
-  '/js/locales.45576c57.js',
-  '/js/prompt.6358025d.js',
+  '/css/core.3f36ea68.css',
+  '/css/prompt.0fea6867.css',
+  '/js/locales.cad403d5.js',
+  '/js/prompt.6dea9a40.js',
   '/site.webmanifest',
   '/clumsy.svg',
   '/favicon.ico',
@@ -18,8 +17,9 @@ const CORE_ASSETS = [
   '/favicon.svg',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/og-image.png',
   // Navigation pages
+  '/stocks',
+  '/finance',
   '/dev',
   '/writing',
   '/marketing',
@@ -88,6 +88,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
 
   const url = new URL(e.request.url);
+
+  // Let edge worker handle legacy ?lang= redirects without matching cached pages via ignoreSearch
+  if (url.searchParams.has('lang')) return;
 
   // For Google Fonts or other CDNs, use Cache-First
   if (url.origin.includes('fonts.googleapis.com') || url.origin.includes('fonts.gstatic.com')) {

@@ -21,12 +21,13 @@ function escHtml(s) {
 
 const QUICK_ITEMS = [
   'Summarize', 'Explain it', 'Improve text', 'Brainstorm', 'Compare',
-  'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions'
+  'Write email', 'Fix my code', 'Make a plan', 'Pros & cons', 'Ask questions',
+  'Analyze a stock', 'Plan my budget'
 ];
 
 let quickHtml = '\n';
 QUICK_ITEMS.forEach((label, idx) => {
-  quickHtml += `  <button type="button" class="item-btn" data-tid="t_${idx}"><span class="item-title">${escHtml(label)}</span><span class="p-arrow">&nearr;</span></button>\n`;
+  quickHtml += `  <button type="button" class="item-btn" data-tid="t_${idx}"><span class="item-label-wrap"><span class="material-symbols-outlined item-icon" aria-hidden="true">bolt</span><span class="item-title">${escHtml(label)}</span></span><span class="m3-state-layer"></span></button>\n`;
 });
 
 const PROVIDERS = [
@@ -46,7 +47,7 @@ const PROVIDERS = [
 
 let provHtml = '\n';
 PROVIDERS.forEach(p => {
-  provHtml += `  <li><button type="button" class="p-btn pc-${p.id}" aria-label="Open prompt in ${p.name}"><div class="p-left"><span class="dot" style="background:var(--${p.id})"></span><span>${p.name}</span></div><span class="p-arrow">&nearr;</span></button></li>\n`;
+  provHtml += `  <li><button type="button" class="p-btn pc-${p.id}" aria-label="Open prompt in ${p.name}"><span class="p-left"><span class="dot" style="background:var(--${p.id})"></span><span class="p-name">${p.name}</span></span><span class="material-symbols-outlined p-arrow" aria-hidden="true">arrow_outward</span><span class="m3-state-layer"></span></button></li>\n`;
 });
 
 // 1. Update index.html
@@ -91,7 +92,7 @@ for (const lib of VALID_LIBS) {
     const marginTop = idx === 0 ? '0' : '16px';
     cardsHtml += `<span class="lbl-heading" style="margin-top: ${marginTop}; display: block;">${escHtml(group.cat)}</span>\n`;
     group.prompts.forEach(p => {
-      cardsHtml += `<button type="button" class="prompt-card" aria-pressed="false"><div class="prompt-card-title">${escHtml(p.title)}</div><div class="prompt-card-preview">${escHtml(p.text)}</div></button>\n`;
+      cardsHtml += `<button type="button" class="prompt-card" aria-pressed="false"><span class="prompt-card-title">${escHtml(p.title)}</span><span class="prompt-card-preview">${escHtml(p.text)}</span></button>\n`;
     });
   });
 
@@ -115,7 +116,7 @@ for (const lib of VALID_LIBS) {
   if (html.includes('<div class="prompt-cards" id="prompt-cards"></div>')) {
     html = html.replace(
       '<div class="prompt-cards" id="prompt-cards"></div>',
-      () => `<div class="prompt-cards" id="prompt-cards" role="region" aria-live="polite">${cardsHtml}</div>`
+      () => `<div class="prompt-cards" id="prompt-cards">${cardsHtml}</div>`
     );
   }
 

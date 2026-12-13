@@ -22,6 +22,7 @@
 <meta property="og:image" content="https://prompt-router.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompt Router">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frequently Asked Questions (FAQ) — Prompt Router">
@@ -41,15 +42,15 @@
       "name": "What is Prompt Router?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Prompt Router is a free, web-based tool that lets you write a single prompt and instantly dispatch it to 12 leading AI models (ChatGPT, Claude, Gemini, Copilot, Perplexity, DeepSeek, Grok, Mistral Le Chat, Qwen, Kimi, Z.ai, and Meta AI) so you can compare responses side by side."
+        "text": "Prompt Router is a free, web-based tool designed to make multi-LLM workflows effortless. Write your prompt once and launch it into 12 leading AI providers with a single click so you can compare how different models interpret, reason, and solve your prompt side by side."
       }
     },
     {
       "@type": "Question",
-      "name": "Is Prompt Router completely free?",
+      "name": "Is Prompt Router completely free to use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Prompt Router is 100% free with no subscriptions, paid tiers, or hidden fees."
+        "text": "Yes, Prompt Router is 100% free with no subscriptions, paid tiers, or hidden fees. All features — including routing to all 12 AI models, accessing all 13 prompt libraries, and saving personal prompts — are completely accessible to everyone."
       }
     },
     {
@@ -57,7 +58,7 @@
       "name": "Do I need to create an account or sign in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No account or login is required. You can start writing and dispatching prompts immediately."
+        "text": "No. Prompt Router does not require an account, email address, password, or login. You can immediately open the tool in any modern web browser and start dispatching prompts."
       }
     },
     {
@@ -65,7 +66,7 @@
       "name": "Is my prompt data private and secure?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Prompt Router is local-first. We do not store your prompts on any server or database, and we do not track your inputs. Your prompt remains in your browser and is only sent to the AI providers you intentionally open."
+        "text": "Yes. Prompt Router uses a strict local-first privacy architecture with no backend database and zero user telemetry. Your prompts and saved items stay exclusively within your local browser storage and are only sent to the AI providers you intentionally open."
       }
     },
     {
@@ -73,15 +74,15 @@
       "name": "Which AI models and providers are supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Prompt Router supports 12 major AI providers: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Copilot (Microsoft), Perplexity, DeepSeek, Grok (xAI), Mistral Le Chat, Qwen (Alibaba), Kimi (Moonshot), Z.ai (Zhipu), and Meta AI."
+        "text": "Prompt Router supports 12 leading AI providers: ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Microsoft Copilot, Perplexity AI, DeepSeek, Grok (xAI), Mistral Le Chat, Qwen (Alibaba Cloud), Kimi (Moonshot AI), Z.ai (Zhipu AI), and Meta AI."
       }
     },
     {
       "@type": "Question",
-      "name": "How does prompt routing work?",
+      "name": "How does prompt routing work under the hood?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "When you select an AI model or click its button, Prompt Router opens that provider's official web app with your prompt prefilled via URL parameters or clipboard helper, giving you instant access to each model's native chat interface."
+        "text": "Prompt Router encodes your prompt into each provider's supported URL query parameter (such as ?q=YOUR_PROMPT) and opens its official web app in a new tab prefilled. For prompts longer than 2,000 characters, Prompt Router automatically copies the full prompt to your clipboard and truncates the URL parameter so nothing is lost."
       }
     },
     {
@@ -89,32 +90,52 @@
       "name": "What are Prompt Libraries?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Prompt Libraries are curated collections of over 310 battle-tested prompts across 13 domains: Dev & Coding, Writing, Marketing, Job Search, Startups, Data Analysis, Design & UX, Student & Study, Productivity, Legal, Sales, Stock Analysis, and Personal Finance."
+        "text": "Prompt Libraries are curated collections containing over 310 domain-specific prompt engineering templates across 13 professional fields: Dev & Coding, Writing & Content, Marketing & Growth, Job Search, Startup & Founders, Data Analysis, Design & UX, Student & Study, Productivity, Legal & Contracts, Sales & Deals, Stock Analysis, and Personal Finance."
       }
     },
     {
       "@type": "Question",
-      "name": "Does Prompt Router require API keys?",
+      "name": "Do I need to provide API keys?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No API keys are needed. Prompt Router routes directly to official consumer web interfaces. You only need your standard login on destination platforms if they require one."
+        "text": "No. Prompt Router connects directly to the consumer web interfaces of supported AI models. You never need to generate, pay for, or paste API keys. If a model requires an account, you simply log into their site normally in your browser."
       }
     },
     {
       "@type": "Question",
-      "name": "Can I save prompts or view history?",
+      "name": "Can I save prompts or view my history?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Prompt Router lets you bookmark your favorite prompts and automatically saves recent prompt history directly within your browser's private local storage."
+        "text": "Yes. The collapsible sidebar provides full management for your prompts: press Cmd+S / Ctrl+S or click Save to bookmark favorites, view recent dispatched prompts in History, and clear history anytime with one click."
       }
     },
     {
       "@type": "Question",
-      "name": "Are there keyboard shortcuts available?",
+      "name": "What keyboard shortcuts are available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can use ⌘Enter (or Ctrl+Enter) to dispatch to the active AI provider, ⌘C to copy, ⌘S to save, ⌘B to toggle the sidebar, and Esc to clear or start a new prompt."
+        "text": "Prompt Router supports keyboard-first shortcuts: Cmd+C / Ctrl+C (when no text is selected in the editor) copies the prompt, Cmd+S / Ctrl+S saves the prompt, Cmd+B / Ctrl+B toggles the sidebar, Esc clears the prompt (press twice for drafts of 20+ characters), and Cmd+Z / Ctrl+Z restores a cleared draft."
       }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prompt-router.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "FAQ",
+      "item": "https://prompt-router.pages.dev/faq"
     }
   ]
 }
@@ -126,7 +147,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -138,13 +159,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
 </noscript>
 
-<link rel="stylesheet" href="/css/core.7d992384.css">
+<link rel="stylesheet" href="/css/core.3f36ea68.css">
   <script>
-    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon');if(i)i.textContent=t==='dark'?'☀️':'🌙';}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
+    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon'),b=document.getElementById('themeToggleBtn'),lbl=t==='dark'?'Switch to light mode':'Switch to dark mode';if(i)i.textContent=t==='dark'?'☀️':'🌙';if(b){b.title=lbl;b.setAttribute('aria-label',lbl);}}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
   </script>
 </head>
 <body>
 
+
+<a href="#main-content" class="skip">Skip to main content</a>
 <!-- ── Top bar ── -->
 <nav class="topbar" aria-label="Main navigation">
   <div class="topbar-inner">
@@ -156,7 +179,7 @@
     </div>
     <div class="nav-links">
       <a href="/">Home</a>
-      <a href="/dev">Libraries</a>
+      <a href="/stocks">Libraries</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="/blog">Blog</a>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle dark/light mode" onclick="toggleTheme()" aria-label="Toggle theme">
@@ -166,7 +189,7 @@
   </div>
 </nav>
 
-<main class="page">
+<main class="page" id="main-content">
   <div class="hero">
     <h1 class="page-title hero-tagline">Frequently Asked <em>Questions</em></h1>
     <p class="hero-sub">Everything you need to know about Prompt Router, model comparisons, privacy, and curated prompt libraries.</p>
@@ -249,8 +272,8 @@
         <span class="faq-icon" aria-hidden="true">+</span>
       </summary>
       <div class="faq-answer">
-        <p>Prompt Router uses official deep linking mechanisms and URL query parameters supported by each AI provider (e.g., <code>?q=YOUR_PROMPT</code>). When you choose a provider, Prompt Router encodes your prompt text and opens that provider's native web app in a new tab with your prompt already in the input box.</p>
-        <p>For providers that do not accept URL parameters, Prompt Router automatically copies your prompt to your clipboard so you can simply paste (<code>⌘V</code> / <code>Ctrl+V</code>) immediately upon arrival.</p>
+        <p>Prompt Router encodes your prompt into each AI provider's supported URL query parameter (e.g., <code>?q=YOUR_PROMPT</code>). When you click a provider, Prompt Router opens that provider's native web app in a new tab with your prompt prefilled in the input box.</p>
+        <p>If your prompt exceeds 2,000 characters (above safe URL limits), Prompt Router automatically copies the full prompt to your clipboard while prefilling the first 1,800 characters in the URL so you can paste (<code>⌘V</code> / <code>Ctrl+V</code>) the complete text immediately upon arrival.</p>
       </div>
     </details>
 
@@ -312,11 +335,11 @@
       <div class="faq-answer">
         <p>Prompt Router is designed for keyboard-first efficiency:</p>
         <ul>
-          <li><kbd>⌘ Enter</kbd> / <kbd>Ctrl Enter</kbd>: Dispatch prompt to the currently selected AI model.</li>
-          <li><kbd>⌘ C</kbd> / <kbd>Ctrl C</kbd>: Copy the prompt to your clipboard.</li>
+          <li><kbd>⌘ C</kbd> / <kbd>Ctrl C</kbd>: Copy the entire prompt to your clipboard (when no text is selected inside the editor).</li>
           <li><kbd>⌘ S</kbd> / <kbd>Ctrl S</kbd>: Save the current prompt to your Saved list.</li>
           <li><kbd>⌘ B</kbd> / <kbd>Ctrl B</kbd>: Toggle the left navigation sidebar.</li>
-          <li><kbd>Esc</kbd>: Clear current prompt or focus a new prompt canvas.</li>
+          <li><kbd>Esc</kbd>: Clear the active prompt (press twice within 1.5 seconds for drafts of 20+ characters) or close open menus.</li>
+          <li><kbd>⌘ Z</kbd> / <kbd>Ctrl Z</kbd>: Restore your recently cleared draft inside an empty prompt box.</li>
         </ul>
       </div>
     </details>

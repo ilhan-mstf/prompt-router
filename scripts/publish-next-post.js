@@ -107,7 +107,9 @@ export function wireUnlinkedBlogPosts() {
       .replace(/(<meta\s+property="article:published_time"\s+content=")[^"]*(")/i, `$1${isoDate}$2`)
       .replace(/("datePublished"\s*:\s*")[^"]*(")/g, `$1${isoDate}$2`)
       .replace(/("dateModified"\s*:\s*")[^"]*(")/g, `$1${isoDate}$2`)
-      .replace(/(<span\s+class="article-date">)[^<]*(<\/span>)/i, `$1${humanDate}$2`);
+      .replace(/(<span\s+class="article-date">)[^<]*(<\/span>)/i, `$1${humanDate}$2`)
+      .replace(/<a href="\/dev">Libraries<\/a>/g, '<a href="/stocks">Libraries</a>')
+      .replace(/(<nav\s+class="footer-links"[^>]*>[\s\S]*?<a\s+href="\/blog">Blog<\/a>)(\s*<\/nav>)/i, (m, p, s) => p.includes('href="/faq"') ? m : `${p}\n        <a href="/faq">FAQ</a>${s}`);
 
     if (stampedHtml !== postHtml) {
       postHtml = stampedHtml;
@@ -199,7 +201,8 @@ export function publishNext() {
     // Check if there are any unlinked posts already on the branch
     const wired = wireUnlinkedBlogPosts();
     if (wired.length > 0) {
-      log('Unlinked posts found and wired on current branch. Running build and test...');
+      log('Unlinked posts found and wired on current branch. Running sync, build and test...');
+      run('npm run sync:pages', { stdio: 'inherit' });
       run('npm run build', { stdio: 'inherit' });
       run('npm test', { stdio: 'inherit' });
       if (!isDryRun) {
@@ -242,8 +245,9 @@ export function publishNext() {
   // 3. Wire any newly introduced blog post files
   const wired = wireUnlinkedBlogPosts();
 
-  // 4. Run automated build (regenerates sitemap.xml with new post & hashes assets)
-  log('Running build...');
+  // 4. Sync pages & run automated build (regenerates sitemap.xml with new post & hashes assets)
+  log('Syncing pages and running build...');
+  run('npm run sync:pages', { stdio: 'inherit' });
   run('npm run build', { stdio: 'inherit' });
 
   // 5. Run test suite to verify full integrity

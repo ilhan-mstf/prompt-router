@@ -22,6 +22,7 @@
 <meta property="og:image" content="https://prompt-router.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prompt Router">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blog — Prompt Router">
@@ -35,7 +36,31 @@
   "name": "Prompt Router Blog",
   "description": "Articles about AI prompts, prompt engineering, and getting the most out of every AI tool.",
   "url": "https://prompt-router.pages.dev/blog",
-  "publisher": { "@type": "Organization", "name": "Prompt Router", "url": "https://prompt-router.pages.dev/" }
+  "publisher": {
+    "@type": "Organization",
+    "name": "Prompt Router",
+    "url": "https://prompt-router.pages.dev/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://prompt-router.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://prompt-router.pages.dev/blog"
+    }
+  ]
 }
 </script>
 
@@ -45,7 +70,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0f0f10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f8f6f0" media="(prefers-color-scheme: light)">
 
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -57,13 +82,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
 </noscript>
 
-<link rel="stylesheet" href="/css/core.7d992384.css">
+<link rel="stylesheet" href="/css/core.3f36ea68.css">
   <script>
-    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon');if(i)i.textContent=t==='dark'?'☀️':'🌙';}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
+    (function(){function getSys(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}function updIcon(t){var i=document.getElementById('themeToggleIcon'),b=document.getElementById('themeToggleBtn'),lbl=t==='dark'?'Switch to light mode':'Switch to dark mode';if(i)i.textContent=t==='dark'?'☀️':'🌙';if(b){b.title=lbl;b.setAttribute('aria-label',lbl);}}window.toggleTheme=function(){var sys=getSys();var cur=document.documentElement.getAttribute('data-theme')||sys;var nxt=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',nxt);if(nxt===sys){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(e){}}else{try{sessionStorage.setItem('pr_theme',nxt);}catch(e){}}updIcon(nxt);};try{localStorage.removeItem('pr_theme');var s=sessionStorage.getItem('pr_theme');var init=s||getSys();document.documentElement.setAttribute('data-theme',init);if(window.matchMedia){var dm=window.matchMedia('(prefers-color-scheme: dark)');var sc=function(e){try{sessionStorage.removeItem('pr_theme');localStorage.removeItem('pr_theme');}catch(x){}var t=e.matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);updIcon(t);};if(dm.addEventListener){dm.addEventListener('change',sc);}else if(dm.addListener){dm.addListener(sc);}}}catch(e){}document.addEventListener('DOMContentLoaded',function(){updIcon(document.documentElement.getAttribute('data-theme')||getSys());});})();
   </script>
 </head>
 <body>
 
+
+<a href="#main-content" class="skip">Skip to main content</a>
 <!-- ── Top bar ── -->
 <nav class="topbar" aria-label="Main navigation">
   <div class="topbar-inner">
@@ -75,7 +102,7 @@
     </div>
     <div class="nav-links">
       <a href="/">Home</a>
-      <a href="/dev">Libraries</a>
+      <a href="/stocks">Libraries</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="/blog" class="active">Blog</a>
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle dark/light mode" onclick="toggleTheme()" aria-label="Toggle theme">
@@ -85,7 +112,7 @@
   </div>
 </nav>
 
-<main class="page">
+<main class="page" id="main-content">
   <div class="hero">
     <h1 class="page-title hero-tagline">Prompt Router <em>Blog</em></h1>
     <p class="hero-sub">Workflows, model comparisons, and battle-tested prompt engineering guides.</p>
@@ -133,8 +160,8 @@
         <span class="cat-pill">Guide</span>
         <span class="post-card-date">September 24, 2026</span>
       </div>
-      <h2 class="post-card-title">The Curated Prompt Library: 260+ Battle-Tested AI Prompts Across 11 Domains</h2>
-      <p class="post-card-desc">Discover our comprehensive collection of curated prompts for developers, writers, marketers, founders, and designers &mdash; ready to launch into 11 AI models with one click.</p>
+      <h2 class="post-card-title">The Curated Prompt Library: 310+ Battle-Tested AI Prompts Across 13 Domains</h2>
+      <p class="post-card-desc">Discover our comprehensive collection of curated prompts for investing, finance, developers, writers, marketers, and founders &mdash; ready to launch into 12 AI models with one click.</p>
       <div class="post-card-footer">
         <span class="post-card-arrow">Read article &nearr;</span>
       </div>
@@ -145,8 +172,8 @@
         <span class="cat-pill">Product Update</span>
         <span class="post-card-date">September 3, 2026</span>
       </div>
-      <h2 class="post-card-title">Introducing the New Prompt Router: Collapsible Sidebar, 11 AI Models, and a Clean Canvas</h2>
-      <p class="post-card-desc">Explore Prompt Router's major redesign featuring a collapsible left sidebar, quick templates, saved prompt library, prompt history, 11 AI models, and keyboard shortcuts.</p>
+      <h2 class="post-card-title">Introducing the New Prompt Router: Collapsible Sidebar, 12 AI Models, and a Clean Canvas</h2>
+      <p class="post-card-desc">Explore Prompt Router's major redesign featuring a collapsible left sidebar, 12 quick templates, 13 prompt libraries, prompt history, 12 AI models, and keyboard shortcuts.</p>
       <div class="post-card-footer">
         <span class="post-card-arrow">Read article &nearr;</span>
       </div>

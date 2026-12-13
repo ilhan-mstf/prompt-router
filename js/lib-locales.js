@@ -582,15 +582,19 @@ export const LIB_LOCALES = {
       faqs: [
         {
           q: 'What are the best AI prompts for stock analysis?',
-          a: 'The highest-leverage prompts cover 10-K/10-Q teardowns, DCF and reverse DCF valuation, earnings call Q&A audits, economic moat ratings, and bear-case pre-mortems. Prompt Router provides 24 ready-to-use equity research templates.'
+          a: 'The highest-leverage AI prompts for stock analysis cover 10-K and 10-Q filing teardowns, DCF and reverse DCF valuation modeling, earnings call Q&A audits, economic moat assessments, and bear-case pre-mortem stress tests. Prompt Router provides 24 structured equity research templates you can customize and launch in one click.'
         },
         {
           q: 'Which AI is best for stock analysis: ChatGPT, Claude, Perplexity, or Gemini?',
-          a: 'Pair live-search AIs like Perplexity, Gemini, and Grok for recent filings and market data with reasoning AIs like Claude, ChatGPT, and DeepSeek for valuation modeling and thesis stress-testing.'
+          a: 'Investors get the strongest results by pairing live-search AIs like Perplexity, Gemini, and Grok for up-to-date filings, prices, and consensus numbers with deep-reasoning AIs like Claude, ChatGPT, and DeepSeek for financial modeling and thesis critiques. Prompt Router lets you run the same prompt across both groups in seconds.'
+        },
+        {
+          q: 'Can I send the same stock analysis prompt to multiple AIs at once?',
+          a: 'Yes. Prompt Router is 100% free with no login required and dispatches your stock analysis prompt pre-filled across 12 leading AI models — including ChatGPT, Claude, Perplexity, Gemini, DeepSeek, and Grok — so you can cross-check calculations and spot hallucinations.'
         },
         {
           q: 'Is my stock watchlist or financial data stored on Prompt Router?',
-          a: 'No. Prompt Router is 100% local-first with zero backend storage or login required. Your edited prompts and saved templates stay strictly inside your browser.'
+          a: 'No. Prompt Router uses a strict local-first architecture with zero backend database or user tracking. Your edited prompts, saved templates, and research history stay strictly inside your browser\'s local storage.'
         }
       ]
     },
@@ -608,6 +612,10 @@ export const LIB_LOCALES = {
         {
           q: '¿Qué IA es mejor para invertir: ChatGPT, Claude o Perplexity?',
           a: 'Combina modelos con búsqueda en tiempo real como Perplexity y Gemini para datos actualizados con modelos de razonamiento como Claude, ChatGPT y DeepSeek para tesis y valoración.'
+        },
+        {
+          q: '¿Puedo enviar el mismo prompt de análisis bursátil a varias IA a la vez?',
+          a: 'Sí. Prompt Router es 100% gratis, sin registro y abre tu prompt ya rellenado en 12 modelos líderes — incluidos ChatGPT, Claude, Perplexity, Gemini, DeepSeek y Grok — para contrastar cálculos.'
         },
         {
           q: '¿Es gratis y privado usar Prompt Router para análisis bursátil?',
@@ -631,6 +639,10 @@ export const LIB_LOCALES = {
           a: 'Güncel piyasa verileri ve haberler için Perplexity veya Gemini\'yi; derin finansal modelleme ve yatırım tezi eleştirisi için Claude, ChatGPT veya DeepSeek\'i tek tıkla karşılaştırabilirsiniz.'
         },
         {
+          q: 'Aynı hisse analizi promptunu birden fazla yapay zekaya gönderebilir miyim?',
+          a: 'Evet. Prompt Router tamamen ücretsizdir, üyelik gerektirmez ve promptunuzu ChatGPT, Claude, Perplexity, Gemini, DeepSeek ve Grok dahil 12 önde gelen modelde hazır halde açarak hesaplamaları çapraz doğrulamanızı sağlar.'
+        },
+        {
           q: 'Prompt Router ücretsiz mi ve finansal verilerim saklanıyor mu?',
           a: 'Tamamen ücretsizdir ve üyelik gerektirmez. Yazdığınız tüm hisse notları ve promptlar yalnızca tarayıcınızın yerel belleğinde kalır.'
         }
@@ -650,6 +662,10 @@ export const LIB_LOCALES = {
         {
           q: 'Quelle IA choisir pour la bourse : ChatGPT, Claude ou Perplexity ?',
           a: 'Associez des IA connectées au web comme Perplexity ou Gemini pour les chiffres récents avec Claude, ChatGPT ou DeepSeek pour le raisonnement financier et l\'analyse critique.'
+        },
+        {
+          q: 'Puis-je envoyer le même prompt d\'analyse boursière à plusieurs IA à la fois ?',
+          a: 'Oui. Prompt Router est 100 % gratuit, sans inscription, et pré-remplit votre prompt sur 12 modèles majeurs — dont ChatGPT, Claude, Perplexity, Gemini, DeepSeek et Grok — pour recouper les calculs.'
         },
         {
           q: 'Prompt Router est-il gratuit et sans création de compte ?',
@@ -673,6 +689,10 @@ export const LIB_LOCALES = {
           a: 'Nutzen Sie Live-Search-KIs wie Perplexity oder Gemini für aktuelle Zahlen und Quartalsberichte und vergleichen Sie die Analyse direkt mit Claude, ChatGPT oder DeepSeek.'
         },
         {
+          q: 'Kann ich denselben Aktienanalyse-Prompt gleichzeitig an mehrere KIs senden?',
+          a: 'Ja. Prompt Router ist zu 100 % kostenlos, funktioniert ohne Login und öffnet Ihren Prompt vorausgefüllt in 12 führenden KI-Modellen – darunter ChatGPT, Claude, Perplexity, Gemini, DeepSeek und Grok.'
+        },
+        {
           q: 'Ist Prompt Router kostenlos und werden meine Depotdaten gespeichert?',
           a: 'Ja, Prompt Router ist komplett kostenlos und funktioniert ohne Login. Alle Prompts bleiben lokal in Ihrem Browser und werden nicht auf unseren Servern gespeichert.'
         }
@@ -692,6 +712,10 @@ export const LIB_LOCALES = {
         {
           q: 'Quale AI è migliore per analizzare azioni: ChatGPT, Claude o Perplexity?',
           a: 'Combina AI con ricerca live come Perplexity e Gemini per i dati aggiornati con modelli di ragionamento come Claude, ChatGPT e DeepSeek per modellazione finanziaria e tesi critiche.'
+        },
+        {
+          q: 'Posso inviare lo stesso prompt di analisi azionaria a più AI contemporaneamente?',
+          a: 'Sì. Prompt Router è gratuito al 100%, senza login e apre il tuo prompt precompilato su 12 modelli AI leader — inclusi ChatGPT, Claude, Perplexity, Gemini, DeepSeek e Grok — per confrontare i calcoli.'
         },
         {
           q: 'Prompt Router è gratuito e tutela la privacy delle mie analisi?',
@@ -715,6 +739,10 @@ export const LIB_LOCALES = {
           a: 'Combine IAs com busca em tempo real como Perplexity e Gemini para dados recentes com modelos analíticos como Claude, ChatGPT e DeepSeek para revisar premissas de valuation.'
         },
         {
+          q: 'Posso enviar o mesmo prompt de análise de ações para várias IAs de uma vez?',
+          a: 'Sim. O Prompt Router é 100% gratuito, sem login e abre seu prompt já preenchido em 12 modelos líderes — incluindo ChatGPT, Claude, Perplexity, Gemini, DeepSeek e Grok — para conferir os cálculos.'
+        },
+        {
           q: 'O Prompt Router é gratuito e exige cadastro?',
           a: 'É 100% gratuito e sem login. Seus prompts e rascunhos ficam armazenados apenas localmente no seu navegador.'
         }
@@ -731,15 +759,19 @@ export const LIB_LOCALES = {
       faqs: [
         {
           q: 'What are the best AI prompts for personal finance and budgeting?',
-          a: 'High-impact personal finance prompts turn your monthly income, fixed costs, and APRs into actionable 50/30/20 budgets, debt snowball vs. avalanche plans, index fund allocations, and FI/RE milestones.'
+          a: 'Effective personal finance prompts give the AI your net monthly income, fixed expenses, interest rates, and time horizon to build 50/30/20 or zero-based budgets, subscription audits, emergency fund timelines, and long-term index fund asset allocations. Prompt Router includes 24 ready-to-run templates across budgeting, debt, investing, taxes, and FI/RE.'
+        },
+        {
+          q: 'How can I use ChatGPT or Claude for debt payoff and saving goals?',
+          a: 'Select a debt snowball vs. avalanche prompt or saving-goal template, fill in your balances, APRs, and monthly surplus, and send it to ChatGPT, Claude, Perplexity, or Gemini in one click to generate month-by-month amortization tables, interest savings comparisons, and realistic milestones.'
         },
         {
           q: 'Is it safe to use Prompt Router for personal finance prompts?',
-          a: 'Yes. Prompt Router uses a strict zero-backend, local-first architecture so your prompts stay in your browser. For extra safety, always use rounded numbers and never paste bank account or tax ID numbers.'
+          a: 'Yes. Prompt Router has a strict zero-backend, local-first privacy architecture — we never store, log, or transmit your prompts to our own servers, and your drafts stay in your browser. As a best practice, always use rounded estimates and avoid pasting sensitive bank account numbers, SSNs, or tax IDs into any AI chat.'
         },
         {
           q: 'Is Prompt Router free and does it require an account?',
-          a: 'Prompt Router is 100% free with no account or API key required. Launch any personal finance prompt pre-filled in ChatGPT, Claude, Perplexity, or Gemini in one click.'
+          a: 'Prompt Router is 100% free with no account, subscription, or API key required. You can customize any personal finance prompt and launch it pre-filled across 12 AI models immediately.'
         }
       ]
     },
@@ -753,6 +785,10 @@ export const LIB_LOCALES = {
         {
           q: '¿Cuáles son los mejores prompts de IA para finanzas personales y presupuesto?',
           a: 'Los mejores prompts estructuran tu presupuesto 50/30/20, comparan métodos bola de nieve vs. avalancha para deudas y diseñan carteras con fondos indexados según tu horizonte.'
+        },
+        {
+          q: '¿Cómo usar ChatGPT o Claude para liquidar deudas y metas de ahorro?',
+          a: 'Elige una plantilla de bola de nieve vs. avalancha o meta de ahorro, introduce tus saldos, TAE y excedente mensual, y envíala a ChatGPT, Claude, Perplexity o Gemini en un clic para generar tablas de amortización.'
         },
         {
           q: '¿Es seguro usar Prompt Router para planificar mis finanzas?',
@@ -776,6 +812,10 @@ export const LIB_LOCALES = {
           a: '50/30/20 bütçe optimizasyonu, kartopu ve çığ yöntemleriyle borç kapatma planı, acil durum fonu hesaplama ve uzun vadeli endeks/ETF varlık dağılımı şablonları en yüksek faydayı sağlar.'
         },
         {
+          q: 'Borç kapatma ve birikim hedefleri için ChatGPT veya Claude nasıl kullanılır?',
+          a: 'Kartopu ve çığ karşılaştırma veya birikim hedefi şablonunu seçin; bakiyelerinizi, faiz oranlarını ve aylık tasarruf tutarınızı girip tek tıkla ChatGPT, Claude, Perplexity veya Gemini\'de ödeme planı oluşturun.'
+        },
+        {
           q: 'Kişisel finans promptlarını Prompt Router\'da kullanmak güvenli mi?',
           a: 'Evet. Prompt Router sunucusuz ve yerel öncelikli çalışır; yazdıklarınız sunucuya kaydedilmez. Ek güvenlik için hesap numarası veya kimlik bilgisi paylaşmadan yuvarlanmış tutarlar kullanın.'
         },
@@ -795,6 +835,10 @@ export const LIB_LOCALES = {
         {
           q: 'Quels sont les meilleurs prompts IA pour gérer son budget et ses finances ?',
           a: 'Les modèles les plus efficaces couvrent la règle 50/30/20, l\'audit des abonnements, le remboursement des dettes (boule de neige vs avalanche) et l\'allocation en ETF indiciels.'
+        },
+        {
+          q: 'Comment utiliser ChatGPT ou Claude pour rembourser ses dettes et épargner ?',
+          a: 'Choisissez un modèle boule de neige vs avalanche ou objectif d\'épargne, indiquez vos soldes, taux d\'intérêt et capacité mensuelle, puis envoyez-le en un clic à ChatGPT, Claude, Perplexity ou Gemini.'
         },
         {
           q: 'Est-il sûr d\'utiliser Prompt Router pour des prompts financiers ?',
@@ -818,6 +862,10 @@ export const LIB_LOCALES = {
           a: 'Bewährt sind Prompts für das 50/30/20-Haushaltsbudget, einen Tilgungsplan (Schneeball- vs. Lawinenmethode), Notgroschen-Berechnung, ETF-Portfolio-Allokation und FI/RE-Szenarien.'
         },
         {
+          q: 'Wie nutze ich ChatGPT oder Claude für Schuldenabbau und Sparziele?',
+          a: 'Wählen Sie eine Vorlage für Schneeball- vs. Lawinenmethode oder Sparziele, tragen Sie Restschulden, Zinssätze und monatliche Sparrate ein und senden Sie den Prompt mit einem Klick an ChatGPT, Claude oder Perplexity.'
+        },
+        {
           q: 'Ist die Nutzung von Prompt Router für persönliche Finanzdaten sicher?',
           a: 'Ja. Prompt Router speichert keine Eingaben auf eigenen Servern, sondern arbeitet lokal im Browser. Geben Sie aus Datenschutzgründen dennoch nur gerundete Beträge und keine Kontonummern ein.'
         },
@@ -839,6 +887,10 @@ export const LIB_LOCALES = {
           a: 'I template più utili includono il budget 50/30/20, il piano di estinzione debiti (valanga vs palla di neve), il fondo di emergenza, l\'allocazione in ETF e la pianificazione FI/RE.'
         },
         {
+          q: 'Come usare ChatGPT o Claude per estinguere debiti e obiettivi di risparmio?',
+          a: 'Seleziona un modello valanga vs palla di neve o un obiettivo di risparmio, inserisci saldi, tassi e margine mensile e invialo con un clic a ChatGPT, Claude, Perplexity o Gemini per ottenere un piano dettagliato.'
+        },
+        {
           q: 'È sicuro usare Prompt Router per la propria pianificazione finanziaria?',
           a: 'Sì: Prompt Router è local-first e non salva i tuoi testi su nessun server. Come buona norma, usa cifre arrotondate ed evita di inserire IBAN o codici fiscali.'
         },
@@ -858,6 +910,10 @@ export const LIB_LOCALES = {
         {
           q: 'Quais são os melhores prompts de IA para finanças pessoais e orçamento?',
           a: 'Os prompts mais práticos cobrem orçamento 50/30/20, quitação de dívidas (bola de neve vs. avalanche), reserva de emergência, alocação de investimentos e metas de aposentadoria.'
+        },
+        {
+          q: 'Como usar o ChatGPT ou o Claude para quitar dívidas e metas de poupança?',
+          a: 'Escolha um modelo bola de neve vs. avalanche ou meta de poupança, preencha seus saldos, juros e sobra mensal e envie em um clique para ChatGPT, Claude, Perplexity ou Gemini gerar seu plano.'
         },
         {
           q: 'É seguro usar o Prompt Router para montar meu planejamento financeiro?',
@@ -893,7 +949,7 @@ export const APP_LOCALES = {
     search: 'Buscar prompts...',
     lblProviders: 'Abrir en',
     placeholder: 'Escribe o pega tu prompt aqu\u00ed\u2026',
-    copyBtn: 'Copiar al portapapeles',
+    copyBtn: 'Copiar',
     saveBtn: 'Guardar',
     clearBtn: 'Borrar',
     lblCats: 'Categor\u00edas',
@@ -904,6 +960,22 @@ export const APP_LOCALES = {
     promptLibraries: 'Bibliotecas de prompts',
     footerDescIntro: 'es una herramienta gratuita para ingenieros de prompt, desarrolladores y usuarios avanzados de IA. Escribe tu prompt una vez y env\u00edalo instant\u00e1neamente a',
     footerDescOutro: 'Sin cuenta. Sin datos almacenados.',
+    topbarLibraries: 'Bibliotecas',
+    charSingular: 'car\u00e1cter',
+    charPlural: 'caracteres',
+    noMatches: 'No hay prompts que coincidan.',
+    toastHistoryCleared: 'Historial borrado',
+    toastEscAgain: 'Pulsa Esc otra vez para borrar el prompt',
+    toastLargePrompt: 'Prompt largo ({count} caracteres). Copiado al portapapeles.',
+    conjAnd: 'y',
+    dismissTemplate: 'Quitar plantilla',
+    openInProvider: 'Abrir prompt en {name}',
+    themeLight: 'Cambiar a modo claro',
+    themeDark: 'Cambiar a modo oscuro',
+    footerHome: 'Inicio',
+    footerBlog: 'Blog',
+    footerFaq: 'Preguntas frecuentes',
+    homeBreadcrumb: 'Inicio',
   },
   it: {
     title: 'Prompt Router \u2014 Scrivi un Prompt e Aprilo su ChatGPT, Claude, Gemini e altri',
@@ -925,17 +997,33 @@ export const APP_LOCALES = {
     search: 'Cerca prompt...',
     lblProviders: 'Apri in',
     placeholder: 'Scrivi o incolla il tuo prompt qui\u2026',
-    copyBtn: 'Copia negli appunti',
+    copyBtn: 'Copia',
     saveBtn: 'Salva',
     clearBtn: 'Cancella',
     lblCats: 'Categorie',
-    lblPrompts: 'Prompts',
+    lblPrompts: 'Modelli',
     lblPrompt: 'Il tuo prompt',
     lblRelated: 'Esplora altre raccolte di prompt',
     lblAll: 'Tutti',
     promptLibraries: 'Raccolte di prompt',
     footerDescIntro: '\u00e8 uno strumento gratuito per prompt engineer, sviluppatori e utenti avanzati di IA. Scrivi il tuo prompt una volta e invialo istantaneamente a',
     footerDescOutro: 'Nessun account richiesto. Nessun dato memorizzato.',
+    topbarLibraries: 'Librerie',
+    charSingular: 'carattere',
+    charPlural: 'caratteri',
+    noMatches: 'Nessun prompt corrispondente.',
+    toastHistoryCleared: 'Cronologia cancellata',
+    toastEscAgain: 'Premi di nuovo Esc per cancellare',
+    toastLargePrompt: 'Prompt lungo ({count} caratteri). Copiato negli appunti.',
+    conjAnd: 'e',
+    dismissTemplate: 'Rimuovi modello',
+    openInProvider: 'Apri prompt in {name}',
+    themeLight: 'Passa alla modalit\u00e0 chiara',
+    themeDark: 'Passa alla modalit\u00e0 scura',
+    footerHome: 'Home',
+    footerBlog: 'Blog',
+    footerFaq: 'FAQ',
+    homeBreadcrumb: 'Home',
   },
   pt: {
     title: 'Prompt Router \u2014 Escreva um Prompt e Abra no ChatGPT, Claude, Gemini e mais',
@@ -957,7 +1045,7 @@ export const APP_LOCALES = {
     search: 'Buscar prompts...',
     lblProviders: 'Abrir em',
     placeholder: 'Digite ou cole seu prompt aqui\u2026',
-    copyBtn: 'Copiar para \u00e1rea de transfer\u00eancia',
+    copyBtn: 'Copiar',
     saveBtn: 'Salvar',
     clearBtn: 'Limpar',
     lblCats: 'Categorias',
@@ -966,8 +1054,24 @@ export const APP_LOCALES = {
     lblRelated: 'Explorar mais bibliotecas de prompts',
     lblAll: 'Todos',
     promptLibraries: 'Bibliotecas de prompts',
-    footerDescIntro: '\u00e9 uma ferramenta gratuita para engenheiros de prompt, desenvolvedores e usu\u00e1rios avanzados de IA. Escreva seu prompt uma vez e envie instantaneamente para',
+    footerDescIntro: '\u00e9 uma ferramenta gratuita para engenheiros de prompt, desenvolvedores e usu\u00e1rios avan\u00e7ados de IA. Escreva seu prompt uma vez e envie instantaneamente para',
     footerDescOutro: 'Sem conta. Sem dados armazenados.',
+    topbarLibraries: 'Bibliotecas',
+    charSingular: 'caractere',
+    charPlural: 'caracteres',
+    noMatches: 'Nenhum prompt encontrado.',
+    toastHistoryCleared: 'Hist\u00f3rico limpo',
+    toastEscAgain: 'Pressione Esc novamente para limpar',
+    toastLargePrompt: 'Prompt grande ({count} caracteres). Copiado para a \u00e1rea de transfer\u00eancia.',
+    conjAnd: 'e',
+    dismissTemplate: 'Remover modelo',
+    openInProvider: 'Abrir prompt no {name}',
+    themeLight: 'Mudar para modo claro',
+    themeDark: 'Mudar para modo escuro',
+    footerHome: 'In\u00edcio',
+    footerBlog: 'Blog',
+    footerFaq: 'Perguntas frequentes',
+    homeBreadcrumb: 'In\u00edcio',
   },
   fr: {
     title: 'Prompt Router \u2014 \u00c9crivez un Prompt et Ouvrez-le dans ChatGPT, Claude, Gemini et plus',
@@ -989,7 +1093,7 @@ export const APP_LOCALES = {
     search: 'Rechercher des prompts...',
     lblProviders: 'Ouvrir dans',
     placeholder: 'Tapez ou collez votre prompt ici\u2026',
-    copyBtn: 'Copier dans le presse-papiers',
+    copyBtn: 'Copier',
     saveBtn: 'Enregistrer',
     clearBtn: 'Effacer',
     lblCats: 'Cat\u00e9gories',
@@ -1000,6 +1104,22 @@ export const APP_LOCALES = {
     promptLibraries: 'Biblioth\u00e8ques de prompts',
     footerDescIntro: "est un outil gratuit pour les ing\u00e9nieurs de prompt, les d\u00e9veloppeurs et les utilisateurs avanc\u00e9s de l'IA. R\u00e9digez votre prompt une fois et envoyez-le instantan\u00e9ment dans",
     footerDescOutro: 'Aucun compte requis. Aucune donn\u00e9e stock\u00e9e.',
+    topbarLibraries: 'Biblioth\u00e8ques',
+    charSingular: 'caract\u00e8re',
+    charPlural: 'caract\u00e8res',
+    noMatches: 'Aucun prompt correspondant.',
+    toastHistoryCleared: 'Historique effac\u00e9',
+    toastEscAgain: 'Appuyez encore sur \u00c9chap pour effacer',
+    toastLargePrompt: 'Prompt long ({count} car.). Copi\u00e9 dans le presse-papiers.',
+    conjAnd: 'et',
+    dismissTemplate: 'Retirer le mod\u00e8le',
+    openInProvider: 'Ouvrir dans {name}',
+    themeLight: 'Passer au th\u00e8me clair',
+    themeDark: 'Passer au th\u00e8me sombre',
+    footerHome: 'Accueil',
+    footerBlog: 'Blog',
+    footerFaq: 'FAQ',
+    homeBreadcrumb: 'Accueil',
   },
   de: {
     title: 'Prompt Router \u2014 Schreib einen Prompt und \u00f6ffne ihn in ChatGPT, Claude, Gemini und mehr',
@@ -1021,7 +1141,7 @@ export const APP_LOCALES = {
     search: 'Prompts durchsuchen...',
     lblProviders: '\u00d6ffnen in',
     placeholder: 'Deinen Prompt hier eingeben oder einf\u00fcgen\u2026',
-    copyBtn: 'In die Zwischenablage kopieren',
+    copyBtn: 'Kopieren',
     saveBtn: 'Speichern',
     clearBtn: 'L\u00f6schen',
     lblCats: 'Kategorien',
@@ -1032,6 +1152,22 @@ export const APP_LOCALES = {
     promptLibraries: 'Prompt-Bibliotheken',
     footerDescIntro: 'ist ein kostenloses Tool f\u00fcr Prompt-Engineers, Entwickler und fortgeschrittene KI-Nutzer. Schreibe deinen Prompt einmal und sende ihn sofort an',
     footerDescOutro: 'Kein Konto erforderlich. Keine Daten gespeichert.',
+    topbarLibraries: 'Bibliotheken',
+    charSingular: 'Zeichen',
+    charPlural: 'Zeichen',
+    noMatches: 'Keine passenden Prompts.',
+    toastHistoryCleared: 'Verlauf gel\u00f6scht',
+    toastEscAgain: 'Esc erneut dr\u00fccken zum Leeren',
+    toastLargePrompt: 'Langer Prompt ({count} Zeichen). In Zwischenablage kopiert.',
+    conjAnd: 'und',
+    dismissTemplate: 'Vorlage entfernen',
+    openInProvider: 'Prompt in {name} \u00f6ffnen',
+    themeLight: 'Zum hellen Modus wechseln',
+    themeDark: 'Zum dunklen Modus wechseln',
+    footerHome: 'Startseite',
+    footerBlog: 'Blog',
+    footerFaq: 'FAQ',
+    homeBreadcrumb: 'Startseite',
   },
   tr: {
     title: 'Prompt Router \u2014 Bir Prompt Yaz ve ChatGPT, Claude, Gemini ve Daha Fazlas\u0131nda A\u00e7',
@@ -1053,17 +1189,33 @@ export const APP_LOCALES = {
     search: 'Promptlarda ara...',
     lblProviders: 'A\u00e7',
     placeholder: 'Prompt\u2019unuzu buraya yaz\u0131n veya yap\u0131\u015ft\u0131r\u0131n\u2026',
-    copyBtn: 'Panoya kopyala',
+    copyBtn: 'Kopyala',
     saveBtn: 'Kaydet',
     clearBtn: 'Temizle',
     lblCats: 'Kategoriler',
-    lblPrompts: 'Prompts',
+    lblPrompts: '\u015eablonlar',
     lblPrompt: 'Prompt\u2019unuz',
     lblRelated: 'Daha fazla prompt k\u00fct\u00fcphanesi ke\u015ffedin',
     lblAll: 'T\u00fcm\u00fc',
     promptLibraries: 'Prompt K\u00fct\u00fcphaneleri',
     footerDescIntro: "prompt m\u00fchendisleri, geli\u015ftiriciler ve ileri d\u00fczey yapay zeka kullan\u0131c\u0131lar\u0131 i\u00e7in \u00fccretsiz bir ara\u00e7t\u0131r. Prompt'unuzu bir kez yaz\u0131n ve an\u0131nda \u015furaya g\u00f6nderin:",
     footerDescOutro: 'Hesap gerekmez. Veri saklanmaz.',
+    topbarLibraries: 'K\u00fct\u00fcphaneler',
+    charSingular: 'karakter',
+    charPlural: 'karakter',
+    noMatches: 'E\u015fle\u015fen \u015fablon yok.',
+    toastHistoryCleared: 'Ge\u00e7mi\u015f temizlendi',
+    toastEscAgain: 'Temizlemek i\u00e7in tekrar Esc tu\u015funa bas\u0131n',
+    toastLargePrompt: 'Uzun \u015fablon ({count} karakter). Panoya kopyaland\u0131.',
+    conjAnd: 've',
+    dismissTemplate: '\u015eablonu kald\u0131r',
+    openInProvider: '{name} ile a\u00e7',
+    themeLight: 'A\u00e7\u0131k temaya ge\u00e7',
+    themeDark: 'Koyu temaya ge\u00e7',
+    footerHome: 'Ana Sayfa',
+    footerBlog: 'Blog',
+    footerFaq: 'SSS',
+    homeBreadcrumb: 'Ana Sayfa',
   },
   en: {
     title: 'Prompt Router \u2014 Send One Prompt to ChatGPT, Claude, Gemini & More',
@@ -1085,7 +1237,7 @@ export const APP_LOCALES = {
     search: 'Search prompts...',
     lblProviders: 'Open in',
     placeholder: 'Write your prompt here, then pick an AI below...',
-    copyBtn: 'Copy to clipboard',
+    copyBtn: 'Copy',
     saveBtn: 'Save',
     clearBtn: 'Clear',
     lblCats: 'Categories',
@@ -1096,6 +1248,22 @@ export const APP_LOCALES = {
     promptLibraries: 'Prompt Libraries',
     footerDescIntro: 'is a free tool for prompt engineers, developers, and AI power users. Write your prompt once and send it instantly to',
     footerDescOutro: 'No account needed. No data stored.',
+    topbarLibraries: 'Libraries',
+    charSingular: 'character',
+    charPlural: 'characters',
+    noMatches: 'No matching prompts.',
+    toastHistoryCleared: 'History cleared',
+    toastEscAgain: 'Press Esc again to clear prompt',
+    toastLargePrompt: 'Prompt is large ({count} chars). Copied to clipboard.',
+    conjAnd: 'and',
+    dismissTemplate: 'Dismiss template',
+    openInProvider: 'Open prompt in {name}',
+    themeLight: 'Switch to light mode',
+    themeDark: 'Switch to dark mode',
+    footerHome: 'Home',
+    footerBlog: 'Blog',
+    footerFaq: 'FAQ',
+    homeBreadcrumb: 'Home',
   }
 };
 

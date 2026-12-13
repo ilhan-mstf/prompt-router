@@ -643,7 +643,7 @@ footer {
 }
 .footer-sep { width: 100%; height: 1px; background: var(--border); }
 .footer-doodle {
-  display: block; margin: 12px auto 0; width: 160px; height: auto;
+  display: block; margin: 12px auto 0; width: 140px; height: auto;
   opacity: .18; transition: opacity .3s;
   filter: invert(1) brightness(1.5);
 }
@@ -847,7 +847,7 @@ article h3 {
 }
 
 article p {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text-2);
   margin-bottom: 20px;
   line-height: var(--leading-relaxed);
@@ -863,10 +863,10 @@ article a {
 article a:hover { color: var(--text); }
 
 article ul, article ol {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text-2);
   margin: 0 0 20px 20px;
-  line-height: 2;
+  line-height: var(--leading-relaxed, 1.75);
 }
 
 article blockquote {
@@ -953,6 +953,12 @@ tr:last-child td { border-bottom: none; }
   margin: 0 auto 20px;
   line-height: var(--leading-relaxed);
 }
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
 .cta-link, .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -1000,6 +1006,20 @@ tr:last-child td { border-bottom: none; }
     color: #ffffff;
   }
 }
+.btn-primary.copied,
+.btn-primary.copied:hover,
+[data-theme="light"] .btn-primary.copied,
+[data-theme="light"] .btn-primary.copied:hover {
+  background: #0a6c53;
+  color: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .btn-primary.copied,
+  :root:not([data-theme="dark"]) .btn-primary.copied:hover {
+    background: #0a6c53;
+    color: #ffffff;
+  }
+}
 
 .cta-link.secondary, .btn-secondary {
   background: var(--surface-2);
@@ -1011,6 +1031,39 @@ tr:last-child td { border-bottom: none; }
   background: var(--border);
   color: var(--text);
   box-shadow: none;
+}
+
+.related-libs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 32px 0 8px;
+}
+.related-libs .lbl-heading {
+  font-family: 'DM Mono', monospace;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text);
+}
+.related-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.related-grid a {
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.related-grid a:hover {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: var(--gold-glow);
 }
 
 /* ── FAQ Accordions & Layout ──────────────────────────────────── */
