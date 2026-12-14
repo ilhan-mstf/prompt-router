@@ -4517,7 +4517,7 @@ For educational planning only — not personalized financial or tax advice.
 - [Meta AI Integration Guide](https://prompt-router.pages.dev/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.
 - [The Curated Prompt Library Guide](https://prompt-router.pages.dev/blog-prompt-library): 310+ battle-tested AI prompts across 13 professional domains.
 - [Introducing the New Prompt Router](https://prompt-router.pages.dev/blog-new-look): Major redesign with collapsible sidebar, clean canvas, 12 quick templates, 13 domains, and 12 AI models.
-- [Prompt Engineering Blog](https://prompt-router.pages.dev/blog): Index of all 20 prompt engineering articles, model comparisons, and cost optimization guides.
+- [Prompt Engineering Blog](https://prompt-router.pages.dev/blog): Index of all 21 prompt engineering articles, model comparisons, and cost optimization guides.
 - [AI for Stock Analysis & Personal Finance](https://prompt-router.pages.dev/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.
 - [Customer Support Prompts Guide](https://prompt-router.pages.dev/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.
 - [Budget-Friendly Prompt Routing](https://prompt-router.pages.dev/blog-budget-prompt-routing): How top AI companies cut inference costs by up to 85% using model cascades and small models.
@@ -4535,3 +4535,4 @@ For educational planning only — not personalized financial or tax advice.
 - [Legal Prompts Guide](https://prompt-router.pages.dev/blog-legal-prompts): Plain-language translation and contract clause review guidelines.
 - [Sales Prompts Guide](https://prompt-router.pages.dev/blog-sales-prompts): B2B sales prompts for cold prospecting, discovery, and objection handling.
 - [Student Prompts Guide](https://prompt-router.pages.dev/blog-student-prompts): Study partner and academic tutor prompt frameworks.
+- [Top AI Prompts for Code Review, Security Audits, and Architectural Refactoring](https://prompt-router.pages.dev/blog-code-review-prompts): Explore battle-tested AI prompt templates for automated GitHub pull request reviews, OWASP vulnerability detection, concurrency race conditions, and safe refactoring.

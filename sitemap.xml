@@ -299,6 +299,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://prompt-router.pages.dev/blog-code-review-prompts</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://prompt-router.pages.dev/blog-compare-ai</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
