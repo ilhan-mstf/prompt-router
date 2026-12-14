@@ -2,8 +2,9 @@ name: Publish Scheduled Blog Post
 
 on:
   schedule:
-    # Off-peak daily schedule (06:17 UTC) to avoid GitHub Actions midnight queue drops
-    - cron: '17 6 * * *'
+    # Off-peak primary (06:23 UTC) and backup (14:47 UTC) slots to guard against dropped cron runs
+    - cron: '23 6 * * *'
+    - cron: '47 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,25 +16,29 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-blog-post
+  cancel-in-progress: false
+
 jobs:
   publish-post:
     runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: 'npm'
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -53,4 +58,5 @@ jobs:
       - name: Publish next blog post in queue
         env:
           DRY_RUN: ${{ inputs.dry_run || false }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
         run: node scripts/publish-next-post.js
