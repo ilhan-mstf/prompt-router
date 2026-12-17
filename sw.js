@@ -33,6 +33,7 @@ const CORE_ASSETS = [
   '/sales',
   '/blog',
   '/faq',
+  '/blog-data-analysis-sql-prompts',
   '/blog-legal-contract-analysis-prompts',
   '/blog-code-review-prompts',
   '/blog-stocks-and-personal-finance-prompts',
