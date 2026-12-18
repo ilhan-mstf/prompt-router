@@ -83,7 +83,7 @@ Example localized library endpoints:
 - [Meta AI Integration Guide](https://prompt-router.pages.dev/blog-meta-ai): Expanding Prompt Router to 12 AI models with Meta AI & Llama routing.
 - [The Curated Prompt Library Guide](https://prompt-router.pages.dev/blog-prompt-library): 310+ battle-tested AI prompts across 13 professional domains.
 - [Introducing the New Prompt Router](https://prompt-router.pages.dev/blog-new-look): Major redesign with collapsible sidebar, clean canvas, 12 quick templates, 13 domains, and 12 AI models.
-- [Prompt Engineering Blog](https://prompt-router.pages.dev/blog): Index of all 23 prompt engineering articles, model comparisons, and cost optimization guides.
+- [Prompt Engineering Blog](https://prompt-router.pages.dev/blog): Index of all 24 prompt engineering articles, model comparisons, and cost optimization guides.
 - [AI for Stock Analysis & Personal Finance](https://prompt-router.pages.dev/blog-stocks-and-personal-finance-prompts): Safe multi-LLM prompt workflows for 10-K teardowns, reverse DCF sanity checks, and 50/30/20 personal finance budgeting.
 - [Customer Support Prompts Guide](https://prompt-router.pages.dev/blog-customer-support-prompts): Customer service prompt engineering recipes for live chat and email support.
 - [Budget-Friendly Prompt Routing](https://prompt-router.pages.dev/blog-budget-prompt-routing): How top AI companies cut inference costs by up to 85% using model cascades and small models.
@@ -104,3 +104,4 @@ Example localized library endpoints:
 - [Top AI Prompts for Code Review, Security Audits, and Architectural Refactoring](https://prompt-router.pages.dev/blog-code-review-prompts): Explore battle-tested AI prompt templates for automated GitHub pull request reviews, OWASP vulnerability detection, concurrency race conditions, and safe refactoring.
 - [AI Prompts for Complex SQL Queries, Pandas Transforms & Data Storytelling](https://prompt-router.pages.dev/blog-data-analysis-sql-prompts): Master complex SQL queries, window functions, Pandas cohort transformations, and executive data storytelling with precision-engineered AI prompts.
 - [Mastering Legal Document Review with AI: NDAs, SaaS MSAs & Compliance](https://prompt-router.pages.dev/blog-legal-contract-analysis-prompts): How legal and procurement teams use prompt engineering to review SaaS master services agreements, highlight uncapped liabilities, and enforce compliance guardrails.
+- [How to Validate Pitch Decks & Market Sizing (TAM) with Frontier AI Models](https://prompt-router.pages.dev/blog-startup-pitch-deck-prompts): Learn how startup founders stress-test pitch decks, build bottom-up TAM models, audit unit economics, and prepare for brutal VC partner meeting questions.
